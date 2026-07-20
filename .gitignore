@@ -31,3 +31,16 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### React ###
+portfolio-fit-web/node_modules/
+portfolio-fit-web/dist/
+portfolio-fit-web/.vite/
+
+### Logs ###
+*.log
+
+### Arquivos de ambiente ###
+.env
+.env.*
+!.env.example
