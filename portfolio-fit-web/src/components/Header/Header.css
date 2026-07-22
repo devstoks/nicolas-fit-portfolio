@@ -1,0 +1,35 @@
+.header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:40px;
+
+}
+
+.logo h1{
+
+    margin:0;
+
+    font-size:32px;
+
+}
+
+.logo span{
+
+    color:#555;
+
+}
+
+nav a{
+
+    color:black;
+
+    text-decoration:none;
+
+    font-size:20px;
+
+}

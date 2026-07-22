@@ -1,0 +1,34 @@
+#heroCarousel img{
+
+    height: 700px;
+    object-fit: cover;
+
+}
+
+
+.hero-indicators{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:12px;
+    margin-top:20px;
+}
+
+.hero-indicator{
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    border:none;
+    background:#777;
+    transition:.3s;
+    cursor:pointer;
+}
+
+.hero-indicator:hover{
+    background:#ccc;
+}
+
+.hero-indicator.active{
+    background:#e4e4e4;
+    transform:scale(1.25);
+}
