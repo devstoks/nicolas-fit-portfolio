@@ -1,6 +1,6 @@
-# 🏋️ Portfolio Fit
+# 🎨 Nicolas Fitzner Portfolio
 
-Sistema Full Stack desenvolvido para o personal trainer **Nicolas Fit**, com foco em apresentar seus serviços, captar clientes e futuramente oferecer funcionalidades administrativas para gerenciamento do conteúdo.
+Sistema Full Stack desenvolvido para o artista **Nicolas Fitzner**, com o objetivo de apresentar seus projetos, artes e ilustrações de forma profissional. A plataforma permitirá o gerenciamento do portfólio por meio de uma área administrativa, possibilitando cadastrar, editar, organizar e publicar projetos, além de destacar trabalhos na página inicial.
 
 > Projeto desenvolvido utilizando **Spring Boot** no back-end e **React** no front-end.
 
