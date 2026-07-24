@@ -3,12 +3,18 @@ import { useState } from "react";
 // Importa o arquivo de estilos CSS para estilizar o carrossel
 import "./GalleryCarousel.css";
 
+import { useNavigate } from "react-router-dom";
+
 // Define o componente funcional 'GalleryCarousel', que recebe a propriedade 'projetos' (um array de objetos)
 function GalleryCarousel({ projetos }) {
 
+    
     // Cria o estado 'primeiroProjeto', inicializado em 0.
     // Ele indica o índice do array 'projetos' que deve ser renderizado como o primeiro card da fila.
     const [primeiroProjeto, setPrimeiroProjeto] = useState(0);
+    
+    const navigate = useNavigate();
+
 
     // Função para avançar o carrossel
     const proximoProjeto = () => {
@@ -80,6 +86,7 @@ function GalleryCarousel({ projetos }) {
                             <div
                                 className={`gallery-card ${classe}`}
                                 key={projeto.id}
+                                onClick={() => navigate(`/project/${projeto.id}`)}
                             >
 
                                 {/* Imagem de capa do projeto */}

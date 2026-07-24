@@ -1,0 +1,290 @@
+
+/* ===== BACKGROUND COM GRADIENTE (SÓ NO TOPO) ===== */
+.project-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 600px;
+    background-position: center top;
+    background-repeat: no-repeat;
+    background-size: cover;
+    z-index: 0;
+    opacity: 0.65;
+    pointer-events: none;
+}
+
+/* ===== PROJECT CONTAINER ===== */
+
+.project{
+    width:min(92%,1400px);
+    margin:0 auto;
+    position:relative;
+    z-index:1;
+}
+
+/* ===== HEADER ===== */
+
+.project-header{
+
+    width:100%;
+
+    margin:120px auto 70px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+}
+
+.project-header h1{
+
+    font-size:42px;
+
+    font-weight:500;
+
+    color:#222;
+
+    margin-bottom:12px;
+
+    line-height:1.1;
+
+}
+
+.project-header p{
+
+    width:100%;
+
+    max-width:750px;
+
+    font-size:18px;
+
+    color:#666;
+
+    line-height:1.7;
+
+}
+
+/* ===== RESPONSIVIDADE ===== */
+
+/* Monitores menores (1366x768) */
+@media screen and (max-width: 1400px) {
+    .project-header {
+        margin: 130px auto 60px;
+        padding: 0 30px;
+    }
+
+    .project-header h1 {
+        font-size: 38px;
+    }
+
+    .project-header p {
+        font-size: 17px;
+        max-width: 650px;
+    }
+}
+
+/* Desktop (até 1024px) */
+@media screen and (max-width: 1024px) {
+    .project {
+        width: 95%;
+        padding: 0 20px;
+    }
+
+    .project-header {
+        margin: 120px auto 60px;
+        padding: 0 25px;
+        max-width: 800px;
+    }
+
+    .project-header h1 {
+        font-size: 36px;
+    }
+
+    .project-header p {
+        font-size: 17px;
+        max-width: 600px;
+    }
+
+    .project-background {
+        height: 550px;
+    }
+}
+
+/* Tablet (até 768px) */
+@media screen and (max-width: 768px) {
+    .project {
+        width: 98%;
+        padding: 0 15px;
+    }
+
+    .project-header {
+        margin: 100px auto 50px;
+        padding: 0 20px;
+        max-width: 700px;
+        align-items: center; /* Mantém centralizado no tablet */
+        text-align: center;
+    }
+
+    .project-header h1 {
+        font-size: 30px;
+        margin-bottom: 10px;
+        text-align: center;
+    }
+
+    .project-header p {
+        font-size: 16px;
+        max-width: 100%;
+        padding: 0 10px;
+        text-align: center;
+    }
+
+    .project-background {
+        height: 500px;
+        opacity: 0.7;
+    }
+}
+
+/* ===== MOBILE (até 480px) - ALINHADO À ESQUERDA ===== */
+@media screen and (max-width: 480px) {
+    .project {
+        width: 100%;
+        padding: 0 12px;
+    }
+
+    .project-header {
+        margin: 70px 0 35px; /* Remove o auto para alinhar à esquerda */
+        padding: 0 15px;
+        max-width: 100%;
+        align-items: flex-start; /* Alinha à esquerda */
+        text-align: left; /* Texto à esquerda */
+    }
+
+    .project-header h1 {
+        font-size: 24px;
+        margin-bottom: 8px;
+        line-height: 1.3;
+        text-align: left; /* Texto à esquerda */
+        width: 100%;
+    }
+
+    .project-header p {
+        font-size: 14px;
+        line-height: 1.5;
+        padding: 0;
+        max-width: 100%;
+        text-align: left; /* Texto à esquerda */
+        width: 100%;
+    }
+
+    .project-background {
+        height: 400px;
+        background-position: center 20%;
+        opacity: 0.75;
+    }
+}
+
+/* Mobile muito pequeno (até 360px) */
+@media screen and (max-width: 360px) {
+    .project-header {
+        margin: 60px 0 30px;
+        padding: 0 10px;
+    }
+
+    .project-header h1 {
+        font-size: 20px;
+    }
+
+    .project-header p {
+        font-size: 13px;
+    }
+
+    .project-background {
+        height: 350px;
+        background-position: center 15%;
+    }
+}
+
+/* ===== ORIENTAÇÃO PAISAGEM (Mobile) ===== */
+@media screen and (max-height: 500px) and (orientation: landscape) {
+    .project-header {
+        margin: 70px auto 30px;
+        padding: 0 20px;
+        max-width: 80%;
+        align-items: center;
+        text-align: center;
+    }
+
+    .project-header h1 {
+        font-size: 26px;
+        margin-bottom: 6px;
+        text-align: center;
+    }
+
+    .project-header p {
+        font-size: 14px;
+        max-width: 80%;
+        text-align: center;
+    }
+
+    .project-background {
+        height: 100vh;
+        background-position: center center;
+    }
+}
+
+/* ===== TABLET EM PAISAGEM ===== */
+@media screen and (min-width: 768px) and (max-width: 1024px) and (orientation: landscape) {
+    .project-header {
+        margin: 100px auto 50px;
+        max-width: 750px;
+        align-items: center;
+        text-align: center;
+    }
+
+    .project-header h1 {
+        font-size: 38px;
+        text-align: center;
+    }
+
+    .project-header p {
+        font-size: 17px;
+        max-width: 650px;
+        text-align: center;
+    }
+
+    .project-background {
+        height: 500px;
+    }
+}
+
+/* ===== TELAS GRANDES ===== */
+@media screen and (min-width: 1400px) {
+    .project-header {
+        margin: 150px auto 80px;
+        max-width: 1000px;
+        align-items: center;
+        text-align: center;
+    }
+
+    .project-header h1 {
+        font-size: 48px;
+        text-align: center;
+    }
+
+    .project-header p {
+        font-size: 20px;
+        max-width: 800px;
+        text-align: center;
+    }
+
+    .project-background {
+        height: 650px;
+    }
+}
