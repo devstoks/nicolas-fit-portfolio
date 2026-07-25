@@ -1,17 +1,23 @@
 
 /* ===== BACKGROUND COM GRADIENTE (SÓ NO TOPO) ===== */
-.project-background {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 600px;
-    background-position: center top;
-    background-repeat: no-repeat;
-    background-size: cover;
-    z-index: 0;
-    opacity: 0.65;
-    pointer-events: none;
+.project-background{
+
+    position:absolute;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:500px;
+
+    background-position:center top;
+    background-size:cover;
+    background-repeat:no-repeat;
+
+    z-index:-1;
+
+    pointer-events:none;
+
 }
 
 /* ===== PROJECT CONTAINER ===== */
@@ -21,37 +27,34 @@
     margin:0 auto;
     position:relative;
     z-index:1;
+    
 }
 
 /* ===== HEADER ===== */
 
 .project-header{
 
-    width:100%;
-
-    margin:120px auto 70px;
-
     display:flex;
 
     flex-direction:column;
 
-    justify-content:center;
-
     align-items:center;
 
-    text-align:center;
+    gap:12px;
+
+    margin:40px 0 50px;
+
+    padding:0;
 
 }
 
 .project-header h1{
 
+    margin:0;
+
     font-size:42px;
 
     font-weight:500;
-
-    color:#222;
-
-    margin-bottom:12px;
 
     line-height:1.1;
 
@@ -59,17 +62,50 @@
 
 .project-header p{
 
-    width:100%;
+    margin:0;
 
     max-width:750px;
 
     font-size:18px;
 
-    color:#666;
-
     line-height:1.7;
 
+    color:#666;
+
 }
+
+
+
+.back-button{
+
+    display:flex;
+    align-items:center;
+    gap:8px;
+
+    background:none;
+    border:none;
+
+    font-size:20px;
+    color:#ffffff;
+
+    cursor:pointer;
+
+    margin-bottom:25px;
+
+    transition:.25s;
+
+}
+
+.back-button:hover{
+
+    color:#111;
+
+    transform:translateX(-4px);
+
+}
+
+
+
 
 /* ===== RESPONSIVIDADE ===== */
 
@@ -77,6 +113,7 @@
 @media screen and (max-width: 1400px) {
     .project-header {
         margin: 130px auto 60px;
+        margin-top: 20px;
         padding: 0 30px;
     }
 
@@ -214,7 +251,7 @@
 /* ===== ORIENTAÇÃO PAISAGEM (Mobile) ===== */
 @media screen and (max-height: 500px) and (orientation: landscape) {
     .project-header {
-        margin: 70px auto 30px;
+        margin: 20px auto 30px;
         padding: 0 20px;
         max-width: 80%;
         align-items: center;
@@ -242,7 +279,7 @@
 /* ===== TABLET EM PAISAGEM ===== */
 @media screen and (min-width: 768px) and (max-width: 1024px) and (orientation: landscape) {
     .project-header {
-        margin: 100px auto 50px;
+        margin: 20px auto 50px;
         max-width: 750px;
         align-items: center;
         text-align: center;
@@ -267,7 +304,7 @@
 /* ===== TELAS GRANDES ===== */
 @media screen and (min-width: 1400px) {
     .project-header {
-        margin: 150px auto 80px;
+        margin: 20px auto 80px;
         max-width: 1000px;
         align-items: center;
         text-align: center;

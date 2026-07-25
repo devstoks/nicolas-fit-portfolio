@@ -1,62 +1,62 @@
-.header{
+.header {
 
-    width:90vw;
+    width: 90vw;
 
-    margin:0 auto;
+    margin: 0 auto;
 
-    display:flex;
+    display: flex;
 
-    justify-content:space-between;
+    justify-content: space-between;
 
-    align-items:center;
+    align-items: center;
 
-    padding:25px 0;
-
-}
-
-.logo h1{
-
-    margin:0;
-
-    font-size:32px;
-
-    font-weight:500;
+    padding: 25px 0;
 
 }
 
-.logo span{
+.logo h1 {
 
-    display:block;
+    margin: 20px 0 0;
 
-    margin-top:4px;
+    font-size: 32px;
 
-    color:#666;
-
-    font-size:14px;
+    font-weight: 500;
 
 }
 
-nav{
+.logo span {
 
-    display:flex;
-    gap:30px;
+    display: block;
 
-}
+    margin-top: 4px;
 
-nav a{
+    color: #0a0a0a;
 
-    text-decoration:none;
-
-    color:#111;
-
-    font-size:18px;
-
-    transition:.25s;
+    font-size: 14px;
 
 }
 
-nav a:hover{
+nav {
 
-    color:#777;
+    display: flex;
+    gap: 30px;
+
+}
+
+nav a {
+
+    text-decoration: none;
+
+    color: #111;
+
+    font-size: 18px;
+
+    transition: .25s;
+
+}
+
+nav a:hover {
+
+    color: #777;
 
 }
