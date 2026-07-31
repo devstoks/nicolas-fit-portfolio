@@ -1,20 +1,52 @@
 package com.stoks.portfolio_fit.domain;
 
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "users")
 public class User {
 
-    private String name ; // nicolas
-    private String email; // nicolas@gmailcom
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
+    @Column(nullable = false, unique = true)
+    private String email;
 
-    // ===== Construtores ============
-    public  User(){
+    @Column(nullable = true)
+    private String password;
+
+    @Column(nullable = true)
+    private String name;
+
+    @Column(name = "picture_url", nullable = true)
+    private String pictureUrl;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private AuthProvider provider;
+
+    protected User() {
+        // construtor exigido pelo Hibernate (JPA precisa instanciar via reflection)
     }
-    public User(String name, String email, String password) {
-        this.name = name;
+
+    public User(String email, String password, AuthProvider provider) {
         this.email = email;
+        this.password = password;
+        this.provider = provider;
     }
 
-    // Gett e setts
+    public Long getId() {
+        return id;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public String getPassword() {
+        return password;
+    }
 
     public String getName() {
         return name;
@@ -24,10 +56,15 @@ public class User {
         this.name = name;
     }
 
-    public String getEmail() {
-        return email;
+    public String getPictureUrl() {
+        return pictureUrl;
     }
-    public void setEmail(String email) {
-        this.email = email;
+
+    public void setPictureUrl(String pictureUrl) {
+        this.pictureUrl = pictureUrl;
+    }
+
+    public AuthProvider getProvider() {
+        return provider;
     }
 }

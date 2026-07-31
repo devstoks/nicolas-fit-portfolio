@@ -20,7 +20,6 @@ async function fazerLogin() {
     });
 
     const texto = await resposta.text();
-
     console.log(texto);
 
 }
