@@ -1,4 +1,11 @@
 package com.stoks.portfolio_fit.repository;
 
-public class ProjectRepository {
+import com.stoks.portfolio_fit.domain.Project;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.List;
+
+public interface ProjectRepository extends JpaRepository<Project, Long> {
+
+    List<Project> findByPublishedTrueOrderByDisplayOrderAsc();
 }
