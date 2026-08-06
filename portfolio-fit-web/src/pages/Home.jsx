@@ -1,31 +1,33 @@
+import { useState, useEffect } from "react";
 import Header from "../components/Header/Header";
 import HeroCarousel from "../components/HeroCarousel/HeroCarousel";
-import GalleryCarousel from "../components/GalleryCarousel/GalleryCarousel"; "../components/GalleryCarousel/GalleryCarousel"
+import GalleryCarousel from "../components/GalleryCarousel/GalleryCarousel";
+import { getPublishedProjects } from "../services/projectsApi";
 
-
-// importamos as imagens do carrossel
-import banner1 from "../assets/images/hero/wallpaper1.jpg";
-import banner2 from "../assets/images/hero/wallpaper2.jpg";
-import banner3 from "../assets/images/hero/wallpaper3.jpg";
-
-import { projetos } from "../data/projects";
-
-// Componente Home que renderiza os intens na pagina inicial
 function Home() {
-return (
+    const [projetos, setProjetos] = useState([]);
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+        getPublishedProjects()
+            .then((data) => setProjetos(data))
+            .catch((error) => console.error("Erro ao buscar projetos:", error))
+            .finally(() => setLoading(false));
+    }, []);
+
+    if (loading) {
+        return <p>Carregando...</p>;
+    }
+
+    return (
         <>
             <Header />
 
-            <HeroCarousel
-                projetos={projetos.filter(p => p.destaque)}
-                tempo={5000}
-            />
+            <HeroCarousel projetos={projetos} tempo={5000} />
 
-            <GalleryCarousel
-                projetos={projetos}
-            />
-
+            <GalleryCarousel projetos={projetos} />
         </>
     );
 }
+
 export default Home;

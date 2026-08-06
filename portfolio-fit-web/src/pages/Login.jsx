@@ -1,33 +1,35 @@
 import "./Login.css";
 
-async function fazerLogin() {
+import { saveToken } from "../services/api";
 
-    const resposta = await fetch("http://localhost:8080/auth/login", {
-
-        method: "POST",
-
-        headers: {
-            "Content-Type": "application/json"
-        },
-
-        body: JSON.stringify({
-
-            email: "admin@gmail.com",
-            password: "123456"
-
-        })
-
-    });
-
-    const texto = await resposta.text();
-    console.log(texto);
-
-}
+import { useNavigate } from "react-router-dom";
 
 function Login() {
+    const navigate = useNavigate();
+
+    async function handleLogin(email, password) {
+        try {
+            const response = await fetch("http://localhost:8080/auth/login", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ email, password }),
+            });
+
+            const data = await response.json();
+
+            if (data.success) {
+                saveToken(data.token);
+                navigate("/dashboard");
+            } else {
+                alert("Login failed: " + data.message);
+            }
+
+        } catch (error) {
+            alert("Não foi possível conectar ao servidor. Tente novamente.");
+        }
+    }
 
     return (
-
         <main className="login">
 
             <div className="login-card">
@@ -39,17 +41,22 @@ function Login() {
                 <form
                     onSubmit={(e) => {
                         e.preventDefault();
-                        fazerLogin();
+                        const formData = new FormData(e.target);
+                        const email = formData.get("email");
+                        const password = formData.get("password");
+                        handleLogin(email, password);
                     }}
                 >
 
                     <input
                         type="email"
+                        name="email"
                         placeholder="E-mail"
                     />
 
                     <input
                         type="password"
+                        name="password"
                         placeholder="Senha"
                     />
 
@@ -66,7 +73,6 @@ function Login() {
         </main>
 
     );
-
 }
 
 export default Login;
