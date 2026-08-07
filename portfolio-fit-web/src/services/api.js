@@ -1,3 +1,6 @@
+import { useState } from "react";
+
+
 const BASE_URL = "http://localhost:8080";
 
 function getToken() {
@@ -15,9 +18,10 @@ export function clearToken() {
 export async function apiFetch(endpoint, options = {}) {
 
     const token = getToken();
+    const isFormData = options.body instanceof FormData;
 
     const headers = {
-        "Content-Type": "application/json",
+        ...(isFormData ? {} : { "Content-Type": "application/json" }),
         ...options.headers,
     };
 
@@ -37,4 +41,17 @@ export async function apiFetch(endpoint, options = {}) {
     }
 
     return response;
+}
+
+export async function uploadFile(file) {
+    const formData = new FormData();
+    formData.append("file", file);
+
+    const response = await apiFetch("/api/upload", {
+        method: "POST",
+        body: formData,
+    });
+
+    const data = await response.json();
+    return data.url;
 }

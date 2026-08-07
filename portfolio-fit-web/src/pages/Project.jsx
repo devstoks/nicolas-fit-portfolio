@@ -2,10 +2,10 @@ import { useState, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import Header from "../components/Header/Header";
 import GalleryCarousel from "../components/GalleryCarousel/GalleryCarousel";
-import ProjectGallery from "../components/ProjectGallery/ProjectGallery";
+import ProjectPreview from "../components/ProjectPreview/ProjectPreview";
+import { getPublishedProjectById, getPublishedProjects } from "../services/projectsApi";
 
 import "./Project.css";
-import { getPublishedProjectById, getPublishedProjects } from "../services/projectsApi";
 
 function Project() {
     const { id } = useParams();
@@ -40,22 +40,6 @@ function Project() {
 
     return (
         <>
-            <div
-                className="project-background"
-                style={{
-                    backgroundImage: `
-                        linear-gradient(
-                            to bottom,
-                            rgba(255,255,255,0) 0%,
-                            rgba(255,255,255,0) 45%,
-                            rgba(255,255,255,.25) 65%,
-                            rgba(255,255,255,.75) 82%,
-                            #fff 100%
-                        ),
-                        url(${projeto.backgroundImage})
-                    `,
-                }}
-            />
             <Header />
 
             <main className="project">
@@ -70,12 +54,7 @@ function Project() {
                     ← Voltar
                 </button>
 
-                <div className="project-header">
-                    <h1>{projeto.titulo}</h1>
-                    <p>{projeto.descricao}</p>
-                </div>
-
-                <ProjectGallery imagens={projeto.imagens} />
+                <ProjectPreview projeto={projeto} />
 
                 <GalleryCarousel projetos={outrosProjetos} />
             </main>

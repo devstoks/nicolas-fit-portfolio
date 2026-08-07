@@ -6,6 +6,9 @@ import Home from "../pages/Home";
 import Project from "../pages/Project";
 import NotFound from "../pages/NotFound";
 import PrivateRoute from "./PrivateRoute";
+import ProjectsList from "../pages/ProjectsList";
+import ProjectForm from "../pages/ProjectForm";
+import Settings from "../pages/Settings";
 
 function Router() {
     return (
@@ -25,7 +28,11 @@ function Router() {
                             <Dashboard />
                         </PrivateRoute>
                     }
-                />
+                >
+                    <Route index element={<ProjectsList />} />
+                    <Route path="projects/new" element={<ProjectForm />} />
+                    <Route path="settings" element={<Settings />} />
+                </Route>
 
                 <Route path="*" element={<NotFound />} />
 

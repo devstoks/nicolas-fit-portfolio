@@ -1,0 +1,45 @@
+.project-form-layout {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 1rem;
+    align-items: start;
+}
+
+.gallery-list {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.gallery-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 0.5rem;
+}
+
+.gallery-item-order {
+    font-weight: 700;
+    width: 1.5rem;
+    text-align: center;
+}
+
+.gallery-item img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.gallery-item-actions {
+    margin-left: auto;
+    display: flex;
+    gap: 0.25rem;
+}
+
+.form-error {
+    color: red;
+}

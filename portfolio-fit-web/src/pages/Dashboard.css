@@ -1,0 +1,10 @@
+.dashboard-layout {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    min-height: 100vh;
+}
+
+.dashboard-content {
+    padding: 2rem;
+    overflow-y: auto;
+}

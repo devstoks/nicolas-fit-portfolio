@@ -1,11 +1,17 @@
-function Dashboard(){
+import { Outlet } from "react-router-dom";
+import Sidebar from "../components/Sidebar/Sidebar";
+import "./Dashboard.css";
 
-    return(
+function Dashboard() {
+    return (
+        <div className="dashboard-layout">
+            <Sidebar />
 
-        <h1>Dashboard</h1>
-
+            <main className="dashboard-content">
+                <Outlet />
+            </main>
+        </div>
     );
-
 }
 
 export default Dashboard;
