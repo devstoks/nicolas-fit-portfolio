@@ -1,0 +1,62 @@
+.header {
+
+    width: 90vw;
+
+    margin: 0 auto;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding: 25px 0;
+
+}
+
+.logo h1 {
+
+    margin: 20px 0 0;
+
+    font-size: 32px;
+
+    font-weight: 500;
+
+}
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                
+.logo span {
+
+    display: block;
+
+    margin-top: 4px;
+
+    color: #0a0a0a;
+
+    font-size: 14px;
+
+}
+
+nav {
+
+    display: flex;
+    gap: 30px;
+
+}
+
+nav a {
+
+    text-decoration: none;
+
+    color: #111;
+
+    font-size: 18px;
+
+    transition: .25s;
+
+}
+
+nav a:hover {
+
+    color: #777;
+
+}

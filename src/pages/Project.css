@@ -1,0 +1,49 @@
+/* ===== PROJECT CONTAINER ===== */
+.project {
+    width: min(92%, 1400px);
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+/* ===== BOTÃO VOLTAR ===== */
+.back-button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: none;
+    border: none;
+    font-size: 20px;
+    color: #ffffff;
+    cursor: pointer;
+    margin-bottom: 25px;
+    transition: .25s;
+}
+
+.back-button:hover {
+    color: #111;
+    transform: translateX(-4px);
+}
+
+/* ===== RESPONSIVIDADE ===== */
+
+@media screen and (max-width: 1024px) {
+    .project {
+        width: 95%;
+        padding: 0 20px;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .project {
+        width: 98%;
+        padding: 0 15px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .project {
+        width: 100%;
+        padding: 0 12px;
+    }
+}

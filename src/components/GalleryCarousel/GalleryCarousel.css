@@ -1,0 +1,236 @@
+/* ============================================================
+   GalleryCarousel
+   ============================================================ */
+.gallery-carousel {
+  --gc-gap: 5px;
+  --gc-peek: 0px;
+  --gc-card-width: 220px;
+
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 20px 0 10px;
+}
+
+.gallery-title {
+  text-align: center;
+  font-size: clamp(11px, 1.2vw, 24px);
+  font-family: "Courier New", monospace;
+  color: #666;
+  margin-bottom: clamp(8px, 1.5vh, 20px);
+  font-weight: normal;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 0 20px;
+}
+
+.gallery-empty {
+  text-align: center;
+  color: #999;
+  font-size: clamp(11px, 1vw, 18px);
+  font-family: "Courier New", monospace;
+  padding: 20px;
+}
+
+/* ============================================================
+   Container / viewport
+   ============================================================ */
+.gallery-container {
+  width: 100%;
+  position: relative;
+  padding: 0 clamp(30px, 5vw, 120px);
+}
+
+.gallery-viewport {
+  overflow: hidden;
+  padding: clamp(5px, 1vh, 16px) var(--gc-peek);
+  position: relative;
+  width: 100%;
+}
+
+/* MODO ESTÁTICO */
+.gallery-container--no-loop .gallery-viewport {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.gallery-container--no-loop .gallery-slides {
+  justify-content: center;
+}
+
+/* Fades */
+.gallery-container::before,
+.gallery-container::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: clamp(20px, 3vw, 80px);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.gallery-container::before {
+  left: 0;
+  background: linear-gradient(to right, rgba(255, 255, 255, 0.8), transparent);
+}
+
+.gallery-container::after {
+  right: 0;
+  background: linear-gradient(to left, rgba(255, 255, 255, 0.8), transparent);
+}
+
+.gallery-container--no-loop::before,
+.gallery-container--no-loop::after {
+  display: none;
+}
+
+/* ============================================================
+   Slides
+   ============================================================ */
+.gallery-slides {
+  display: flex;
+  margin-left: calc(var(--gc-gap) * -1);
+  width: 100%;
+}
+
+.gallery-slide {
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  width: calc(var(--gc-card-width) + var(--gc-gap));
+  padding-left: var(--gc-gap);
+
+  filter: blur(0);
+  opacity: 1;
+  transition: filter 0.3s ease, opacity 0.3s ease;
+}
+
+/* BLUR */
+.gallery-slide-blur {
+  filter: blur(3px);
+  opacity: 0.55;
+}
+
+@media (max-width: 900px) {
+  .gallery-slide-blur {
+    filter: blur(2.5px);
+    opacity: 0.6;
+  }
+}
+
+/* Mobile: NUNCA aplica blur */
+@media (max-width: 560px) {
+  .gallery-slide-blur {
+    filter: blur(0) !important;
+    opacity: 1 !important;
+  }
+}
+
+/* ============================================================
+   Card
+   ============================================================ */
+.gallery-card {
+  width: 100%;
+  text-align: center;
+  cursor: pointer;
+  background: transparent;
+}
+
+.gallery-card-image-wrapper {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #f5f5f5;
+}
+
+.gallery-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.gallery-card-title {
+  margin-top: clamp(3px, 0.5vh, 10px);
+  font-size: clamp(8px, 0.8vw, 18px);
+  font-family: "Courier New", monospace;
+  color: #555;
+  font-weight: normal;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 0.3s ease;
+}
+
+.gallery-card:hover .gallery-card-img {
+  transform: scale(1.05);
+}
+
+.gallery-card:hover .gallery-card-title {
+  color: #222;
+}
+
+.gallery-card:focus-visible {
+  outline: 2px solid #888;
+  outline-offset: 4px;
+}
+
+/* ============================================================
+   Setas
+   ============================================================ */
+.gallery-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  border: none;
+  background: transparent;
+  font-family: "Georgia", serif;
+  font-size: clamp(80px, 2vw, 80px);
+  font-weight: 300;
+  line-height: 1;
+  color: #888;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(28px, 3vw, 60px);
+  height: clamp(28px, 3vw, 60px);
+  padding: 0;
+  transition: color 0.3s ease, transform 0.3s ease, opacity 0.3s ease;
+}
+
+.gallery-arrow:hover:not(:disabled) {
+  color: #222;
+  transform: translateY(-50%) scale(1.2);
+}
+
+.gallery-arrow:active:not(:disabled) {
+  transform: translateY(-50%) scale(0.9);
+}
+
+.gallery-arrow-prev {
+  left: clamp(2px, 0.5vw, 20px);
+}
+
+.gallery-arrow-next {
+  right: clamp(2px, 0.5vw, 20px);
+}
+
+.gallery-arrow:disabled,
+.gallery-arrow-disabled {
+  opacity: 0.15;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Mobile: setas menores */
+@media (max-width: 560px) {
+  .gallery-arrow {
+    font-size: 24px;
+    width: 36px;
+    height: 36px;
+  }
+}
