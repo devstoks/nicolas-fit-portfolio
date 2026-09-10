@@ -2,18 +2,26 @@ import { useEffect, useRef, useState, useCallback } from "react";
 import { createPortal } from "react-dom";
 import "./ImageViewer.css";
 
-const EXIT_MS = 250; // deve bater com o CSS
+const EXIT_MS = 250;
+const MIN_SCALE = 1;
+const MAX_SCALE = 5;
 
 function ImageViewer({ images, initialIndex = 0, onClose }) {
     const [index, setIndex] = useState(initialIndex);
     const [scale, setScale] = useState(1);
     const [position, setPosition] = useState({ x: 0, y: 0 });
-
-    // Controla se está saindo (animação de fechamento)
     const [isClosing, setIsClosing] = useState(false);
 
     const containerRef = useRef(null);
     const imageRef = useRef(null);
+
+    // Guarda o tamanho natural da imagem e da viewport para clamp
+    const [imageSize, setImageSize] = useState({ w: 0, h: 0 });
+    const [viewport, setViewport] = useState({
+        w: window.innerWidth,
+        h: window.innerHeight,
+    });
+
     const touchStateRef = useRef({
         startDistance: 0,
         startScale: 1,
@@ -34,25 +42,71 @@ function ImageViewer({ images, initialIndex = 0, onClose }) {
     const requestClose = useCallback(() => {
         if (isClosing) return;
         setIsClosing(true);
-        setTimeout(() => {
-            onClose();
-        }, EXIT_MS);
+        setTimeout(() => onClose(), EXIT_MS);
     }, [isClosing, onClose]);
+
+    // ------------------------------------------------------------
+    // RESET DE ZOOM/PAN
+    // ------------------------------------------------------------
+    const resetTransform = useCallback(() => {
+        setScale(1);
+        setPosition({ x: 0, y: 0 });
+    }, []);
 
     // ------------------------------------------------------------
     // NAVEGAÇÃO
     // ------------------------------------------------------------
     const goNext = useCallback(() => {
-        setScale(1);
-        setPosition({ x: 0, y: 0 });
+        resetTransform();
         setIndex((i) => (i + 1) % images.length);
-    }, [images.length]);
+    }, [images.length, resetTransform]);
 
     const goPrev = useCallback(() => {
-        setScale(1);
-        setPosition({ x: 0, y: 0 });
+        resetTransform();
         setIndex((i) => (i - 1 + images.length) % images.length);
-    }, [images.length]);
+    }, [images.length, resetTransform]);
+
+    // ------------------------------------------------------------
+    // CLAMP DO PAN
+    // Impede que a imagem saia da tela quando está com zoom
+    // ------------------------------------------------------------
+    const clampPosition = useCallback(
+        (x, y, s) => {
+            if (s <= 1) return { x: 0, y: 0 };
+
+            // Tamanho renderizado da imagem (antes do scale)
+            const imgW = imageSize.w || viewport.w;
+            const imgH = imageSize.h || viewport.h;
+
+            // Tamanho visível após o scale
+            const scaledW = imgW * s;
+            const scaledH = imgH * s;
+
+            // Quanto "sobra" para cada lado
+            const maxX = Math.max(0, (scaledW - viewport.w) / 2);
+            const maxY = Math.max(0, (scaledH - viewport.h) / 2);
+
+            return {
+                x: Math.min(maxX, Math.max(-maxX, x)),
+                y: Math.min(maxY, Math.max(-maxY, y)),
+            };
+        },
+        [imageSize, viewport]
+    );
+
+    // ------------------------------------------------------------
+    // APLICA ZOOM COM CLAMP DO PAN
+    // ------------------------------------------------------------
+    const applyZoom = useCallback(
+        (newScale) => {
+            const clamped = Math.min(MAX_SCALE, Math.max(MIN_SCALE, newScale));
+            setScale(clamped);
+            setPosition((prev) =>
+                clamped <= 1 ? { x: 0, y: 0 } : clampPosition(prev.x, prev.y, clamped)
+            );
+        },
+        [clampPosition]
+    );
 
     // ------------------------------------------------------------
     // TECLADO
@@ -62,16 +116,13 @@ function ImageViewer({ images, initialIndex = 0, onClose }) {
             if (e.key === "Escape") requestClose();
             if (e.key === "ArrowRight") goNext();
             if (e.key === "ArrowLeft") goPrev();
-            if (e.key === "+" || e.key === "=") setScale((s) => Math.min(s + 0.3, 5));
-            if (e.key === "-") setScale((s) => Math.max(s - 0.3, 1));
-            if (e.key === "0") {
-                setScale(1);
-                setPosition({ x: 0, y: 0 });
-            }
+            if (e.key === "+" || e.key === "=") applyZoom(scale + 0.3);
+            if (e.key === "-") applyZoom(scale - 0.3);
+            if (e.key === "0") resetTransform();
         };
         window.addEventListener("keydown", handleKey);
         return () => window.removeEventListener("keydown", handleKey);
-    }, [goNext, goPrev, requestClose]);
+    }, [goNext, goPrev, requestClose, applyZoom, resetTransform, scale]);
 
     // ------------------------------------------------------------
     // BLOQUEIA SCROLL DO BODY
@@ -85,16 +136,58 @@ function ImageViewer({ images, initialIndex = 0, onClose }) {
     }, []);
 
     // ------------------------------------------------------------
-    // WHEEL — ZOOM COM SCROLL (desktop)
+    // MEDE TAMANHO DA IMAGEM + VIEWPORT
     // ------------------------------------------------------------
-    const handleWheel = (e) => {
-        e.preventDefault();
-        const delta = -e.deltaY * 0.0015;
-        setScale((s) => Math.max(1, Math.min(5, s + delta)));
+    useEffect(() => {
+        const updateViewport = () =>
+            setViewport({ w: window.innerWidth, h: window.innerHeight });
+
+        updateViewport();
+        window.addEventListener("resize", updateViewport);
+        return () => window.removeEventListener("resize", updateViewport);
+    }, []);
+
+    const handleImageLoad = (e) => {
+        setImageSize({
+            w: e.target.naturalWidth,
+            h: e.target.naturalHeight,
+        });
     };
 
     // ------------------------------------------------------------
-    // MOUSE — PAN QUANDO ZOOM > 1
+    // WHEEL — ZOOM CENTRADO NO CURSOR
+    // ------------------------------------------------------------
+    const handleWheel = (e) => {
+        e.preventDefault();
+
+        const rect = containerRef.current.getBoundingClientRect();
+        const cx = e.clientX - rect.left - rect.width / 2;
+        const cy = e.clientY - rect.top - rect.height / 2;
+
+        const delta = -e.deltaY * 0.0015;
+        const newScale = Math.min(
+            MAX_SCALE,
+            Math.max(MIN_SCALE, scale + delta)
+        );
+
+        if (newScale === scale) return;
+
+        // Zoom centrado no cursor:
+        // posição_para_o_cursor = posição_atual - cursor * (novo/antigo - 1)
+        const ratio = newScale / scale;
+        const newX = position.x - cx * (ratio - 1);
+        const newY = position.y - cy * (ratio - 1);
+
+        setScale(newScale);
+        setPosition(
+            newScale <= 1
+                ? { x: 0, y: 0 }
+                : clampPosition(newX, newY, newScale)
+        );
+    };
+
+    // ------------------------------------------------------------
+    // MOUSE — PAN
     // ------------------------------------------------------------
     const handleMouseDown = (e) => {
         if (scale <= 1) return;
@@ -109,10 +202,11 @@ function ImageViewer({ images, initialIndex = 0, onClose }) {
         if (!touchStateRef.current.isPanning) return;
         const dx = e.clientX - touchStateRef.current.startX;
         const dy = e.clientY - touchStateRef.current.startY;
-        setPosition({
-            x: touchStateRef.current.startPanX + dx,
-            y: touchStateRef.current.startPanY + dy,
-        });
+
+        const nx = touchStateRef.current.startPanX + dx;
+        const ny = touchStateRef.current.startPanY + dy;
+
+        setPosition(clampPosition(nx, ny, scale));
     };
 
     const handleMouseUp = () => {
@@ -124,13 +218,12 @@ function ImageViewer({ images, initialIndex = 0, onClose }) {
     // ------------------------------------------------------------
     const getDistance = (touches) => {
         const [a, b] = touches;
-        const dx = a.clientX - b.clientX;
-        const dy = a.clientY - b.clientY;
-        return Math.hypot(dx, dy);
+        return Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
     };
 
     const handleTouchStart = (e) => {
         const t = touchStateRef.current;
+
         if (e.touches.length === 2) {
             t.isPinching = true;
             t.startDistance = getDistance(e.touches);
@@ -138,8 +231,11 @@ function ImageViewer({ images, initialIndex = 0, onClose }) {
             t.isPanning = false;
         } else if (e.touches.length === 1) {
             const now = Date.now();
+
+            // Duplo toque
             if (now - t.lastTap < 300) {
-                setScale((s) => (s > 1 ? 1 : 2.5));
+                const nextScale = scale > 1 ? 1 : 2.5;
+                setScale(nextScale);
                 setPosition({ x: 0, y: 0 });
                 t.lastTap = 0;
                 return;
@@ -166,8 +262,14 @@ function ImageViewer({ images, initialIndex = 0, onClose }) {
             e.preventDefault();
             const distance = getDistance(e.touches);
             const ratio = distance / t.startDistance;
-            const newScale = Math.max(1, Math.min(5, t.startScale * ratio));
+            const newScale = Math.min(
+                MAX_SCALE,
+                Math.max(MIN_SCALE, t.startScale * ratio)
+            );
             setScale(newScale);
+            setPosition((prev) =>
+                newScale <= 1 ? { x: 0, y: 0 } : clampPosition(prev.x, prev.y, newScale)
+            );
             return;
         }
 
@@ -175,26 +277,24 @@ function ImageViewer({ images, initialIndex = 0, onClose }) {
             e.preventDefault();
             const dx = e.touches[0].clientX - t.startX;
             const dy = e.touches[0].clientY - t.startY;
-            setPosition({
-                x: t.startPanX + dx,
-                y: t.startPanY + dy,
-            });
+            const nx = t.startPanX + dx;
+            const ny = t.startPanY + dy;
+            setPosition(clampPosition(nx, ny, scale));
         }
     };
 
     const handleTouchEnd = (e) => {
         const t = touchStateRef.current;
 
+        // Swipe para trocar imagem (só quando sem zoom)
         if (
             !t.isPanning &&
             !t.isPinching &&
             scale <= 1 &&
             e.changedTouches.length === 1
         ) {
-            const endX = e.changedTouches[0].clientX;
-            const endY = e.changedTouches[0].clientY;
-            const dx = endX - t.startX;
-            const dy = endY - t.startY;
+            const dx = e.changedTouches[0].clientX - t.startX;
+            const dy = e.changedTouches[0].clientY - t.startY;
 
             if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
                 if (dx < 0) goNext();
@@ -207,30 +307,25 @@ function ImageViewer({ images, initialIndex = 0, onClose }) {
     };
 
     // ------------------------------------------------------------
-    // ZOOM BUTTONS
+    // BOTÕES DE ZOOM
     // ------------------------------------------------------------
-    const zoomIn = () => setScale((s) => Math.min(s + 0.5, 5));
-    const zoomOut = () => {
-        setScale((s) => {
-            const next = Math.max(s - 0.5, 1);
-            if (next === 1) setPosition({ x: 0, y: 0 });
-            return next;
-        });
-    };
-    const resetZoom = () => {
-        setScale(1);
-        setPosition({ x: 0, y: 0 });
-    };
+    const zoomIn = () => applyZoom(scale + 0.5);
+    const zoomOut = () => applyZoom(scale - 0.5);
+    const resetZoom = () => resetTransform();
 
+    // ------------------------------------------------------------
+    // RENDER
+    // ------------------------------------------------------------
     return createPortal(
         <div
-            className={`image-viewer ${isClosing ? "image-viewer--closing" : "image-viewer--opening"}`}
+            className={`image-viewer ${
+                isClosing ? "image-viewer--closing" : "image-viewer--opening"
+            }`}
             ref={containerRef}
             onClick={(e) => {
                 if (e.target === containerRef.current) requestClose();
             }}
         >
-            {/* Botão fechar */}
             <button
                 className="image-viewer-close"
                 onClick={requestClose}
@@ -239,12 +334,10 @@ function ImageViewer({ images, initialIndex = 0, onClose }) {
                 ×
             </button>
 
-            {/* Contador */}
             <div className="image-viewer-counter">
                 {index + 1} / {images.length}
             </div>
 
-            {/* Controles de zoom */}
             <div className="image-viewer-controls">
                 <button onClick={zoomOut} aria-label="Zoom out" disabled={scale <= 1}>
                     −
@@ -252,12 +345,11 @@ function ImageViewer({ images, initialIndex = 0, onClose }) {
                 <button onClick={resetZoom} aria-label="Reset zoom">
                     {Math.round(scale * 100)}%
                 </button>
-                <button onClick={zoomIn} aria-label="Zoom in" disabled={scale >= 5}>
+                <button onClick={zoomIn} aria-label="Zoom in" disabled={scale >= MAX_SCALE}>
                     +
                 </button>
             </div>
 
-            {/* Setas de navegação */}
             {images.length > 1 && (
                 <>
                     <button
@@ -277,7 +369,6 @@ function ImageViewer({ images, initialIndex = 0, onClose }) {
                 </>
             )}
 
-            {/* Imagem */}
             <div
                 className="image-viewer-stage"
                 onWheel={handleWheel}
@@ -295,12 +386,18 @@ function ImageViewer({ images, initialIndex = 0, onClose }) {
                     alt={currentImage?.title || `Imagem ${index + 1}`}
                     className="image-viewer-img"
                     draggable={false}
+                    onLoad={handleImageLoad}
                     style={{
-                        transform: `translate(${position.x}px, ${position.y}px) scale(${scale})`,
-                        cursor: scale > 1 ? (touchStateRef.current.isPanning ? "grabbing" : "grab") : "default",
-                        transition: touchStateRef.current.isPinching
+                        transform: `translate3d(${position.x}px, ${position.y}px, 0) scale(${scale})`,
+                        cursor:
+                            scale > 1
+                                ? touchStateRef.current.isPanning
+                                    ? "grabbing"
+                                    : "grab"
+                                : "default",
+                        transition: touchStateRef.current.isPanning
                             ? "none"
-                            : "transform 0.2s ease",
+                            : "transform 0.15s ease-out",
                     }}
                 />
             </div>

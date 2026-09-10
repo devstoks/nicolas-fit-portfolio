@@ -1,13 +1,11 @@
-// src/components/ConfirmModal/ConfirmModal.jsx
 import { useEffect } from "react";
+import { createPortal } from "react-dom";
 import "./ConfirmModal.css";
 
 function ConfirmModal({ isOpen, onClose, onConfirm, message, title }) {
     useEffect(() => {
         if (!isOpen) return;
-
         document.body.style.overflow = "hidden";
-
         return () => {
             document.body.style.overflow = "";
         };
@@ -15,12 +13,9 @@ function ConfirmModal({ isOpen, onClose, onConfirm, message, title }) {
 
     if (!isOpen) return null;
 
-    return (
+    return createPortal(
         <div className="confirm-overlay" onClick={onClose}>
-            <div
-                className="confirm-content"
-                onClick={(e) => e.stopPropagation()}
-            >
+            <div className="confirm-content" onClick={(e) => e.stopPropagation()}>
                 <div className="confirm-icon">
                     <span>⚠️</span>
                 </div>
@@ -31,23 +26,22 @@ function ConfirmModal({ isOpen, onClose, onConfirm, message, title }) {
                 </div>
 
                 <div className="confirm-footer">
-                    <button
-                        className="confirm-btn-cancel"
-                        onClick={onClose}
-                    >
+                    <button className="confirm-btn-cancel" onClick={onClose}>
                         Cancelar
                     </button>
                     <button
                         className="confirm-btn-confirm"
                         onClick={() => {
                             onConfirm();
+                            onClose();
                         }}
                     >
                         Sair mesmo assim
                     </button>
                 </div>
             </div>
-        </div>
+        </div>,
+        document.body
     );
 }
 

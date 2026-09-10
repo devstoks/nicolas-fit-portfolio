@@ -17,7 +17,7 @@
     touch-action: none;
 }
 
-/* Entrada: fade + leve zoom na imagem */
+/* Entrada: fade do container */
 .image-viewer--opening {
     animation: viewer-fade-in 0.3s ease-out forwards;
 }
@@ -25,7 +25,7 @@
 /* Saída: fade out */
 .image-viewer--closing {
     animation: viewer-fade-out 0.25s ease-in forwards;
-    pointer-events: none; /* evita cliques durante o fechamento */
+    pointer-events: none;
 }
 
 @keyframes viewer-fade-in {
@@ -36,22 +36,6 @@
 @keyframes viewer-fade-out {
     from { opacity: 1; }
     to { opacity: 0; }
-}
-
-/* Imagem também anima na entrada */
-.image-viewer--opening .image-viewer-img {
-    animation: viewer-img-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-@keyframes viewer-img-in {
-    from {
-        opacity: 0;
-        transform: scale(0.95);
-    }
-    to {
-        opacity: 1;
-        transform: scale(1);
-    }
 }
 
 /* ============================================================
@@ -70,6 +54,12 @@
     position: relative;
 }
 
+/* ============================================================
+   IMAGEM
+   ATENÇÃO: sem animação de transform aqui.
+   O transform inline (zoom/pan) é controlado pelo React.
+   ============================================================ */
+
 .image-viewer-img {
     max-width: 90vw;
     max-height: 90vh;
@@ -80,10 +70,21 @@
     object-fit: contain;
 
     transform-origin: center center;
-    will-change: transform;
+
+    /* ❌ REMOVIDO will-change: transform (cria stacking context e trava durante zoom) */
+    /* will-change: transform; */
+
     pointer-events: none;
     -webkit-user-select: none;
     user-select: none;
+
+    /* ✅ Animação de entrada SÓ na opacidade — não mexe no transform */
+    animation: viewer-img-fade 0.35s ease-out;
+}
+
+@keyframes viewer-img-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
 }
 
 /* ============================================================

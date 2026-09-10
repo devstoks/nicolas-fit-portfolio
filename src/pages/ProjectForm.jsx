@@ -9,7 +9,7 @@ import {
 import ProjectDetails from "../components/ProjectDetails/ProjectDetails";
 import GalleryGrid from "../components/GalleryGrid/GalelleryGrid";
 import UploadModal from "../components/UploadModal/UploadModal";
-import ErrorModal from "../components/ErroModal/erroModal";
+import ErrorModal from "../components/ErroModal/ErroModal";
 import ConfirmModal from "../components/ConfirmModel/ConfimrModal";
 import "./ProjectForm.css";
 
@@ -84,9 +84,8 @@ function ProjectForm() {
     const { id } = useParams();
     const isEditMode = Boolean(id);
 
-    // Limite de tamanho: 5MB
-    const MAX_FILE_SIZE = 5 * 1024 * 1024;
-
+    // Limite de tamanho: 20MB
+    const MAX_FILE_SIZE = 20 * 1024 * 1024;
     // Valores iniciais para comparação
     const [initialValues, setInitialValues] = useState({
         title: "",
@@ -133,7 +132,7 @@ function ProjectForm() {
 
     const [loadingProject, setLoadingProject] = useState(isEditMode);
     const [hasChanges, setHasChanges] = useState(false);
-    
+
     // Flag para controlar quando o projeto foi carregado
     const isInitialLoad = useRef(true);
     // Guarda a localização atual para detectar mudanças de rota
@@ -206,7 +205,7 @@ function ProjectForm() {
                     },
                     message: "Você tem alterações não salvas. Tem certeza que deseja sair? Todas as mudanças serão perdidas."
                 });
-                
+
                 navigate(currentPath);
                 return;
             }
@@ -218,7 +217,7 @@ function ProjectForm() {
     // ============================================================
     useEffect(() => {
         let unblock = null;
-        
+
         if (navigate && hasChanges && !isSubmitting && !saving) {
             unblock = navigate((toLocation) => {
                 if (confirmModal.isOpen) {
@@ -236,7 +235,7 @@ function ProjectForm() {
                     },
                     message: "Você tem alterações não salvas. Tem certeza que deseja sair? Todas as mudanças serão perdidas."
                 });
-                
+
                 return false;
             });
         }
@@ -457,7 +456,7 @@ function ProjectForm() {
     function handleEditContainer(action, data) {
         console.log("✏️ Action recebida:", action);
         console.log("📦 Data recebida:", data);
-        
+
         if (action === 'moveUp' || action === 'moveDown') {
             handleMoveContainer(action === 'moveUp' ? 'up' : 'down', data);
         } else if (action === 'edit') {
@@ -616,7 +615,7 @@ function ProjectForm() {
             const flatImages = getFlatImages();
 
             let finalHeroImage = "";
-            
+
             if (heroImageUrl) {
                 finalHeroImage = heroImageUrl;
             } else if (heroImageId) {
@@ -819,9 +818,9 @@ function ProjectForm() {
                                 <div className="sidebar-card-body">
                                     <div className="image-preview-small hero-preview">
                                         {heroImageUrl ? (
-                                            <img 
-                                                src={`http://localhost:8080${heroImageUrl}`} 
-                                                alt="Hero Custom" 
+                                            <img
+                                                src={`http://localhost:8080${heroImageUrl}`}
+                                                alt="Hero Custom"
                                             />
                                         ) : heroImageId ? (
                                             <>
@@ -885,7 +884,7 @@ function ProjectForm() {
                                     </div>
 
                                     <p className="hero-hint">
-                                        Clique no ícone ★ em uma imagem da galeria para selecioná-la como Hero,<br/>
+                                        Clique no ícone ★ em uma imagem da galeria para selecioná-la como Hero,<br />
                                         ou faça upload de uma imagem personalizada acima.
                                     </p>
                                 </div>
@@ -946,7 +945,7 @@ function ProjectForm() {
             />
 
             {/* Modal de Erro */}
-            <ErrorModal 
+            <ErrorModal
                 isOpen={modalError.isOpen}
                 onClose={closeModalError}
                 message={modalError.message}

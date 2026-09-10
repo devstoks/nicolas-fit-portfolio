@@ -1,10 +1,11 @@
 import { useState, useRef, useEffect } from "react";
+import { createPortal } from "react-dom";
 import { uploadFile } from "../../services/api";
-import { 
-    FiImage, 
-    FiGrid, 
-    FiMaximize, 
-    FiMinimize2, 
+import {
+    FiImage,
+    FiGrid,
+    FiMaximize,
+    FiMinimize2,
     FiLayout,
     FiPlus,
     FiX,
@@ -22,70 +23,31 @@ function UploadModal({ isOpen, onClose, onAddContainer, editContainer = null, va
     const [uploading, setUploading] = useState(false);
     const [error, setError] = useState("");
     const fileInputRef = useRef(null);
-    const replaceInputRef = useRef(null); // <-- NOVO REF PARA SUBSTITUIÇÃO
+    const replaceInputRef = useRef(null);
     const isEditMode = Boolean(editContainer);
 
     const layoutOptions = [
-        { 
-            value: "half", 
-            label: "Half (1/2)", 
-            icon: "▐▌",
-            description: "2 imagens lado a lado",
-            count: 2,
-            countLabel: "2 imagens"
-        },
-        { 
-            value: "wide", 
-            label: "Wide (16:9)", 
-            icon: "▀",
-            description: "1 imagem panorâmica",
-            count: 1,
-            countLabel: "1 imagem"
-        },
-        { 
-            value: "third", 
-            label: "Third (1/3)", 
-            icon: "▐▀▌",
-            description: "3 imagens lado a lado",
-            count: 3,
-            countLabel: "3 imagens"
-        },
-        { 
-            value: "full", 
-            label: "Full", 
-            icon: "█",
-            description: "1 imagem em destaque",
-            count: 1,
-            countLabel: "1 imagem"
-        },
+        { value: "half", label: "Half (1/2)", icon: "▐▌", description: "2 imagens lado a lado", count: 2, countLabel: "2 imagens" },
+        { value: "wide", label: "Wide (16:9)", icon: "▀", description: "1 imagem panorâmica", count: 1, countLabel: "1 imagem" },
+        { value: "third", label: "Third (1/3)", icon: "▐▀▌", description: "3 imagens lado a lado", count: 3, countLabel: "3 imagens" },
+        { value: "full", label: "Full", icon: "█", description: "1 imagem em destaque", count: 1, countLabel: "1 imagem" },
     ];
 
     const currentLayout = layoutOptions.find(opt => opt.value === selectedLayout);
     const requiredCount = currentLayout?.count || 1;
 
-    // ============================================================
-    // PREENCHER DADOS DO CONTAINER PARA EDIÇÃO
-    // ============================================================
+    // Preencher dados do container para edição
     useEffect(() => {
-        console.log("📦 EditContainer recebido:", editContainer);
         if (editContainer && isOpen) {
             setSelectedLayout(editContainer.type || "half");
-            
             const images = editContainer.images || [];
             const previewUrls = images.map(img => {
-                if (img.image && img.image.startsWith('http')) {
-                    return img.image;
-                }
-                if (img.image && img.image.startsWith('/uploads/')) {
-                    return `http://localhost:8080${img.image}`;
-                }
+                if (img.image && img.image.startsWith('http')) return img.image;
+                if (img.image && img.image.startsWith('/uploads/')) return `http://localhost:8080${img.image}`;
                 return img.image;
             });
-            
-            console.log("🖼️ Previews:", previewUrls);
             setPreviews(previewUrls);
-            
-            setSelectedFiles(images.map((img, index) => ({ 
+            setSelectedFiles(images.map((img, index) => ({
                 id: img.id,
                 url: previewUrls[index] || img.image,
                 isExisting: true,
@@ -97,14 +59,19 @@ function UploadModal({ isOpen, onClose, onAddContainer, editContainer = null, va
 
     // Resetar modal quando fechar
     useEffect(() => {
-        if (!isOpen) {
-            resetModal();
+        if (!isOpen) resetModal();
+    }, [isOpen]);
+
+    // Bloquear scroll do body quando aberto
+    useEffect(() => {
+        if (isOpen) {
+            document.body.style.overflow = "hidden";
+            return () => {
+                document.body.style.overflow = "";
+            };
         }
     }, [isOpen]);
 
-    // ============================================================
-    // HANDLE FILE SELECT COM VALIDAÇÃO DE TAMANHO
-    // ============================================================
     const handleFileSelect = (event) => {
         const files = Array.from(event.target.files);
         if (!files.length) return;
@@ -113,16 +80,16 @@ function UploadModal({ isOpen, onClose, onAddContainer, editContainer = null, va
         let hasError = false;
 
         for (const file of files) {
-            if (validateFileSize) {
+            if (typeof validateFileSize === "function") {
                 if (!validateFileSize(file)) {
                     hasError = true;
                     continue;
                 }
             } else {
-                const MAX_SIZE = 5 * 1024 * 1024;
+                const MAX_SIZE = 20 * 1024 * 1024;
                 if (file.size > MAX_SIZE) {
                     const sizeInMB = (file.size / (1024 * 1024)).toFixed(2);
-                    setError(`A imagem "${file.name}" tem ${sizeInMB}MB e excede o limite de 5MB.`);
+                    setError(`A imagem "${file.name}" tem ${sizeInMB}MB e excede o limite de 20MB.`);
                     hasError = true;
                     continue;
                 }
@@ -134,7 +101,6 @@ function UploadModal({ isOpen, onClose, onAddContainer, editContainer = null, va
             event.target.value = "";
             return;
         }
-
         if (validFiles.length === 0) {
             event.target.value = "";
             return;
@@ -151,11 +117,8 @@ function UploadModal({ isOpen, onClose, onAddContainer, editContainer = null, va
                     event.target.value = "";
                     return;
                 }
-                
                 const firstExistingIndex = selectedFiles.findIndex(f => f.isExisting);
-                if (firstExistingIndex !== -1) {
-                    handleRemoveFile(firstExistingIndex);
-                }
+                if (firstExistingIndex !== -1) handleRemoveFile(firstExistingIndex);
             }
         }
 
@@ -187,25 +150,14 @@ function UploadModal({ isOpen, onClose, onAddContainer, editContainer = null, va
 
     const handleRemoveFile = (index) => {
         const fileToRemove = selectedFiles[index];
-        
         if (fileToRemove?.isExisting) {
-            if (!window.confirm("Remover esta imagem existente? Ela será substituída.")) {
-                return;
-            }
+            if (!window.confirm("Remover esta imagem existente? Ela será substituída.")) return;
         }
-        
         setSelectedFiles(prev => prev.filter((_, i) => i !== index));
         setPreviews(prev => prev.filter((_, i) => i !== index));
     };
 
-    // ============================================================
-    // HANDLE UPLOAD
-    // ============================================================
     const handleUpload = async () => {
-        console.log("🚀 Iniciando upload...");
-        console.log("📋 selectedFiles:", selectedFiles);
-        console.log("📊 requiredCount:", requiredCount);
-
         if (selectedFiles.length !== requiredCount) {
             setError(`Selecione exatamente ${requiredCount} imagem(ns) para o layout ${selectedLayout}.`);
             return;
@@ -216,10 +168,7 @@ function UploadModal({ isOpen, onClose, onAddContainer, editContainer = null, va
 
         try {
             const uploadedUrls = [];
-
             for (const fileData of selectedFiles) {
-                console.log("📄 Processando arquivo:", fileData);
-                
                 if (fileData.isExisting && fileData.url) {
                     let url = fileData.url;
                     if (url.startsWith('http://localhost:8080')) {
@@ -227,18 +176,13 @@ function UploadModal({ isOpen, onClose, onAddContainer, editContainer = null, va
                     }
                     uploadedUrls.push(url);
                 } else if (fileData.file) {
-                    if (validateFileSize && !validateFileSize(fileData.file)) {
-                        throw new Error(`A imagem "${fileData.file.name}" excede o limite de tamanho.`);
-                    }
                     const url = await uploadFile(fileData.file);
                     uploadedUrls.push(url);
                 } else {
                     throw new Error("Dados da imagem inválidos.");
                 }
             }
-            
-            console.log("✅ URLs carregadas:", uploadedUrls);
-            
+
             const container = {
                 id: isEditMode ? editContainer.id : `container-${Date.now()}`,
                 type: selectedLayout,
@@ -253,16 +197,13 @@ function UploadModal({ isOpen, onClose, onAddContainer, editContainer = null, va
                     };
                 })
             };
-            
-            console.log("📦 Container final:", container);
-            
+
             if (typeof onAddContainer === 'function') {
                 onAddContainer(container);
                 onClose();
                 resetModal();
             } else {
                 setError("Erro: função de adicionar container não disponível.");
-                console.error('❌ onAddContainer não é uma função');
             }
         } catch (err) {
             console.error("❌ Erro no upload:", err);
@@ -278,16 +219,11 @@ function UploadModal({ isOpen, onClose, onAddContainer, editContainer = null, va
         setSelectedLayout("half");
         setError("");
         setUploading(false);
-        if (fileInputRef.current) {
-            fileInputRef.current.value = "";
-        }
-        if (replaceInputRef.current) {
-            replaceInputRef.current.value = "";
-        }
+        if (fileInputRef.current) fileInputRef.current.value = "";
+        if (replaceInputRef.current) replaceInputRef.current.value = "";
     };
 
     const handleClose = () => {
-        console.log("🔒 Fechando modal de upload");
         resetModal();
         onClose();
     };
@@ -295,60 +231,46 @@ function UploadModal({ isOpen, onClose, onAddContainer, editContainer = null, va
     const handleLayoutChange = (layout) => {
         const hasNewFiles = selectedFiles.some(f => !f.isExisting);
         if (hasNewFiles && selectedFiles.length > 0) {
-            if (!window.confirm("Mudar o layout irá limpar as imagens selecionadas. Continuar?")) {
-                return;
-            }
+            if (!window.confirm("Mudar o layout irá limpar as imagens selecionadas. Continuar?")) return;
             setSelectedFiles([]);
             setPreviews([]);
         }
-        
         setSelectedLayout(layout);
         setError("");
-        if (fileInputRef.current) {
-            fileInputRef.current.value = "";
-        }
-        if (replaceInputRef.current) {
-            replaceInputRef.current.value = "";
-        }
+        if (fileInputRef.current) fileInputRef.current.value = "";
+        if (replaceInputRef.current) replaceInputRef.current.value = "";
     };
 
-    // ============================================================
-    // FUNÇÃO DE SUBSTITUIÇÃO - CORRIGIDA
-    // ============================================================
     const handleReplaceImage = (index) => {
-        console.log("🔄 Substituindo imagem no índice:", index);
-        
-        // Dispara o clique no input de substituição
         if (replaceInputRef.current) {
-            // Limpa o input antes de abrir
             replaceInputRef.current.value = "";
-            // Dispara o clique
             replaceInputRef.current.click();
-            // Guarda o índice para ser usado no onChange
             replaceInputRef.current.dataset.replaceIndex = index;
         }
     };
 
-    // ============================================================
-    // HANDLE REPLACE FILE SELECT
-    // ============================================================
     const handleReplaceFileSelect = (event) => {
         const files = Array.from(event.target.files);
         if (!files.length) return;
 
         const file = files[0];
         const index = parseInt(event.target.dataset.replaceIndex || '0');
-        
-        console.log("📄 Arquivo selecionado para substituição:", file.name);
-        console.log("📌 Índice:", index);
-        
-        // Valida o tamanho
-        if (validateFileSize && !validateFileSize(file)) {
-            event.target.value = "";
-            return;
+
+        if (typeof validateFileSize === "function") {
+            if (!validateFileSize(file)) {
+                event.target.value = "";
+                return;
+            }
+        } else {
+            const MAX_SIZE = 20 * 1024 * 1024;
+            if (file.size > MAX_SIZE) {
+                const sizeInMB = (file.size / (1024 * 1024)).toFixed(2);
+                setError(`A imagem "${file.name}" tem ${sizeInMB}MB e excede o limite de 20MB.`);
+                event.target.value = "";
+                return;
+            }
         }
 
-        // Atualiza o arquivo existente
         setSelectedFiles(prev => {
             const newFiles = [...prev];
             if (newFiles[index]) {
@@ -363,14 +285,11 @@ function UploadModal({ isOpen, onClose, onAddContainer, editContainer = null, va
             return newFiles;
         });
 
-        // Atualiza o preview
         const reader = new FileReader();
         reader.onload = (e) => {
             setPreviews(prev => {
                 const newPreviews = [...prev];
-                if (newPreviews[index]) {
-                    newPreviews[index] = e.target.result;
-                }
+                if (newPreviews[index]) newPreviews[index] = e.target.result;
                 return newPreviews;
             });
         };
@@ -382,7 +301,8 @@ function UploadModal({ isOpen, onClose, onAddContainer, editContainer = null, va
 
     if (!isOpen) return null;
 
-    return (
+    // ✅ RENDERIZA VIA PORTAL DIRETO NO BODY
+    return createPortal(
         <div className="upload-modal-overlay" onClick={handleClose}>
             <div className="upload-modal" onClick={(e) => e.stopPropagation()}>
                 <div className="upload-modal-header">
@@ -396,7 +316,6 @@ function UploadModal({ isOpen, onClose, onAddContainer, editContainer = null, va
                 </div>
 
                 <div className="upload-modal-body">
-                    {/* Seleção de Layout */}
                     <div className="upload-section">
                         <div className="upload-section-header">
                             <FiLayout size={18} />
@@ -424,7 +343,6 @@ function UploadModal({ isOpen, onClose, onAddContainer, editContainer = null, va
                         </div>
                     </div>
 
-                    {/* Status do upload */}
                     <div className="upload-section">
                         <div className="upload-status">
                             <div className="upload-status-left">
@@ -448,8 +366,7 @@ function UploadModal({ isOpen, onClose, onAddContainer, editContainer = null, va
                             </div>
                         </div>
 
-                        {/* Upload Area */}
-                        <div 
+                        <div
                             className={`upload-area ${previews.length > 0 ? 'has-preview' : ''}`}
                             onClick={() => {
                                 if (selectedFiles.length < requiredCount) {
@@ -462,14 +379,14 @@ function UploadModal({ isOpen, onClose, onAddContainer, editContainer = null, va
                                     {previews.map((preview, index) => {
                                         const fileData = selectedFiles[index];
                                         const isExisting = fileData?.isExisting || false;
-                                        
+
                                         return (
                                             <div key={index} className="preview-card">
                                                 <div className="preview-card-image-wrapper">
-                                                    <img 
-                                                        src={preview} 
-                                                        alt={`Preview ${index + 1}`} 
-                                                        className="preview-card-image" 
+                                                    <img
+                                                        src={preview}
+                                                        alt={`Preview ${index + 1}`}
+                                                        className="preview-card-image"
                                                         onError={(e) => {
                                                             e.target.src = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"%3E%3Crect width="100" height="100" fill="%23f0f0f0"/%3E%3Ctext x="50" y="50" text-anchor="middle" dy=".3em" fill="%23999" font-family="sans-serif" font-size="12"%3EImagem%3C/text%3E%3C/svg%3E';
                                                         }}
@@ -478,7 +395,7 @@ function UploadModal({ isOpen, onClose, onAddContainer, editContainer = null, va
                                                         <span className="preview-card-number">#{index + 1}</span>
                                                         {isExisting ? (
                                                             <>
-                                                                <button 
+                                                                <button
                                                                     className="preview-card-replace"
                                                                     onClick={(e) => {
                                                                         e.stopPropagation();
@@ -495,7 +412,7 @@ function UploadModal({ isOpen, onClose, onAddContainer, editContainer = null, va
                                                                 </span>
                                                             </>
                                                         ) : (
-                                                            <button 
+                                                            <button
                                                                 className="preview-card-remove"
                                                                 onClick={(e) => {
                                                                     e.stopPropagation();
@@ -526,7 +443,7 @@ function UploadModal({ isOpen, onClose, onAddContainer, editContainer = null, va
                                         );
                                     })}
                                     {previews.length < requiredCount && (
-                                        <div 
+                                        <div
                                             className="preview-card preview-card-placeholder"
                                             onClick={(e) => {
                                                 e.stopPropagation();
@@ -548,7 +465,7 @@ function UploadModal({ isOpen, onClose, onAddContainer, editContainer = null, va
                                     )}
                                 </div>
                             ) : (
-                                <div 
+                                <div
                                     className="upload-placeholder"
                                     onClick={(e) => {
                                         e.stopPropagation();
@@ -559,7 +476,7 @@ function UploadModal({ isOpen, onClose, onAddContainer, editContainer = null, va
                                     <p>Clique para selecionar {requiredCount} imagem(ns)</p>
                                     <span>
                                         <FiImage size={14} />
-                                        PNG, JPG, WEBP até 5MB cada
+                                        PNG, JPG, WEBP, GIF até 20MB cada
                                     </span>
                                     {isEditMode && editContainer?.images?.length > 0 && (
                                         <span className="edit-info">
@@ -570,8 +487,7 @@ function UploadModal({ isOpen, onClose, onAddContainer, editContainer = null, va
                                 </div>
                             )}
                         </div>
-                        
-                        {/* Input para adicionar novas imagens */}
+
                         <input
                             ref={fileInputRef}
                             type="file"
@@ -580,8 +496,6 @@ function UploadModal({ isOpen, onClose, onAddContainer, editContainer = null, va
                             className="hidden-input"
                             multiple
                         />
-                        
-                        {/* Input para substituir imagem existente */}
                         <input
                             ref={replaceInputRef}
                             type="file"
@@ -605,8 +519,8 @@ function UploadModal({ isOpen, onClose, onAddContainer, editContainer = null, va
                         <FiX size={16} />
                         Cancelar
                     </button>
-                    <button 
-                        className="modal-btn modal-btn-primary" 
+                    <button
+                        className="modal-btn modal-btn-primary"
                         onClick={handleUpload}
                         disabled={selectedFiles.length !== requiredCount || uploading}
                     >
@@ -618,7 +532,7 @@ function UploadModal({ isOpen, onClose, onAddContainer, editContainer = null, va
                         ) : (
                             <>
                                 <FiUpload size={18} />
-                                {isEditMode 
+                                {isEditMode
                                     ? `Atualizar Container (${selectedFiles.length} imagens)`
                                     : `Criar Container (${selectedFiles.length} imagens)`
                                 }
@@ -627,7 +541,8 @@ function UploadModal({ isOpen, onClose, onAddContainer, editContainer = null, va
                     </button>
                 </div>
             </div>
-        </div>
+        </div>,
+        document.body
     );
 }
 

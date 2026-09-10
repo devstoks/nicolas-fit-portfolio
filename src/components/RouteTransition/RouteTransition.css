@@ -2,7 +2,7 @@
    Root
    ============================================================ */
 .route-transition-root {
-    position: relative;
+    /* ❌ REMOVIDO position: relative (criava stacking context) */
     width: 100%;
     min-height: 100vh;
 }
@@ -15,19 +15,26 @@
     inset: 0;
     z-index: 9998;
 
-    background: transparent;             /* ← sem fundo branco */
+    background: transparent;
     backdrop-filter: blur(0px);
     -webkit-backdrop-filter: blur(0px);
 
     opacity: 0;
     pointer-events: none;
 
-    transition: opacity 0.3s ease, backdrop-filter 0.3s ease, -webkit-backdrop-filter 0.3s ease;
+    /* ✅ Evita criar containing block para elementos fixed */
+    isolation: isolate;
+    contain: strict;
+
+    transition:
+        opacity 0.3s ease,
+        backdrop-filter 0.3s ease,
+        -webkit-backdrop-filter 0.3s ease;
 }
 
 .route-transition-blur--active {
     opacity: 1;
-    backdrop-filter: blur(3px);          /* ← bem mais leve */
+    backdrop-filter: blur(3px);
     -webkit-backdrop-filter: blur(3px);
     pointer-events: auto;
 }
@@ -37,5 +44,24 @@
    ============================================================ */
 .route-transition-content {
     animation: page-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
-    will-change: opacity, transform;
+}
+
+/* ============================================================
+   Acessibilidade — respeita prefers-reduced-motion
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+    .route-transition-content {
+        animation: none;
+    }
+
+    .route-transition-blur {
+        transition: none;
+    }
+
+    .route-transition-blur--active {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        background: rgba(0, 0, 0, 0.05);
+        opacity: 1;
+    }
 }
