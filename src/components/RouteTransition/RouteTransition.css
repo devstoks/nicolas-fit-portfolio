@@ -1,0 +1,41 @@
+/* ============================================================
+   Root
+   ============================================================ */
+.route-transition-root {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+}
+
+/* ============================================================
+   Overlay que borra a página de saída
+   ============================================================ */
+.route-transition-blur {
+    position: fixed;
+    inset: 0;
+    z-index: 9998;
+
+    background: transparent;             /* ← sem fundo branco */
+    backdrop-filter: blur(0px);
+    -webkit-backdrop-filter: blur(0px);
+
+    opacity: 0;
+    pointer-events: none;
+
+    transition: opacity 0.3s ease, backdrop-filter 0.3s ease, -webkit-backdrop-filter 0.3s ease;
+}
+
+.route-transition-blur--active {
+    opacity: 1;
+    backdrop-filter: blur(3px);          /* ← bem mais leve */
+    -webkit-backdrop-filter: blur(3px);
+    pointer-events: auto;
+}
+
+/* ============================================================
+   Conteúdo que surge a cada troca de rota
+   ============================================================ */
+.route-transition-content {
+    animation: page-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    will-change: opacity, transform;
+}

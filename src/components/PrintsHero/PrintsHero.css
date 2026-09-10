@@ -1,0 +1,86 @@
+.prints-hero {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+.prints-hero-container {
+  width: 100%;
+  max-width: 1400px;
+}
+
+.prints-hero-image-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 21 / 9;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #1a1a1a;
+}
+
+.prints-hero-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.prints-hero-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 40px 60px;
+  background: linear-gradient(to top, rgba(0,0,0,0.5) 0%, transparent 100%);
+}
+
+.prints-hero-title {
+  font-family: "Courier New", monospace;
+  font-size: clamp(24px, 4vw, 56px);
+  color: #fff;
+  font-weight: 300;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .prints-hero {
+    padding: 0 15px;
+  }
+
+  .prints-hero-image-wrapper {
+    aspect-ratio: 16 / 9;
+    border-radius: 6px;
+  }
+
+  .prints-hero-overlay {
+    padding: 20px 30px;
+  }
+
+  .prints-hero-title {
+    font-size: clamp(18px, 3vw, 32px);
+    letter-spacing: 2px;
+  }
+}
+
+@media (max-width: 480px) {
+  .prints-hero {
+    padding: 0 10px;
+  }
+
+  .prints-hero-image-wrapper {
+    aspect-ratio: 4 / 3;
+    border-radius: 4px;
+  }
+
+  .prints-hero-overlay {
+    padding: 15px 20px;
+  }
+
+  .prints-hero-title {
+    font-size: 16px;
+    letter-spacing: 1px;
+  }
+}

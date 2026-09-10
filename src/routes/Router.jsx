@@ -9,35 +9,37 @@ import PrivateRoute from "./PrivateRoute";
 import ProjectsList from "../pages/ProjectList";
 import ProjectForm from "../pages/ProjectForm";
 import Settings from "../pages/Settings";
+import Prints from "../pages/Prints";
+import Personalization from "../pages/Personalization";
+
+import RouteTransition from "../components/RouteTransition/RouteTransition";
 
 function Router() {
     return (
         <BrowserRouter>
-            <Routes>
-
-                <Route path="/" element={<Home />} />
-
-                <Route path="/project/:id" element={<Project />} />
-
-                <Route path="/login" element={<Login />} />
-
-                <Route
-                    path="/dashboard"
-                    element={
-                        <PrivateRoute>
-                            <Dashboard />
-                        </PrivateRoute>
-                    }
-                >
-                    <Route index element={<ProjectsList />} />
-                    <Route path="projects/new" element={<ProjectForm />} />
-                    <Route path="projects/edit/:id" element={<ProjectForm />} />
-                    <Route path="settings" element={<Settings />} />
-                </Route>
-
-                <Route path="*" element={<NotFound />} />
-
-            </Routes>
+            <RouteTransition>
+                <Routes>
+                    <Route path="/" element={<Home />} />
+                    <Route path="/project/:id" element={<Project />} />
+                    <Route path="/prints" element={<Prints />} />
+                    <Route path="/login" element={<Login />} />
+                    <Route
+                        path="/dashboard"
+                        element={
+                            <PrivateRoute>
+                                <Dashboard />
+                            </PrivateRoute>
+                        }
+                    >
+                        <Route index element={<ProjectsList />} />
+                        <Route path="projects/new" element={<ProjectForm />} />
+                        <Route path="projects/edit/:id" element={<ProjectForm />} />
+                        <Route path="personalization" element={<Personalization />} />
+                        <Route path="settings" element={<Settings />} />
+                    </Route>
+                    <Route path="*" element={<NotFound />} />
+                </Routes>
+            </RouteTransition>
         </BrowserRouter>
     );
 }

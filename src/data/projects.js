@@ -22,11 +22,12 @@ export const projetos = [
 
         thumbnail: samnd,
 
-        backgroundImage: project7,
+        backgroundImage: nadia,
 
         publicado: true,
 
         destaque: true,
+
 
         images: [
             {

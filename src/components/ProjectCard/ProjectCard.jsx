@@ -11,14 +11,14 @@ function ProjectCard({ projeto, onDelete }) {
         <div className="project-card">
             <div className="project-card-image">
                 {imagem ? (
-                    <img src={imagem} alt={projeto.titulo} />
+                    <img src={imagem} alt={projeto.title} />
                 ) : (
                     <div className="project-card-placeholder">Sem imagem</div>
                 )}
             </div>
 
             <div className="project-card-body">
-                <h3>{projeto.titulo}</h3>
+                <h3>{projeto.title}</h3>
 
                 <div className="project-card-actions">
                     <Link

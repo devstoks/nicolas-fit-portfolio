@@ -1,49 +1,246 @@
-/* ===== PROJECT CONTAINER ===== */
-.project {
-    width: min(92%, 1400px);
-    margin: 0 auto;
+/* ============================================================
+   PROJECT PAGE
+   ============================================================ */
+
+.project-page {
+    min-height: 100vh;
+    background-color: #ffffff;
+    position: relative;
+}
+
+
+/* ============================================================
+   BACKGROUND — SOMENTE NO TOPO
+   ============================================================ */
+
+.project-page::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+
+    height: 300px;
+
+    background-image: var(--project-background);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    pointer-events: none;
+
+    z-index: 0;
+}
+
+
+/* ============================================================
+   OVERLAY DO BACKGROUND
+   ============================================================ */
+
+.project-page::after {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+
+    height: 300px;
+
+    background: linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.15) 0%,
+        rgba(255, 255, 255, 0.35) 50%,
+        rgba(255, 255, 255, 1) 100%
+    );
+
+    pointer-events: none;
+
+    z-index: 0;
+}
+
+
+/* ============================================================
+   CONTEÚDO
+   ============================================================ */
+
+.project-page > * {
     position: relative;
     z-index: 1;
 }
 
-/* ===== BOTÃO VOLTAR ===== */
+
+/* ============================================================
+   MAIN
+   ============================================================ */
+
+.project-main {
+    padding-top: 80px;
+
+    min-height: 100vh;
+
+    position: relative;
+    z-index: 1;
+}
+
+
+/* ============================================================
+   CONTAINER DO PROJETO
+   ============================================================ */
+
+.project-container {
+    width: min(92%, 1400px);
+
+    margin: 0 auto;
+
+    position: relative;
+    z-index: 1;
+
+    /*
+     * Borda envolvendo todo o conteúdo
+     */
+    border: 3px solid rgba(92, 92, 92, 0.373);
+
+    /*
+     * Espaçamento interno
+     */
+    padding: 30px 40px 60px;
+
+    box-sizing: border-box;
+
+    /*
+     * Fundo branco/transparente
+     */
+    background: rgba(255, 255, 255, 0);
+}
+
+
+/* ============================================================
+   BOTÃO VOLTAR
+   ============================================================ */
+
 .back-button {
     display: flex;
     align-items: center;
     gap: 8px;
+
     background: none;
     border: none;
+
     font-size: 20px;
-    color: #ffffff;
+
+    color: #000000;
+
     cursor: pointer;
+
     margin-bottom: 25px;
-    transition: .25s;
+
+    transition: all 0.25s ease;
+
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.113);
 }
 
 .back-button:hover {
-    color: #111;
+    color: #373636;
     transform: translateX(-4px);
 }
 
-/* ===== RESPONSIVIDADE ===== */
+
+/* ============================================================
+   RESPONSIVIDADE
+   ============================================================ */
 
 @media screen and (max-width: 1024px) {
-    .project {
+
+    .project-container {
         width: 95%;
-        padding: 0 20px;
+        padding: 25px 30px 50px;
     }
+
 }
+
 
 @media screen and (max-width: 768px) {
-    .project {
-        width: 98%;
-        padding: 0 15px;
+
+    .project-main {
+        padding-top: 70px;
     }
+
+    .project-page::before,
+    .project-page::after {
+        height: 280px;
+    }
+
+    .project-container {
+        width: 92%;
+        padding: 20px 25px 45px;
+    }
+
+    .back-button {
+        font-size: 17px;
+        margin-bottom: 20px;
+    }
+
 }
 
+
 @media screen and (max-width: 480px) {
-    .project {
-        width: 100%;
-        padding: 0 12px;
+
+    .project-main {
+        padding-top: 60px;
+    }
+
+    .project-page::before,
+    .project-page::after {
+        height: 250px;
+    }
+
+    .project-container {
+        width: 94%;
+        padding: 15px 18px 35px;
+    }
+
+    .back-button {
+        font-size: 15px;
+        margin-bottom: 15px;
+    }
+
+}
+
+
+/* ============================================================
+   ANIMAÇÃO DE ENTRADA EM CASCATA
+   ============================================================ */
+
+/* Estado inicial: tudo invisível e deslocado pra baixo */
+.project-container > * {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: rise-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    will-change: opacity, transform;
+}
+
+/* Cascata: cada filho entra 80ms depois do anterior */
+.project-container > *:nth-child(1)  { animation-delay: 0.05s; }
+.project-container > *:nth-child(2)  { animation-delay: 0.13s; }
+.project-container > *:nth-child(3)  { animation-delay: 0.21s; }
+.project-container > *:nth-child(4)  { animation-delay: 0.29s; }
+.project-container > *:nth-child(5)  { animation-delay: 0.37s; }
+.project-container > *:nth-child(6)  { animation-delay: 0.45s; }
+.project-container > *:nth-child(7)  { animation-delay: 0.53s; }
+.project-container > *:nth-child(8)  { animation-delay: 0.61s; }
+.project-container > *:nth-child(9)  { animation-delay: 0.69s; }
+.project-container > *:nth-child(10) { animation-delay: 0.77s; }
+.project-container > *:nth-child(n+11) { animation-delay: 0.85s; }
+
+@keyframes rise-up {
+    0% {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
     }
 }

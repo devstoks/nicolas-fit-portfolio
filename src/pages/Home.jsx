@@ -1,35 +1,174 @@
 import { useState, useEffect } from "react";
+
 import Header from "../components/Header/Header";
 import HeroCarousel from "../components/HeroCarousel/HeroCarousel";
 import GalleryCarousel from "../components/GalleryCarousel/GalleryCarousel";
+import ContactSection from "../components/ContactSection/ContactSection";
+
 import { getPublishedProjects } from "../services/projectsApi";
-import  ContactSection from "../components/ContactSection/ContactSection";
+import { getPersonalization } from "../services/personalizationApi";
+
+import "./Home.css";
+
+import testBackground from "../assets/images/projects/comidinha.png";
+
 function Home() {
     const [projetos, setProjetos] = useState([]);
     const [loading, setLoading] = useState(true);
+    const [homeBackground, setHomeBackground] = useState("");
 
     useEffect(() => {
         getPublishedProjects()
-            .then((data) => setProjetos(data))
-            .catch((error) => console.error("Erro ao buscar projetos:", error))
-            .finally(() => setLoading(false));
+            .then((data) => {
+                setProjetos(data);
+            })
+            .catch((error) => {
+                console.error(
+                    "Erro ao buscar projetos:",
+                    error
+                );
+            })
+            .finally(() => {
+                setLoading(false);
+            });
     }, []);
 
+    useEffect(() => {
+        const fetchHomeBackground = async () => {
+            try {
+                const data = await getPersonalization();
+
+                if (data.homeBackground) {
+                    setHomeBackground(data.homeBackground);
+                } else {
+                    setHomeBackground(testBackground);
+                }
+
+            } catch (error) {
+                console.error(
+                    "Erro ao carregar background:",
+                    error
+                );
+
+                setHomeBackground(testBackground);
+            }
+        };
+
+        fetchHomeBackground();
+    }, []);
+
+    /*
+     * Converte o caminho do background
+     */
+    const getBackgroundUrl = (url) => {
+        if (!url) {
+            return "none";
+        }
+
+        if (typeof url === "string") {
+
+            if (
+                url.startsWith("http://") ||
+                url.startsWith("https://")
+            ) {
+                return `url(${url})`;
+            }
+
+            if (
+                url.includes("/assets/") ||
+                url.includes("/src/")
+            ) {
+                return `url(${url})`;
+            }
+
+            if (url.startsWith("/uploads")) {
+                return `url(http://localhost:8080${url})`;
+            }
+
+            if (url.startsWith("/")) {
+                return `url(http://localhost:8080${url})`;
+            }
+        }
+
+        return `url(${url})`;
+    };
+
+    const backgroundUrl =
+        getBackgroundUrl(homeBackground);
+
+
+    /*
+     * SOMENTE projetos que possuem Hero participam
+     * do HeroCarousel.
+     *
+     * Projetos sem Hero continuam aparecendo normalmente
+     * na GalleryCarousel.
+     */
+    const projetosComHero = projetos.filter(
+        (projeto) =>
+            projeto.heroImage &&
+            projeto.heroImage.trim() !== ""
+    );
+
+
     if (loading) {
-        return <p>Carregando...</p>;
+        return (
+            <div className="home-page">
+                <Header />
+
+                <main className="home-main">
+                    <p>Carregando...</p>
+                </main>
+            </div>
+        );
     }
 
+
     return (
-        <>
+        <div
+            className="home-page"
+            style={{
+                "--home-background": backgroundUrl
+            }}
+        >
             <Header />
 
-            <HeroCarousel projetos={projetos} tempo={5000} />
+            <main className="home-main">
 
-            <GalleryCarousel projetos={projetos} />
+                <div className="home-hero-spacer">
+                    {/* Espaço antes do Hero */}
+                </div>
 
-            <ContactSection />
 
-        </>
+                {/* ==================================================
+                    HERO
+                    ================================================== */}
+
+                {projetosComHero.length > 0 && (
+                    <HeroCarousel
+                        projetos={projetosComHero}
+                        tempo={5000}
+                    />
+                )}
+
+
+                {/* ==================================================
+                    PROJETOS
+                    ================================================== */}
+
+                <GalleryCarousel
+                    projetos={projetos}
+                />
+
+
+                {/* ==================================================
+                    CONTATO
+                    ================================================== */}
+
+                <ContactSection />
+
+            </main>
+        </div>
     );
 }
 

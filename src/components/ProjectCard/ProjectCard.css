@@ -58,6 +58,12 @@
     font-weight: 500;
     border: none;
     cursor: pointer;
+    text-decoration: none;   /* ← remove o sublinhado do link */
+    display: inline-flex;    /* ← garante alinhamento correto */
+    align-items: center;
+    justify-content: center;
+    font-family: inherit;    /* ← mesma fonte do site, não a padrão de <a> */
+    line-height: 1;
 }
 
 .project-card-actions .btn-secondary {

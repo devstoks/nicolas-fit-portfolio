@@ -1,263 +1,390 @@
 .image-card {
-    background: #fafafa;
-    border-radius: 12px;
-    border: 2px solid #f0f0f0;
+    background: #ffffff;
+    border-radius: 16px;
+    border: 1px solid #f0f0f0;
     overflow: hidden;
-    transition: all 0.2s ease;
-    position: relative;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     cursor: default;
+    position: relative;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
 }
 
 .image-card:hover {
-    border-color: #e5e7eb;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
     transform: translateY(-2px);
-}
-
-.image-card.dragging {
-    transform: scale(1.02) !important;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
-    border-color: #6b7280;
 }
 
 .image-card.is-hero {
     border-color: #f59e0b;
-    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2), 0 4px 12px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.15), 0 8px 30px rgba(245, 158, 11, 0.08);
+}
+
+.image-card.dragging {
+    opacity: 0.5;
+    transform: scale(0.95);
 }
 
 .image-preview {
     position: relative;
-    padding-top: 75%;
-    background: #f0f0f0;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #f8f9fa;
     overflow: hidden;
 }
 
 .image-preview img {
-    position: absolute;
-    top: 0;
-    left: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    pointer-events: none;
-    user-select: none;
+    transition: transform 0.5s ease;
 }
 
-.image-number {
-    position: absolute;
-    bottom: 0.5rem;
-    right: 0.5rem;
-    background: rgba(0, 0, 0, 0.6);
-    color: white;
-    padding: 0.25rem 0.5rem;
-    border-radius: 6px;
-    font-size: 0.75rem;
-    font-weight: 500;
-    backdrop-filter: blur(4px);
+.image-card:hover .image-preview img {
+    transform: scale(1.02);
 }
 
-/* Botão Hero - canto superior esquerdo */
-.hero-btn {
+.image-overlay {
     position: absolute;
-    top: 0.5rem;
-    left: 0.5rem;
-    width: 32px;
-    height: 32px;
+    inset: 0;
+    background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.3) 0%,
+        transparent 40%,
+        transparent 60%,
+        rgba(0, 0, 0, 0.3) 100%
+    );
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 12px;
+}
+
+.image-overlay.visible {
+    opacity: 1;
+}
+
+.image-actions-top {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+}
+
+.action-btn-hero,
+.action-btn-trash {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
     border: none;
-    border-radius: 8px;
-    background: rgba(0, 0, 0, 0.6);
-    color: rgba(255, 255, 255, 0.5);
-    font-size: 1.25rem;
     cursor: pointer;
-    transition: all 0.2s ease;
     display: flex;
     align-items: center;
     justify-content: center;
-    backdrop-filter: blur(4px);
-    z-index: 2;
+    transition: all 0.25s ease;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: rgba(255, 255, 255, 0.8);
+    opacity: 0;
+    transform: scale(0.8);
 }
 
-.hero-btn:hover {
-    background: rgba(0, 0, 0, 0.8);
-    transform: scale(1.1);
+.image-overlay.visible .action-btn-hero,
+.image-overlay.visible .action-btn-trash {
+    opacity: 1;
+    transform: scale(1);
 }
 
-.hero-btn.active {
-    color: #f59e0b;
-    background: rgba(245, 158, 11, 0.2);
-    box-shadow: 0 0 20px rgba(245, 158, 11, 0.3);
-}
-
-.hero-btn.active:hover {
+.action-btn-hero:hover {
     background: rgba(245, 158, 11, 0.3);
+    color: #f59e0b;
     transform: scale(1.1);
 }
 
-/* Handle de Drag - canto superior direito */
-.drag-handle {
-    position: absolute;
-    top: 0.5rem;
-    right: 0.5rem;
+.action-btn-hero.active {
+    background: rgba(245, 158, 11, 0.4);
+    color: #f59e0b;
+}
+
+.action-btn-hero.active:hover {
+    background: rgba(245, 158, 11, 0.5);
+    transform: scale(1.1);
+}
+
+.action-btn-trash:hover {
+    background: rgba(239, 68, 68, 0.3);
+    color: #ef4444;
+    transform: scale(1.1);
+}
+
+.image-actions-bottom {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.drag-handle-modern {
     width: 32px;
     height: 32px;
-    border-radius: 8px;
-    background: rgba(0, 0, 0, 0.6);
-    color: rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: none;
     cursor: grab;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: all 0.2s ease;
-    backdrop-filter: blur(4px);
-    z-index: 2;
-}
-
-.drag-handle:hover {
-    background: rgba(0, 0, 0, 0.8);
     color: rgba(255, 255, 255, 0.8);
+    transition: all 0.25s ease;
+    opacity: 0;
+    transform: scale(0.8);
 }
 
-.drag-handle:active {
+.image-overlay.visible .drag-handle-modern {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.drag-handle-modern:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: scale(1.05);
+}
+
+.drag-handle-modern:active {
     cursor: grabbing;
-    transform: scale(0.9);
 }
 
-.drag-handle svg {
-    width: 16px;
-    height: 16px;
-}
-
-.hero-badge-image {
+.image-badges {
     position: absolute;
-    top: 0.5rem;
-    left: 2.8rem;
-    background: #f59e0b;
-    color: white;
-    padding: 0.2rem 0.6rem;
-    border-radius: 4px;
-    font-size: 0.6rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    animation: pulseHero 2s ease-in-out infinite;
-    z-index: 1;
-}
-
-@keyframes pulseHero {
-    0%, 100% {
-        opacity: 1;
-    }
-    50% {
-        opacity: 0.7;
-    }
-}
-
-.image-actions {
+    bottom: 12px;
+    left: 12px;
     display: flex;
-    gap: 0.25rem;
-    padding: 0.5rem;
-    background: #fafafa;
-    border-bottom: 1px solid #f0f0f0;
+    gap: 6px;
+    flex-wrap: wrap;
 }
 
-.action-btn {
-    flex: 1;
-    padding: 0.4rem;
-    border: none;
-    border-radius: 6px;
-    font-size: 0.875rem;
+.badge-number,
+.badge-hero,
+.badge-layout {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 10px;
     font-weight: 600;
-    cursor: pointer;
-    transition: all 0.15s ease;
-    background: transparent;
-    color: #6b7280;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: rgba(255, 255, 255, 0.9);
 }
 
-.action-btn:hover:not(:disabled) {
-    background: #e5e7eb;
+.badge-hero {
+    background: rgba(245, 158, 11, 0.7);
+    color: white;
+}
+
+.badge-layout {
+    background: rgba(0, 0, 0, 0.4);
+}
+
+.image-controls-modern {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: #ffffff;
+}
+
+.control-group-modern {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.control-group-modern label {
+    font-size: 10px;
+    font-weight: 700;
+    color: #9ca3af;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+.layout-selector-modern {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+}
+
+.layout-option-modern {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border: 1.5px solid #f0f0f0;
+    border-radius: 8px;
+    background: #fafafa;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 500;
+    color: #6b7280;
+    transition: all 0.2s ease;
+    font-family: inherit;
+}
+
+.layout-option-modern:hover {
+    border-color: #d1d5db;
+    background: #f3f4f6;
+    transform: translateY(-1px);
+}
+
+.layout-option-modern.active {
+    border-color: #1a1a1a;
+    background: #1a1a1a;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.layout-icon-modern {
+    font-size: 14px;
+    line-height: 1;
+}
+
+.layout-label-modern {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.caption-input-modern {
+    padding: 8px 12px;
+    border: 1.5px solid #f0f0f0;
+    border-radius: 8px;
+    font-size: 13px;
+    font-family: inherit;
+    background: #fafafa;
+    transition: all 0.2s ease;
     color: #1a1a1a;
 }
 
-.action-btn:disabled {
+.caption-input-modern:focus {
+    outline: none;
+    border-color: #1a1a1a;
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.05);
+}
+
+.caption-input-modern::placeholder {
+    color: #b0b0b0;
+}
+
+.control-actions {
+    flex-direction: row;
+    gap: 6px;
+    margin-top: 2px;
+}
+
+.move-btn-modern {
+    padding: 6px 16px;
+    border: 1.5px solid #f0f0f0;
+    border-radius: 8px;
+    background: #fafafa;
+    cursor: pointer;
+    font-size: 14px;
+    color: #6b7280;
+    transition: all 0.2s ease;
+    font-family: inherit;
+    flex: 1;
+}
+
+.move-btn-modern:hover:not(:disabled) {
+    border-color: #d1d5db;
+    background: #f3f4f6;
+    transform: translateY(-1px);
+}
+
+.move-btn-modern:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.move-btn-modern:disabled {
     opacity: 0.3;
     cursor: not-allowed;
 }
 
-.action-btn.remove:hover:not(:disabled) {
-    background: #fee2e2;
-    color: #dc2626;
+@media (max-width: 768px) {
+    .image-preview {
+        aspect-ratio: 4 / 3;
+    }
+
+    .image-controls-modern {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .layout-option-modern {
+        padding: 4px 10px;
+        font-size: 10px;
+    }
+
+    .layout-label-modern {
+        display: none;
+    }
+
+    .action-btn-hero,
+    .action-btn-trash {
+        width: 32px;
+        height: 32px;
+    }
+
+    .badge-number,
+    .badge-hero,
+    .badge-layout {
+        font-size: 8px;
+        padding: 3px 10px;
+    }
 }
 
-.image-controls {
-    padding: 0.75rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
+@media (max-width: 480px) {
+    .image-controls-modern {
+        padding: 10px;
+    }
+
+    .control-group-modern label {
+        font-size: 9px;
+    }
+
+    .caption-input-modern {
+        font-size: 12px;
+        padding: 6px 10px;
+    }
+
+    .move-btn-modern {
+        font-size: 12px;
+        padding: 4px 12px;
+    }
 }
 
-.control-group {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-}
-
-.control-group label {
-    font-size: 0.7rem;
-    font-weight: 600;
-    color: #6b7280;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-}
-
-.caption-input,
-.fit-select {
-    padding: 0.4rem 0.6rem;
-    border: 1.5px solid #e5e7eb;
-    border-radius: 6px;
-    font-size: 0.875rem;
-    transition: all 0.15s ease;
-    background: white;
+/* Estilo para o campo de descrição - já existe, mas vamos garantir */
+.caption-input-modern {
+    padding: 8px 12px;
+    border: 1.5px solid #f0f0f0;
+    border-radius: 8px;
+    font-size: 13px;
+    font-family: inherit;
+    background: #fafafa;
+    transition: all 0.2s ease;
+    color: #1a1a1a;
     width: 100%;
 }
 
-.caption-input:focus,
-.fit-select:focus {
+.caption-input-modern:focus {
     outline: none;
-    border-color: #6b7280;
-    box-shadow: 0 0 0 3px rgba(107, 114, 128, 0.1);
+    border-color: #1a1a1a;
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.05);
 }
 
-.fit-select {
-    cursor: pointer;
-    appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236b7280' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 0.5rem center;
-    padding-right: 2rem;
-}
-
-/* Feedback visual durante drag */
-.gallery-grid.dragging .image-card:not(.dragging) {
-    opacity: 0.6;
-}
-
-/* Indicador de que pode ser arrastado */
-.image-card .drag-hint {
-    position: absolute;
-    bottom: 0.5rem;
-    left: 50%;
-    transform: translateX(-50%);
-    background: rgba(0, 0, 0, 0.4);
-    color: white;
-    padding: 0.15rem 0.75rem;
-    border-radius: 12px;
-    font-size: 0.6rem;
-    opacity: 0;
-    transition: opacity 0.2s ease;
-    pointer-events: none;
-    backdrop-filter: blur(4px);
-}
-
-.image-card:hover .drag-hint {
-    opacity: 1;
+.caption-input-modern::placeholder {
+    color: #b0b0b0;
 }

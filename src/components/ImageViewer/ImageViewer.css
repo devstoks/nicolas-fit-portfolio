@@ -1,0 +1,289 @@
+/* ============================================================
+   IMAGE VIEWER (lightbox tela cheia)
+   ============================================================ */
+
+.image-viewer {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+
+    background: #000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    user-select: none;
+    touch-action: none;
+}
+
+/* Entrada: fade + leve zoom na imagem */
+.image-viewer--opening {
+    animation: viewer-fade-in 0.3s ease-out forwards;
+}
+
+/* Saída: fade out */
+.image-viewer--closing {
+    animation: viewer-fade-out 0.25s ease-in forwards;
+    pointer-events: none; /* evita cliques durante o fechamento */
+}
+
+@keyframes viewer-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes viewer-fade-out {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+/* Imagem também anima na entrada */
+.image-viewer--opening .image-viewer-img {
+    animation: viewer-img-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes viewer-img-in {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ============================================================
+   STAGE (onde a imagem fica)
+   ============================================================ */
+
+.image-viewer-stage {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+    position: relative;
+}
+
+.image-viewer-img {
+    max-width: 90vw;
+    max-height: 90vh;
+
+    width: auto;
+    height: auto;
+
+    object-fit: contain;
+
+    transform-origin: center center;
+    will-change: transform;
+    pointer-events: none;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+/* ============================================================
+   BOTÃO FECHAR
+   ============================================================ */
+
+.image-viewer-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+
+    width: 44px;
+    height: 44px;
+
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    border-radius: 50%;
+
+    color: #fff;
+    font-size: 28px;
+    line-height: 1;
+
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition: background 0.2s ease, transform 0.2s ease;
+    z-index: 10;
+}
+
+.image-viewer-close:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(1.1);
+}
+
+/* ============================================================
+   CONTADOR (canto superior esquerdo)
+   ============================================================ */
+
+.image-viewer-counter {
+    position: absolute;
+    top: 28px;
+    left: 28px;
+
+    color: rgba(255, 255, 255, 0.85);
+    font-family: "Courier New", monospace;
+    font-size: 14px;
+    letter-spacing: 1px;
+
+    z-index: 10;
+    pointer-events: none;
+}
+
+/* ============================================================
+   CONTROLES DE ZOOM (canto inferior direito)
+   ============================================================ */
+
+.image-viewer-controls {
+    position: absolute;
+    bottom: 24px;
+    right: 24px;
+
+    display: flex;
+    gap: 6px;
+
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 6px;
+
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+
+    z-index: 10;
+}
+
+.image-viewer-controls button {
+    width: 40px;
+    height: 40px;
+
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+
+    color: #fff;
+    font-size: 18px;
+    font-weight: 500;
+
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition: background 0.2s ease;
+}
+
+.image-viewer-controls button:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.image-viewer-controls button:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+/* ============================================================
+   SETAS DE NAVEGAÇÃO
+   ============================================================ */
+
+.image-viewer-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 60px;
+    height: 60px;
+
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    border-radius: 50%;
+
+    color: #fff;
+    font-size: 36px;
+    font-weight: 300;
+    line-height: 1;
+
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition: background 0.2s ease, transform 0.2s ease;
+    z-index: 10;
+}
+
+.image-viewer-arrow:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.image-viewer-arrow--prev {
+    left: 20px;
+}
+
+.image-viewer-arrow--prev:hover {
+    transform: translateY(-50%) translateX(-4px);
+}
+
+.image-viewer-arrow--next {
+    right: 20px;
+}
+
+.image-viewer-arrow--next:hover {
+    transform: translateY(-50%) translateX(4px);
+}
+
+/* ============================================================
+   RESPONSIVIDADE
+   ============================================================ */
+
+@media (max-width: 768px) {
+    .image-viewer-img {
+        max-width: 95vw;
+        max-height: 85vh;
+    }
+
+    .image-viewer-arrow {
+        width: 44px;
+        height: 44px;
+        font-size: 26px;
+    }
+
+    .image-viewer-arrow--prev { left: 8px; }
+    .image-viewer-arrow--next { right: 8px; }
+
+    .image-viewer-close {
+        top: 12px;
+        right: 12px;
+        width: 40px;
+        height: 40px;
+        font-size: 24px;
+    }
+
+    .image-viewer-counter {
+        top: 18px;
+        left: 18px;
+        font-size: 12px;
+    }
+
+    .image-viewer-controls {
+        bottom: 16px;
+        right: 16px;
+        padding: 4px;
+    }
+
+    .image-viewer-controls button {
+        width: 36px;
+        height: 36px;
+        font-size: 16px;
+    }
+}

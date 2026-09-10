@@ -1,0 +1,413 @@
+/* ============================================================
+   Container Card - Estilos existentes
+   ============================================================ */
+.container-card {
+    background: #ffffff;
+    border-radius: 16px;
+    border: 1px solid #f0f0f0;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.container-card:hover {
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    transform: translateY(-2px);
+}
+
+.container-card.dragging {
+    opacity: 0.5;
+    transform: scale(0.95);
+}
+
+/* Header */
+.container-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    background: #fafafa;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.container-header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.container-type-badge {
+    font-size: 11px;
+    font-weight: 700;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.container-title {
+    font-size: 12px;
+    color: #1a1a1a;
+    font-weight: 500;
+}
+
+/* Ações do container */
+.container-actions {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+}
+
+.container-btn-move-up,
+.container-btn-move-down {
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    font-family: inherit;
+    background: #f3f4f6;
+    color: #6b7280;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.container-btn-move-up:hover,
+.container-btn-move-down:hover {
+    background: #e5e7eb;
+    color: #1a1a1a;
+}
+
+.container-btn-edit,
+.container-btn-remove {
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.2s ease;
+    font-family: inherit;
+}
+
+.container-btn-edit {
+    background: #f3f4f6;
+    color: #6b7280;
+}
+
+.container-btn-edit:hover {
+    background: #e5e7eb;
+    color: #1a1a1a;
+}
+
+.container-btn-remove {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.container-btn-remove:hover {
+    background: #fecaca;
+}
+
+/* ============================================================
+   Container Images Grid
+   ============================================================ */
+.container-images {
+    display: grid;
+    gap: 12px;
+    padding: 12px;
+}
+
+.container-images--half {
+    grid-template-columns: 1fr 1fr;
+}
+
+.container-images--third {
+    grid-template-columns: 1fr 1fr 1fr;
+}
+
+.container-images--wide {
+    grid-template-columns: 1fr;
+}
+
+.container-images--full {
+    grid-template-columns: 1fr;
+}
+
+/* ============================================================
+   Container Image Item (com caption embaixo)
+   ============================================================ */
+.container-image-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/* Wrapper da imagem */
+.container-image-wrapper {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #f8f9fa;
+    border-radius: 8px;
+}
+
+.container-images--wide .container-image-wrapper,
+.container-images--full .container-image-wrapper {
+    aspect-ratio: 21 / 9;
+}
+
+.container-image-wrapper.dragging-image {
+    opacity: 0.5;
+    transform: scale(0.95);
+}
+
+.container-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.container-image-wrapper:hover .container-image {
+    transform: scale(1.03);
+}
+
+/* Overlay da imagem */
+.container-image-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.2), transparent 40%, transparent 60%, rgba(0,0,0,0.2));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-end;
+    padding: 8px;
+}
+
+.container-image-overlay.visible {
+    opacity: 1;
+}
+
+.container-image-actions {
+    display: flex;
+    gap: 4px;
+}
+
+/* Drag handle da imagem */
+.container-image-drag-handle {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.5);
+    color: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(4px);
+    border: none;
+    cursor: grab;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.container-image-drag-handle:hover {
+    background: rgba(0, 0, 0, 0.7);
+    color: #fff;
+    transform: scale(1.05);
+}
+
+.container-image-drag-handle:active {
+    cursor: grabbing;
+}
+
+/* Botões da imagem */
+.container-image-btn-hero {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    background: rgba(0, 0, 0, 0.5);
+    color: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(4px);
+}
+
+.container-image-btn-hero:hover {
+    background: rgba(245, 158, 11, 0.6);
+    color: #fff;
+    transform: scale(1.1);
+}
+
+.container-image-btn-hero.active {
+    background: rgba(245, 158, 11, 0.8);
+    color: #fff;
+}
+
+.container-image-btn-move {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    background: rgba(0, 0, 0, 0.5);
+    color: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(4px);
+}
+
+.container-image-btn-move:hover {
+    background: rgba(0, 0, 0, 0.7);
+    color: #fff;
+    transform: scale(1.1);
+}
+
+/* Badges da imagem */
+.container-image-number {
+    position: absolute;
+    bottom: 8px;
+    left: 8px;
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+    padding: 2px 10px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.container-image-hero-badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: rgba(245, 158, 11, 0.8);
+    color: white;
+    padding: 2px 10px;
+    border-radius: 4px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+/* ============================================================
+   INPUT DE TEXTO ABAIXO DA IMAGEM (CAPTION)
+   ============================================================ */
+.container-image-caption {
+    padding: 0 4px;
+}
+
+.container-image-caption-input {
+    width: 100%;
+    padding: 6px 10px;
+    border: 1.5px solid #f0f0f0;
+    border-radius: 6px;
+    font-size: 12px;
+    font-family: inherit;
+    background: #fafafa;
+    transition: all 0.2s ease;
+    color: #1a1a1a;
+}
+
+.container-image-caption-input:focus {
+    outline: none;
+    border-color: #1a1a1a;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05);
+}
+
+.container-image-caption-input::placeholder {
+    color: #b0b0b0;
+}
+
+/* ============================================================
+   Responsividade
+   ============================================================ */
+@media (max-width: 768px) {
+    .container-images--half {
+        grid-template-columns: 1fr;
+    }
+
+    .container-images--third {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .container-images--third .container-image-item:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .container-images--wide .container-image-wrapper,
+    .container-images--full .container-image-wrapper {
+        aspect-ratio: 16 / 9;
+    }
+
+    .container-header {
+        padding: 10px 12px;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .container-type-badge {
+        font-size: 10px;
+    }
+
+    .container-btn-edit,
+    .container-btn-remove {
+        font-size: 10px;
+        padding: 3px 8px;
+    }
+
+    .container-image-btn-hero,
+    .container-image-btn-move {
+        width: 24px;
+        height: 24px;
+        font-size: 12px;
+    }
+
+    .container-image-drag-handle {
+        width: 24px;
+        height: 24px;
+    }
+
+    .container-images {
+        padding: 8px;
+        gap: 8px;
+    }
+
+    .container-image-caption-input {
+        font-size: 11px;
+        padding: 4px 8px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container-images--third {
+        grid-template-columns: 1fr;
+    }
+
+    .container-images--half {
+        grid-template-columns: 1fr;
+    }
+
+    .container-title {
+        font-size: 10px;
+    }
+
+    .container-image-caption-input {
+        font-size: 10px;
+        padding: 3px 6px;
+    }
+}

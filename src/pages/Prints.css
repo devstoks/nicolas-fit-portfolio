@@ -1,0 +1,297 @@
+/* ============================================================
+   PRINTS PAGE
+   ============================================================ */
+
+.prints-page {
+    min-height: 100vh;
+    background-color: #ffffff;
+    position: relative;
+}
+
+
+/* ============================================================
+   BACKGROUND - SOMENTE NO TOPO
+   ============================================================ */
+
+.prints-page::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+
+    height: 300px;
+
+    background-image: var(--prints-background);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    pointer-events: none;
+    z-index: 0;
+}
+
+
+/* ============================================================
+   OVERLAY DO BACKGROUND
+   ============================================================ */
+
+.prints-page::after {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+
+    height: 300px;
+
+    background: linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.15) 0%,
+        rgba(255, 255, 255, 0.35) 50%,
+        rgba(255, 255, 255, 1) 100%
+    );
+
+    pointer-events: none;
+    z-index: 0;
+}
+
+
+/* ============================================================
+   CONTEÚDO
+   ============================================================ */
+
+.prints-page > * {
+    position: relative;
+    z-index: 1;
+}
+
+
+/* ============================================================
+   MAIN
+   ============================================================ */
+
+.prints-main {
+    position: relative;
+    z-index: 1;
+    padding-top: 0px;
+}
+
+
+/* ============================================================
+   RESPONSIVIDADE
+   ============================================================ */
+
+@media (max-width: 768px) {
+
+    .prints-page::before {
+        height: 300px;
+    }
+
+    .prints-page::after {
+        height: 300px;
+
+        background: linear-gradient(
+            to bottom,
+            rgba(255, 255, 255, 0.15) 0%,
+            rgba(255, 255, 255, 0.4) 45%,
+            rgba(255, 255, 255, 0.8) 75%,
+            rgba(255, 255, 255, 1) 100%
+        );
+    }
+
+    .prints-main {
+        padding-top: 10px;
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .prints-page::before {
+        height: 300px;
+    }
+
+    .prints-page::after {
+        height: 300px;
+
+        background: linear-gradient(
+            to bottom,
+            rgba(255, 255, 255, 0.15) 0%,
+            rgba(255, 255, 255, 0.45) 40%,
+            rgba(255, 255, 255, 0.85) 75%,
+            rgba(255, 255, 255, 1) 100%
+        );
+    }
+
+}
+
+
+/* ============================================================
+   PRINTS PAGE
+   ============================================================ */
+
+.prints-page {
+    min-height: 100vh;
+    background-color: #ffffff;
+    position: relative;
+}
+
+
+/* ============================================================
+   BACKGROUND - SOMENTE NO TOPO
+   ============================================================ */
+
+.prints-page::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+
+    height: 300px;
+
+    background-image: var(--prints-background);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    pointer-events: none;
+    z-index: 0;
+}
+
+
+/* ============================================================
+   OVERLAY DO BACKGROUND
+   ============================================================ */
+
+.prints-page::after {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+
+    height: 300px;
+
+    background: linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.15) 0%,
+        rgba(255, 255, 255, 0.35) 50%,
+        rgba(255, 255, 255, 1) 100%
+    );
+
+    pointer-events: none;
+    z-index: 0;
+}
+
+
+/* ============================================================
+   CONTEÚDO
+   ============================================================ */
+
+.prints-page > * {
+    position: relative;
+    z-index: 1;
+}
+
+
+/* ============================================================
+   MAIN
+   ============================================================ */
+
+.prints-main {
+    position: relative;
+    z-index: 1;
+    padding-top: 0px;
+}
+
+
+/* ============================================================
+   ANIMAÇÃO DE ENTRADA EM CASCATA (só o conteúdo)
+   ============================================================ */
+
+.prints-main > * {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: prints-rise-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    will-change: opacity, transform;
+}
+
+.prints-main > *:nth-child(1)  { animation-delay: 0.05s; }
+.prints-main > *:nth-child(2)  { animation-delay: 0.13s; }
+.prints-main > *:nth-child(3)  { animation-delay: 0.21s; }
+.prints-main > *:nth-child(4)  { animation-delay: 0.29s; }
+.prints-main > *:nth-child(5)  { animation-delay: 0.37s; }
+.prints-main > *:nth-child(6)  { animation-delay: 0.45s; }
+.prints-main > *:nth-child(7)  { animation-delay: 0.53s; }
+.prints-main > *:nth-child(8)  { animation-delay: 0.61s; }
+.prints-main > *:nth-child(9)  { animation-delay: 0.69s; }
+.prints-main > *:nth-child(10) { animation-delay: 0.77s; }
+.prints-main > *:nth-child(n+11) { animation-delay: 0.85s; }
+
+@keyframes prints-rise-up {
+    0% {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ============================================================
+   RESPONSIVIDADE
+   ============================================================ */
+
+@media (max-width: 768px) {
+
+    .prints-page::before {
+        height: 300px;
+    }
+
+    .prints-page::after {
+        height: 300px;
+
+        background: linear-gradient(
+            to bottom,
+            rgba(255, 255, 255, 0.15) 0%,
+            rgba(255, 255, 255, 0.4) 45%,
+            rgba(255, 255, 255, 0.8) 75%,
+            rgba(255, 255, 255, 1) 100%
+        );
+    }
+
+    .prints-main {
+        padding-top: 10px;
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .prints-page::before {
+        height: 300px;
+    }
+
+    .prints-page::after {
+        height: 300px;
+
+        background: linear-gradient(
+            to bottom,
+            rgba(255, 255, 255, 0.15) 0%,
+            rgba(255, 255, 255, 0.45) 40%,
+            rgba(255, 255, 255, 0.85) 75%,
+            rgba(255, 255, 255, 1) 100%
+        );
+    }
+
+}

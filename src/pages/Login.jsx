@@ -1,13 +1,24 @@
 import "./Login.css";
 
+import { useState } from "react";
 import { saveToken } from "../services/api";
-
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 
 function Login() {
     const navigate = useNavigate();
+    const location = useLocation();
+
+    // Se o usuário foi redirecionado pelo PrivateRoute,
+    // location.state.from tem a página que ele tentou acessar
+    const from = location.state?.from?.pathname || "/dashboard";
+
+    const [erro, setErro] = useState("");
+    const [carregando, setCarregando] = useState(false);
 
     async function handleLogin(email, password) {
+        setErro("");
+        setCarregando(true);
+
         try {
             const response = await fetch("http://localhost:8080/auth/login", {
                 method: "POST",
@@ -19,13 +30,15 @@ function Login() {
 
             if (data.success) {
                 saveToken(data.token);
-                navigate("/dashboard");
+                // Volta para onde o usuário queria ir (ou /dashboard)
+                navigate(from, { replace: true });
             } else {
-                alert("Login failed: " + data.message);
+                setErro(data.message || "Credenciais inválidas.");
             }
-
         } catch (error) {
-            alert("Não foi possível conectar ao servidor. Tente novamente.");
+            setErro("Não foi possível conectar ao servidor. Tente novamente.");
+        } finally {
+            setCarregando(false);
         }
     }
 
@@ -52,18 +65,24 @@ function Login() {
                         type="email"
                         name="email"
                         placeholder="E-mail"
+                        required
+                        disabled={carregando}
                     />
 
                     <input
                         type="password"
                         name="password"
                         placeholder="Senha"
+                        required
+                        disabled={carregando}
                     />
 
-                    <button type="submit">
+                    {erro && (
+                        <p className="login-error">{erro}</p>
+                    )}
 
-                        Entrar
-
+                    <button type="submit" disabled={carregando}>
+                        {carregando ? "Entrando..." : "Entrar"}
                     </button>
 
                 </form>

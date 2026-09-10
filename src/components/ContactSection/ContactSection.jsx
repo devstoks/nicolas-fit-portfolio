@@ -35,7 +35,7 @@ function ContactSection() {
           </a>
           
           <a 
-            href="https://x.com/fitneeez" 
+            href="https://x.com/eufitzner" 
             target="_blank" 
             rel="noopener noreferrer"
             className="social-link"
@@ -51,7 +51,7 @@ function ContactSection() {
           </a>
           
           <a 
-            href="mailto:nicolasfitzner77@gmail.comnicolasfitzner77@gmail.com" 
+            href="mailto:nicolasfitzner77@gmail.com" 
             className="social-link"
             aria-label="Email"
           >
@@ -66,7 +66,7 @@ function ContactSection() {
           </a>
         </div>
         
-
+        <div className="contact-line" />
       </div>
     </section>
   );

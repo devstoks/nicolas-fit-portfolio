@@ -1,10 +1,17 @@
 import { useState, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+
 import Header from "../components/Header/Header";
 import GalleryCarousel from "../components/GalleryCarousel/GalleryCarousel";
 import ProjectPreview from "../components/ProjectPreview/ProjectPreview";
-import { getPublishedProjectById, getPublishedProjects } from "../services/projectsApi";
-import  ContactSection from "../components/ContactSection/ContactSection";
+import ContactSection from "../components/ContactSection/ContactSection";
+
+import {
+    getPublishedProjectById,
+    getPublishedProjects
+} from "../services/projectsApi";
+
+import { projetos } from "../data/projects";
 
 import "./Project.css";
 
@@ -15,53 +22,111 @@ function Project() {
     const [projeto, setProjeto] = useState(null);
     const [outrosProjetos, setOutrosProjetos] = useState([]);
     const [loading, setLoading] = useState(true);
+    const [useLocalData, setUseLocalData] = useState(false);
 
     useEffect(() => {
         setLoading(true);
 
-        Promise.all([
-            getPublishedProjectById(id),
-            getPublishedProjects(),
-        ])
-            .then(([projetoEncontrado, todosProjetos]) => {
-                setProjeto(projetoEncontrado);
-                setOutrosProjetos(todosProjetos);
+        getPublishedProjectById(id)
+            .then((projetoEncontrado) => {
+                if (projetoEncontrado) {
+                    setProjeto(projetoEncontrado);
+                    setUseLocalData(false);
+                } else {
+                    const localProject = projetos.find(
+                        (p) => p.id === parseInt(id)
+                    );
+
+                    setProjeto(localProject || null);
+                    setUseLocalData(true);
+                }
             })
-            .catch((error) => console.error("Erro ao buscar projeto:", error))
-            .finally(() => setLoading(false));
+            .catch((error) => {
+                console.error(
+                    "Erro ao buscar projeto da API:",
+                    error
+                );
+
+                const localProject = projetos.find(
+                    (p) => p.id === parseInt(id)
+                );
+
+                setProjeto(localProject || null);
+                setUseLocalData(true);
+            })
+            .finally(() => {
+                getPublishedProjects()
+                    .then((todos) => {
+                        setOutrosProjetos(
+                            todos.filter(
+                                (p) => p.id !== parseInt(id)
+                            )
+                        );
+                    })
+                    .catch(() => {
+                        const outros = projetos.filter(
+                            (p) => p.id !== parseInt(id)
+                        );
+
+                        setOutrosProjetos(outros);
+                    })
+                    .finally(() => setLoading(false));
+            });
     }, [id]);
 
-    if (loading) {
-        return <p>Carregando...</p>;
-    }
+    /*
+     * Pega o background do projeto.
+     *
+     * O CSS usa essa variável para colocar
+     * a imagem somente no topo da página.
+     */
+    let backgroundUrl = "none";
 
-    if (!projeto) {
-        return <h1>Projeto não encontrado.</h1>;
+    const projectBackground = projeto?.backgroundImage;
+
+    if (projectBackground) {
+        if (typeof projectBackground === "string") {
+            backgroundUrl = `url(${projectBackground})`;
+        }
     }
 
     return (
-        <>
+        <div
+            className="project-page"
+            style={{
+                "--project-background": backgroundUrl
+            }}
+        >
             <Header />
 
-            <main className="project">
-                <button
-                    className="back-button"
-                    onClick={() => {
-                        if (window.history.length > 1) {
-                            navigate("/");
-                        }
-                    }}
-                >
-                    ← Voltar
-                </button>
+            <main className="project-main">
+                <div className="project-container">
 
-                <ProjectPreview projeto={projeto} />
+                    <button
+                        className="back-button"
+                        onClick={() => navigate("/")}
+                    >
+                        ← Voltar
+                    </button>
 
-                <GalleryCarousel projetos={outrosProjetos} />
+                    {!loading && projeto && (
+                        <ProjectPreview
+                            projeto={projeto}
+                            useLocalData={useLocalData}
+                        />
+                    )}
 
-                <ContactSection />
+                    {!loading && (
+                        <GalleryCarousel
+                            projetos={outrosProjetos}
+                        />
+                    )}
+
+                    <ContactSection />
+
+                </div>
             </main>
-        </>
+        </div>
     );
 }
 

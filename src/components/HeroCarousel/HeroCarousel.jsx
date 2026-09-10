@@ -1,44 +1,62 @@
 import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import "./HeroCarousel.css";
 
 function HeroCarousel({ projetos, tempo }) {
+    const navigate = useNavigate();
 
-    // Estado que guarda qual imagem está sendo exibida
     const [imagemAtual, setImagemAtual] = useState(0);
 
-    // Função responsável apenas por trocar a imagem
     const proximaImagem = () => {
         setImagemAtual((atual) => (atual + 1) % projetos.length);
     };
 
-    // Executa apenas quando o componente é criado
     useEffect(() => {
-
-        // Cria um intervalo que chama proximaImagem() conforme "tempo" for definido
         const intervalo = setInterval(proximaImagem, tempo);
-
-        // Limpa o intervalo quando o componente for destruído
-        return () => {
-            clearInterval(intervalo);
-        };
-
+        return () => clearInterval(intervalo);
     }, [tempo]);
 
+    if (!projetos || projetos.length === 0) {
+        return null;
+    }
+
+    const projetoAtual = projetos[imagemAtual];
+
+    const handleHeroClick = () => {
+        if (projetoAtual?.id) {
+            navigate(`/project/${projetoAtual.id}`);
+        }
+    };
+
+    const handleKeyDown = (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            handleHeroClick();
+        }
+    };
+
     return (
-        <div
-            id="heroCarousel"
-            className="carousel slide">
-
+        <div id="heroCarousel" className="carousel slide">
             <div className="carousel-inner">
-
-                <div className="carousel-item active">
-                    <img
-                        src={projetos[imagemAtual].heroImage}
-                        className="d-block w-100"
-                        alt={projetos[imagemAtual].titulo}
-                    />
-                </div>
-
+                {projetos.map((projeto, index) => (
+                    <div
+                        key={projeto.id ?? index}
+                        className={`carousel-item hero-slide ${index === imagemAtual ? "active" : ""
+                            }`}
+                        role="button"
+                        tabIndex={index === imagemAtual ? 0 : -1}
+                        onClick={handleHeroClick}
+                        onKeyDown={handleKeyDown}
+                        aria-label={`Ver projeto ${projeto?.title || ""}`}
+                        aria-hidden={index !== imagemAtual}
+                    >
+                        <img
+                            src={projeto.heroImage}
+                            className="d-block w-100"
+                            alt={projeto.title}
+                        />
+                    </div>
+                ))}
             </div>
 
             <div className="hero-indicators">
@@ -47,11 +65,14 @@ function HeroCarousel({ projetos, tempo }) {
                         key={index}
                         className={`hero-indicator ${index === imagemAtual ? "active" : ""
                             }`}
-                        onClick={() => setImagemAtual(index)}
+                        onClick={(event) => {
+                            event.stopPropagation();
+                            setImagemAtual(index);
+                        }}
+                        aria-label={`Ir para imagem ${index + 1}`}
                     />
                 ))}
             </div>
-
         </div>
     );
 }

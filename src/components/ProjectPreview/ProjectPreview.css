@@ -1,234 +1,131 @@
-/* ===== BACKGROUND COM GRADIENTE (SÓ NO TOPO) ===== */
-.project-background {
-    position: absolute;
-    top: 0;
-    left: 0;
+/* ============================================================
+   PROJECT PREVIEW
+   ============================================================ */
+
+.project-preview {
     width: 100%;
-    height: 500px;
-    background-position: center top;
-    background-size: cover;
-    background-repeat: no-repeat;
-    z-index: -1;
-    pointer-events: none;
 }
 
-/* ===== HEADER ===== */
+
+/* ============================================================
+   HEADER DO PROJETO
+   ============================================================ */
+
 .project-header {
+    width: 100%;
+
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 12px;
-    margin: 40px 0 50px;
+
+    text-align: center;
+
+    margin: 15px 0 28px;
     padding: 0;
 }
 
+
+/* ============================================================
+   TÍTULO
+   ============================================================ */
+
 .project-header h1 {
     margin: 0;
-    font-size: 42px;
+
+    font-size: 30px;
     font-weight: 500;
-    line-height: 1.1;
+
+    line-height: 1.15;
+
+    color: #222;
 }
+
+
+/* ============================================================
+   DESCRIÇÃO
+   ============================================================ */
 
 .project-header p {
-    margin: 0;
-    max-width: 750px;
-    font-size: 18px;
-    line-height: 1.7;
-    color: #666;
+    margin: 7px 0 0;
+
+    max-width: 100%;
+
+    font-size: 13px;
+    line-height: 1.5;
+
+    color: #777;
 }
 
-/* ===== RESPONSIVIDADE ===== */
 
-@media screen and (max-width: 1400px) {
+/* ============================================================
+   GALERIA
+   ============================================================ */
+
+.project-gallery-wrapper {
+    width: 100%;
+    margin: 0 auto;
+}
+
+
+/* ============================================================
+   RESPONSIVIDADE
+   ============================================================ */
+
+@media screen and (max-width: 600px) {
+
     .project-header {
-        margin: 130px auto 60px;
-        margin-top: 20px;
-        padding: 0 30px;
+        margin: 12px 0 24px;
     }
 
     .project-header h1 {
-        font-size: 38px;
-    }
-
-    .project-header p {
-        font-size: 17px;
-        max-width: 650px;
-    }
-}
-
-@media screen and (max-width: 1024px) {
-    .project-header {
-        margin: 120px auto 60px;
-        padding: 0 25px;
-        max-width: 800px;
-    }
-
-    .project-header h1 {
-        font-size: 36px;
-    }
-
-    .project-header p {
-        font-size: 17px;
-        max-width: 600px;
-    }
-
-    .project-background {
-        height: 550px;
-    }
-}
-
-@media screen and (max-width: 768px) {
-    .project-header {
-        margin: 100px auto 50px;
-        padding: 0 20px;
-        max-width: 700px;
-        align-items: center;
-        text-align: center;
-    }
-
-    .project-header h1 {
-        font-size: 30px;
-        margin-bottom: 10px;
-        text-align: center;
-    }
-
-    .project-header p {
-        font-size: 16px;
-        max-width: 100%;
-        padding: 0 10px;
-        text-align: center;
-    }
-
-    .project-background {
-        height: 500px;
-        opacity: 0.7;
-    }
-}
-
-@media screen and (max-width: 480px) {
-    .project-header {
-        margin: 70px 0 35px;
-        padding: 0 15px;
-        max-width: 100%;
-        align-items: flex-start;
-        text-align: left;
-    }
-
-    .project-header h1 {
-        font-size: 24px;
-        margin-bottom: 8px;
-        line-height: 1.3;
-        text-align: left;
-        width: 100%;
-    }
-
-    .project-header p {
-        font-size: 14px;
-        line-height: 1.5;
-        padding: 0;
-        max-width: 100%;
-        text-align: left;
-        width: 100%;
-    }
-
-    .project-background {
-        height: 400px;
-        background-position: center 20%;
-        opacity: 0.75;
-    }
-}
-
-@media screen and (max-width: 360px) {
-    .project-header {
-        margin: 60px 0 30px;
-        padding: 0 10px;
-    }
-
-    .project-header h1 {
-        font-size: 20px;
+        font-size: 27px;
     }
 
     .project-header p {
         font-size: 13px;
     }
 
-    .project-background {
-        height: 350px;
-        background-position: center 15%;
-    }
 }
 
-@media screen and (max-height: 500px) and (orientation: landscape) {
+
+@media screen and (max-width: 480px) {
+
     .project-header {
-        margin: 20px auto 30px;
-        padding: 0 20px;
-        max-width: 80%;
-        align-items: center;
-        text-align: center;
+        margin: 10px 0 20px;
     }
 
     .project-header h1 {
-        font-size: 26px;
-        margin-bottom: 6px;
-        text-align: center;
+        font-size: 24px;
     }
 
     .project-header p {
-        font-size: 14px;
-        max-width: 80%;
-        text-align: center;
+        font-size: 12px;
     }
 
-    .project-background {
-        height: 100vh;
-        background-position: center center;
-    }
 }
 
-@media screen and (min-width: 768px) and (max-width: 1024px) and (orientation: landscape) {
-    .project-header {
-        margin: 20px auto 50px;
-        max-width: 750px;
-        align-items: center;
-        text-align: center;
-    }
+/* ============================================================
+   ITENS CLICÁVEIS (abrir viewer)
+   ============================================================ */
 
-    .project-header h1 {
-        font-size: 38px;
-        text-align: center;
-    }
-
-    .project-header p {
-        font-size: 17px;
-        max-width: 650px;
-        text-align: center;
-    }
-
-    .project-background {
-        height: 500px;
-    }
+.gallery-item--clickable {
+    cursor: zoom-in;
 }
 
-@media screen and (min-width: 1400px) {
-    .project-header {
-        margin: 20px auto 80px;
-        max-width: 1000px;
-        align-items: center;
-        text-align: center;
-    }
+.gallery-item--clickable .gallery-item-image-wrapper {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
 
-    .project-header h1 {
-        font-size: 48px;
-        text-align: center;
-    }
+.gallery-item--clickable:hover .gallery-item-image-wrapper {
+    transform: scale(1.02);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
 
-    .project-header p {
-        font-size: 20px;
-        max-width: 800px;
-        text-align: center;
-    }
+.gallery-item--clickable:focus-visible {
+    outline: 2px solid #888;
+    outline-offset: 4px;
+}
 
-    .project-background {
-        height: 650px;
-    }
+.gallery-item--clickable:active .gallery-item-image-wrapper {
+    transform: scale(0.99);
 }

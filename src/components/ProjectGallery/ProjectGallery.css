@@ -1,133 +1,185 @@
-/* ===== PROJECT GALLERY ===== */
+/* ============================================================
+   PROJECT GALLERY
+   ============================================================ */
+
 .project-gallery {
     width: 100%;
-    max-width: 1400px;
-    margin: 50px auto 100px;
+    max-width: none;
+
+    margin: 0 auto 50px;
+
+    padding: 0;
+
     display: flex;
     flex-direction: column;
-    gap: 40px;
-    padding: 0 40px; /* Margem padrão maior */
+
+    gap: 18px;
+
+    box-sizing: border-box;
 }
 
-.project-gallery img {
+
+/* ============================================================
+   LINHAS / CONTAINERS
+   ============================================================ */
+
+.gallery-row {
     width: 100%;
+
+    display: grid;
+
+    gap: 10px;
+
+    box-sizing: border-box;
+}
+
+
+/* 2 imagens */
+.gallery-row--half {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+
+/* 3 imagens */
+.gallery-row--third {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+
+/* 1 imagem */
+.gallery-row--wide,
+.gallery-row--full {
+    grid-template-columns: 1fr;
+}
+
+
+/* ============================================================
+   ITEM
+   ============================================================ */
+
+.gallery-item {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.gallery-item-image-wrapper {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background: #f5f5f5;
+    border-radius: 0;
+}
+
+.gallery-item-image {
+    width: 100%;
+    height: auto;
     display: block;
-    object-fit: cover;
-    border-radius: 0px;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    object-fit: contain;
+    border-radius: 0;
+    transition: transform 0.4s ease;
+}
+
+.project-gallery img,
+.project-gallery .gallery-item,
+.project-gallery .gallery-item-image-wrapper {
+    border-radius: 0 !important;
+}
+
+/* ============================================================
+   HOVER
+   ============================================================ */
+
+.gallery-item:hover .gallery-item-image {
+    transform: scale(1.015);
 }
 
 
-/* ===== RESPONSIVIDADE ===== */
+/* ============================================================
+   LEGENDA
+   ============================================================ */
 
-/* Monitores menores (1366x768 e similares) */
-@media screen and (max-width: 1400px) {
-    .project-gallery {
-        padding: 0 100px; /* Margem maior para monitores menores */
-        gap: 25px;
-    }
+.gallery-item-overlay {
+    position: absolute;
+
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    padding: 18px 16px;
+
+    background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.55),
+        transparent
+    );
+
+    opacity: 0;
+
+    transition: opacity 0.25s ease;
 }
 
-/* Desktop padrão (até 1280px) */
-@media screen and (max-width: 1280px) {
-    .project-gallery {
-        padding: 0 45px;
-        gap: 35px;
-        margin: 45px auto 90px;
-    }
+.gallery-item:hover .gallery-item-overlay {
+    opacity: 1;
 }
 
-/* Desktop pequeno (até 1024px) */
-@media screen and (max-width: 1024px) {
-    .project-gallery {
-        padding: 0 40px;
-        gap: 30px;
-        margin: 40px auto 80px;
-    }
+.gallery-item-caption {
+    color: #ffffff;
 
-    .project-gallery img {
-        border-radius: 6px;
-    }
+    font-size: 12px;
+    font-weight: 400;
+
+    letter-spacing: 0.3px;
 }
 
-/* Tablet (até 768px) */
+
+/* ============================================================
+   TABLET
+   ============================================================ */
+
 @media screen and (max-width: 768px) {
+
     .project-gallery {
-        gap: 25px;
-        margin: 30px auto 60px;
-        padding: 0 30px; /* Mantém margem no tablet */
+        gap: 15px;
     }
 
-    .project-gallery img {
-        border-radius: 8px;
-        min-height: 200px;
+    .gallery-row {
+        gap: 8px;
     }
+
 }
 
-/* Mobile (até 480px) - SEM MARGEM LATERAL */
+
+/* ============================================================
+   MOBILE
+   ============================================================ */
+
 @media screen and (max-width: 480px) {
-    .project-gallery {
-        gap: 18px;
-        margin: 20px auto 50px;
-        padding: 0; /* SEM PADDING - ocupa toda a largura */
-    }
 
-    .project-gallery img {
-        border-radius: 0; /* Sem borda arredondada no mobile */
-        min-height: 180px;
-        max-height: 400px;
-    }
-}
-
-/* Mobile muito pequeno (até 360px) */
-@media screen and (max-width: 360px) {
     .project-gallery {
         gap: 14px;
-        margin: 15px auto 40px;
-        padding: 0; /* SEM PADDING */
+
+        margin-bottom: 40px;
     }
 
-    .project-gallery img {
-        min-height: 150px;
-        max-height: 350px;
-        border-radius: 0;
-    }
-}
-
-/* ===== ORIENTAÇÃO PAISAGEM (Mobile) ===== */
-@media screen and (max-height: 500px) and (orientation: landscape) {
-    .project-gallery {
-        gap: 18px;
-        margin: 20px auto 40px;
-        padding: 0 20px; /* Margem moderada na paisagem */
+    .gallery-row {
+        gap: 8px;
     }
 
-    .project-gallery img {
-        min-height: 120px;
-        max-height: 300px;
-        border-radius: 4px;
-    }
-}
-
-/* ===== TABLET EM PAISAGEM ===== */
-@media screen and (min-width: 768px) and (max-width: 1024px) and (orientation: landscape) {
-    .project-gallery {
-        gap: 30px;
-        margin: 35px auto 70px;
-        padding: 0 50px; /* Margem maior na paisagem */
-    }
-}
-
-/* ===== TELAS MUITO GRANDES ===== */
-@media screen and (min-width: 1800px) {
-    .project-gallery {
-        gap: 60px;
-        margin: 70px auto 140px;
-        padding: 0 60px;
+    /*
+     * No celular, 2 e 3 imagens passam para uma coluna.
+     */
+    .gallery-row--half,
+    .gallery-row--third {
+        grid-template-columns: 1fr;
     }
 
-    .project-gallery img {
-        border-radius: 12px;
-        max-height: 900px;
+    .gallery-item-overlay {
+        padding: 12px;
     }
+
+    .gallery-item-caption {
+        font-size: 11px;
+    }
+
 }

@@ -3,56 +3,57 @@ import useEmblaCarousel from "embla-carousel-react";
 import { useNavigate } from "react-router-dom";
 import "./GalleryCarousel.css";
 
+// Ajuste o caminho conforme sua estrutura de assets
+import arrowLeft from "../../assets/images/icons/arrow/arrow-left.svg";
+import arrowRight from "../../assets/images/icons/arrow/arrow-right.svg";
+
 const GAP_PX = 5;
 const MIN_CARD_PX = 140;
 const IDEAL_CARD_PX = 220;
 const MAX_CARD_PX = 350;
 
-function getPeekPx(containerWidth) {
-  if (containerWidth <= 560) return 0;
-  if (containerWidth <= 900) return 20;
-  if (containerWidth <= 1400) return 40;
-  return 60;
-}
-
 function computeCapacity(availableWidth, cardSize) {
   return Math.max(1, Math.floor((availableWidth + GAP_PX) / (cardSize + GAP_PX)));
 }
 
-function widthForCount(containerWidth, count, peek) {
-  const usableWidth = containerWidth - peek * 2 - GAP_PX * (count - 1);
+function widthForCount(availableWidth, count) {
+  const usableWidth = availableWidth - GAP_PX * (count - 1);
   const rawWidth = usableWidth / count;
   return Math.round(Math.min(MAX_CARD_PX, Math.max(MIN_CARD_PX, rawWidth)));
 }
 
 function computeLayout(containerWidth, projectCount) {
-  const peek = getPeekPx(containerWidth);
-  
+  // Mobile: sempre carrossel com 1 card por vez
   if (containerWidth <= 560) {
-    const carouselCardWidth = widthForCount(containerWidth, 1, 0);
     return {
       isStatic: false,
-      cardWidth: carouselCardWidth,
+      cardWidth: widthForCount(containerWidth, 1),
+      visibleCount: 1,
     };
   }
-  
+
+  // Quantos cards cabem no mínimo?
   const minCapacity = computeCapacity(containerWidth, MIN_CARD_PX);
-  const fitsInMin = projectCount <= minCapacity;
-  
-  if (fitsInMin) {
-    const staticCardWidth = widthForCount(containerWidth, Math.max(1, projectCount), 0);
+
+  // Se todos os projetos cabem, modo estático (centralizado, sem carrossel)
+  if (projectCount <= minCapacity) {
     return {
       isStatic: true,
-      cardWidth: staticCardWidth,
+      cardWidth: widthForCount(containerWidth, projectCount),
+      visibleCount: projectCount,
     };
   }
-  
-  const carouselCapacity = Math.max(1, computeCapacity(containerWidth - peek * 2, IDEAL_CARD_PX));
-  const carouselCardWidth = widthForCount(containerWidth, carouselCapacity, peek);
-  
+
+  // Senão, carrossel: quantos cards IDEAL_CARD_PX cabem inteiros?
+  const idealCapacity = Math.max(
+    1,
+    computeCapacity(containerWidth, IDEAL_CARD_PX)
+  );
+
   return {
     isStatic: false,
-    cardWidth: carouselCardWidth,
+    cardWidth: widthForCount(containerWidth, idealCapacity),
+    visibleCount: idealCapacity,
   };
 }
 
@@ -65,9 +66,11 @@ function GalleryCarousel({ projetos }) {
 
   const projetosArray = Array.isArray(projetos) ? projetos : [];
 
-  const [layoutState, setLayoutState] = useState(() => {
-    return { isStatic: true, cardWidth: 220 };
-  });
+  const [layoutState, setLayoutState] = useState(() => ({
+    isStatic: true,
+    cardWidth: 220,
+    visibleCount: 1,
+  }));
 
   const [emblaRef, emblaApi] = useEmblaCarousel({
     align: "start",
@@ -88,24 +91,27 @@ function GalleryCarousel({ projetos }) {
     const container = containerRef.current;
     if (!container) return;
 
-    const width = container.clientWidth;
+    // Mede a largura útil (desconta padding lateral do container)
+    const style = getComputedStyle(container);
+    const paddingLeft = parseFloat(style.paddingLeft) || 0;
+    const paddingRight = parseFloat(style.paddingRight) || 0;
+    const width = container.clientWidth - paddingLeft - paddingRight;
+
     setContainerWidth(width);
-    
+
     const projectCount = projetosArray.length;
     if (projectCount === 0) return;
 
-    const { isStatic, cardWidth } = computeLayout(width, projectCount);
-    const peek = getPeekPx(width);
+    const { isStatic, cardWidth, visibleCount } = computeLayout(width, projectCount);
 
     container.style.setProperty("--gc-card-width", `${cardWidth}px`);
-    container.style.setProperty("--gc-peek", `${peek}px`);
     container.style.setProperty("--gc-gap", `${GAP_PX}px`);
 
     setLayoutState((prev) => {
       if (prev.isStatic === isStatic && prev.cardWidth === cardWidth) {
         return prev;
       }
-      return { isStatic, cardWidth };
+      return { isStatic, cardWidth, visibleCount };
     });
 
     if (emblaApi) {
@@ -164,119 +170,13 @@ function GalleryCarousel({ projetos }) {
   }, [emblaApi]);
 
   // ------------------------------------------------------------
-  // BLUR
-  // ------------------------------------------------------------
-  const updateEdgeBlur = useCallback(() => {
-    const viewport = viewportRef.current;
-    if (!viewport) return;
-
-    const slides = viewport.querySelectorAll(".gallery-slide");
-
-    slides.forEach((slide) => {
-      slide.classList.remove("gallery-slide-blur");
-    });
-
-    if (window.innerWidth <= 560) return;
-    if (layoutState.isStatic) return;
-    if (slides.length === 0) return;
-
-    const viewportRect = viewport.getBoundingClientRect();
-
-    let leftEdgeSlide = null;
-    let leftEdgeLeftPos = Infinity;
-
-    let rightEdgeSlide = null;
-    let rightEdgeRightPos = -Infinity;
-
-    slides.forEach((slide) => {
-      const slideRect = slide.getBoundingClientRect();
-
-      const crossesLeftEdge =
-        slideRect.left < viewportRect.left && slideRect.right > viewportRect.left;
-
-      const crossesRightEdge =
-        slideRect.right > viewportRect.right && slideRect.left < viewportRect.right;
-
-      const isPartiallyVisible = 
-        (crossesLeftEdge || crossesRightEdge) &&
-        slideRect.right > viewportRect.left + 20 &&
-        slideRect.left < viewportRect.right - 20;
-
-      if (crossesLeftEdge && slideRect.left < leftEdgeLeftPos && isPartiallyVisible) {
-        leftEdgeLeftPos = slideRect.left;
-        leftEdgeSlide = slide;
-      }
-
-      if (crossesRightEdge && slideRect.right > rightEdgeRightPos && isPartiallyVisible) {
-        rightEdgeRightPos = slideRect.right;
-        rightEdgeSlide = slide;
-      }
-    });
-
-    if (leftEdgeSlide) {
-      leftEdgeSlide.classList.add("gallery-slide-blur");
-    }
-    if (rightEdgeSlide && rightEdgeSlide !== leftEdgeSlide) {
-      rightEdgeSlide.classList.add("gallery-slide-blur");
-    }
-  }, [layoutState.isStatic]);
-
-  // ------------------------------------------------------------
-  // CLICK EM CARD COM BLUR - ROLA ATÉ FICAR VISÍVEL
+  // CLICK EM CARD
   // ------------------------------------------------------------
   const handleCardClick = useCallback(
-    (event, projetoId, slideElement) => {
-      // Verifica se o card está com blur
-      const isBlurred = slideElement.classList.contains("gallery-slide-blur");
-      
-      if (isBlurred && emblaApi) {
-        event.preventDefault();
-        
-        // Encontra o índice do slide
-        const slides = viewportRef.current?.querySelectorAll(".gallery-slide");
-        let targetIndex = -1;
-        slides?.forEach((slide, index) => {
-          if (slide === slideElement) {
-            targetIndex = index;
-          }
-        });
-        
-        if (targetIndex !== -1) {
-          // Rola até o slide ficar visível
-          emblaApi.scrollTo(targetIndex);
-          
-          // Aguarda o scroll terminar e verifica se está visível
-          const checkVisibility = () => {
-            const rect = slideElement.getBoundingClientRect();
-            const viewport = viewportRef.current;
-            if (!viewport) return;
-            
-            const viewportRect = viewport.getBoundingClientRect();
-            
-            // Verifica se o slide está totalmente visível
-            const isFullyVisible = 
-              rect.left >= viewportRect.left - 5 &&
-              rect.right <= viewportRect.right + 5;
-            
-            if (!isFullyVisible) {
-              // Se não estiver totalmente visível, tenta novamente com um pequeno ajuste
-              const currentIndex = emblaApi.selectedScrollSnap();
-              if (currentIndex !== targetIndex) {
-                emblaApi.scrollTo(targetIndex);
-                setTimeout(checkVisibility, 200);
-              }
-            }
-          };
-          
-          setTimeout(checkVisibility, 300);
-        }
-        return;
-      }
-      
-      // Se não tiver blur, navega normalmente
+    (projetoId) => {
       navigate(`/project/${projetoId}`);
     },
-    [emblaApi, navigate]
+    [navigate]
   );
 
   // ------------------------------------------------------------
@@ -286,26 +186,15 @@ function GalleryCarousel({ projetos }) {
     if (!emblaApi) return;
 
     updateButtons();
-    requestAnimationFrame(updateEdgeBlur);
-
-    emblaApi.on("scroll", updateEdgeBlur);
-    emblaApi.on("select", updateEdgeBlur);
-    emblaApi.on("settle", updateEdgeBlur);
-    emblaApi.on("reInit", updateEdgeBlur);
 
     emblaApi.on("select", updateButtons);
     emblaApi.on("reInit", updateButtons);
 
     return () => {
-      emblaApi.off("scroll", updateEdgeBlur);
-      emblaApi.off("select", updateEdgeBlur);
-      emblaApi.off("settle", updateEdgeBlur);
-      emblaApi.off("reInit", updateEdgeBlur);
-
       emblaApi.off("select", updateButtons);
       emblaApi.off("reInit", updateButtons);
     };
-  }, [emblaApi, updateEdgeBlur, updateButtons]);
+  }, [emblaApi, updateButtons]);
 
   // ------------------------------------------------------------
   // NAVEGAÇÃO
@@ -343,6 +232,7 @@ function GalleryCarousel({ projetos }) {
   }
 
   const isStatic = layoutState.isStatic;
+  const showArrows = (!isStatic || window.innerWidth <= 560) && projetosArray.length > 1;
 
   return (
     <section className="gallery-carousel">
@@ -360,19 +250,11 @@ function GalleryCarousel({ projetos }) {
                   className="gallery-card"
                   role="button"
                   tabIndex={0}
-                  onClick={(event) => {
-                    const slideElement = event.currentTarget.closest(".gallery-slide");
-                    if (slideElement) {
-                      handleCardClick(event, projeto.id, slideElement);
-                    }
-                  }}
+                  onClick={() => handleCardClick(projeto.id)}
                   onKeyDown={(event) => {
                     if (event.key === "Enter" || event.key === " ") {
                       event.preventDefault();
-                      const slideElement = event.currentTarget.closest(".gallery-slide");
-                      if (slideElement) {
-                        handleCardClick(event, projeto.id, slideElement);
-                      }
+                      handleCardClick(projeto.id);
                     }
                   }}
                 >
@@ -380,18 +262,18 @@ function GalleryCarousel({ projetos }) {
                     <img
                       className="gallery-card-img"
                       src={projeto.thumbnail}
-                      alt={projeto.titulo}
+                      alt={projeto.title}
                       draggable={false}
                     />
                   </div>
-                  <p className="gallery-card-title">{projeto.titulo}</p>
+                  <p className="gallery-card-title">{projeto.title}</p>
                 </div>
               </div>
             ))}
           </div>
         </div>
 
-        {(!isStatic || window.innerWidth <= 560) && projetosArray.length > 1 && (
+        {showArrows && (
           <>
             <button
               type="button"
@@ -400,7 +282,7 @@ function GalleryCarousel({ projetos }) {
               disabled={!canScrollPrev}
               aria-label="Previous projects"
             >
-              ‹
+              <img src={arrowLeft} alt="" draggable={false} />
             </button>
             <button
               type="button"
@@ -409,7 +291,7 @@ function GalleryCarousel({ projetos }) {
               disabled={!canScrollNext}
               aria-label="Next projects"
             >
-              ›
+              <img src={arrowRight} alt="" draggable={false} />
             </button>
           </>
         )}
