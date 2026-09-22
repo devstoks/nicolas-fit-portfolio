@@ -1,37 +1,39 @@
-import './ProjectGallery.css';
+import EditedImage from "../EditedImage/EditedImage";
+import "./ProjectGallery.css";
 
 // ============================================================
 // RECONSTRÓI OS CONTAINERS A PARTIR DA LISTA PLANA DE IMAGENS
 //
-// IMPORTANTE: a lista já vem ordenada por "position", e essa
-// ordem reflete a sequência ORIGINAL dos containers (getFlatImages
-// no ProjectForm escreve position sequencialmente enquanto percorre
-// os containers na ordem em que foram criados).
+// A lista já vem ordenada por "position", e essa ordem reflete
+// a sequência ORIGINAL dos containers.
 //
-// Por isso, aqui agrupamos SEQUENCIALMENTE: pegamos até N imagens
-// consecutivas do mesmo layout (2 para half, 3 para third, 1 para
-// wide/full) andando pela lista na ordem. Isso preserva a ordem
-// mesmo quando o mesmo tipo de layout aparece em containers não
-// adjacentes (ex: third, half, wide, full, third).
+// Por isso, agrupamos sequencialmente:
+// - half  -> 2 imagens
+// - third -> 3 imagens
+// - wide  -> 1 imagem
+// - full  -> 1 imagem
 //
-// NUNCA agrupar "por tipo primeiro" (ex: containerMap[layout]) —
-// isso junta containers do mesmo tipo mesmo estando longe um do
-// outro na sequência original, quebrando a ordem.
+// NUNCA agrupamos por tipo primeiro, pois isso quebraria a
+// ordem original dos containers.
 // ============================================================
+
 function getChunkSize(layout) {
     if (layout === "half") return 2;
     if (layout === "third") return 3;
-    return 1; // wide, full
+
+    return 1;
 }
 
 function buildContainers(imagens) {
     const containers = [];
+
     let containerCounter = 0;
     let i = 0;
 
     while (i < imagens.length) {
         const layout = imagens[i].layout || "half";
         const chunkSize = getChunkSize(layout);
+
         const chunk = [];
 
         // Pega até chunkSize imagens consecutivas do MESMO layout
@@ -40,8 +42,12 @@ function buildContainers(imagens) {
             i < imagens.length &&
             (imagens[i].layout || "half") === layout
         ) {
-            // Guarda o índice ORIGINAL para o viewer saber qual abrir
-            chunk.push({ ...imagens[i], __originalIndex: i });
+            // Guarda o índice ORIGINAL para o ImageViewer
+            chunk.push({
+                ...imagens[i],
+                __originalIndex: i,
+            });
+
             i++;
         }
 
@@ -55,7 +61,10 @@ function buildContainers(imagens) {
     return containers;
 }
 
-function ProjectGallery({ imagens = [], onImageClick }) {
+function ProjectGallery({
+    imagens = [],
+    onImageClick,
+}) {
     if (!imagens.length) {
         return null;
     }
@@ -72,30 +81,65 @@ function ProjectGallery({ imagens = [], onImageClick }) {
                     {container.images.map((imagem) => (
                         <div
                             key={imagem.id}
-                            className={`gallery-item${onImageClick ? " gallery-item--clickable" : ""}`}
-                            onClick={() => onImageClick?.(imagem.__originalIndex)}
-                            role={onImageClick ? "button" : undefined}
-                            tabIndex={onImageClick ? 0 : undefined}
+                            className={`gallery-item${
+                                onImageClick
+                                    ? " gallery-item--clickable"
+                                    : ""
+                            }`}
+                            onClick={() =>
+                                onImageClick?.(
+                                    imagem.__originalIndex
+                                )
+                            }
+                            role={
+                                onImageClick
+                                    ? "button"
+                                    : undefined
+                            }
+                            tabIndex={
+                                onImageClick
+                                    ? 0
+                                    : undefined
+                            }
                             onKeyDown={(event) => {
-                                if (!onImageClick) return;
-                                if (event.key === "Enter" || event.key === " ") {
+                                if (!onImageClick) {
+                                    return;
+                                }
+
+                                if (
+                                    event.key === "Enter" ||
+                                    event.key === " "
+                                ) {
                                     event.preventDefault();
-                                    onImageClick(imagem.__originalIndex);
+
+                                    onImageClick(
+                                        imagem.__originalIndex
+                                    );
                                 }
                             }}
                         >
                             <div className="gallery-item-image-wrapper">
-                                <img
+                                <EditedImage
                                     src={imagem.url}
-                                    alt={imagem.caption || imagem.title || ""}
+                                    alt={
+                                        imagem.caption ||
+                                        imagem.title ||
+                                        ""
+                                    }
+                                    editParams={
+                                        imagem.editParams
+                                    }
                                     className="gallery-item-image"
                                     loading="lazy"
                                     draggable={false}
                                 />
-                                {(imagem.caption || imagem.title) && (
+
+                                {(imagem.caption ||
+                                    imagem.title) && (
                                     <div className="gallery-item-overlay">
                                         <span className="gallery-item-caption">
-                                            {imagem.caption || imagem.title}
+                                            {imagem.caption ||
+                                                imagem.title}
                                         </span>
                                     </div>
                                 )}

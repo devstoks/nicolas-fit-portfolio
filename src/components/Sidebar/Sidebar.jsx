@@ -16,6 +16,10 @@ function Sidebar() {
 
             <nav>
                 <NavLink to="/dashboard" end>
+                    Início
+                </NavLink>
+
+                <NavLink to="/dashboard/projects">
                     Projetos
                 </NavLink>
                 
@@ -26,7 +30,6 @@ function Sidebar() {
                 <NavLink to="/dashboard/settings">
                     Configurações
                 </NavLink>
-
             </nav>
 
             <button onClick={handleLogout}>Logout</button>

@@ -167,17 +167,24 @@
     transform: scale(0.95);
 }
 
-.container-image {
+
+/*
+ * O <EditedImage> controla internamente o tamanho e a
+ * posição da <img>. Não forçamos width/height/object-fit
+ * aqui porque isso quebra o cálculo do crop feito pelo
+ * EditedImage.
+ *
+ * O wrapper já tem aspect-ratio e overflow: hidden, então
+ * a imagem é clipada corretamente.
+ */
+.container-image-wrapper > .edited-image-container {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
-    object-fit: cover;
-    display: block;
-    transition: transform 0.3s ease;
 }
 
-.container-image-wrapper:hover .container-image {
-    transform: scale(1.03);
-}
+
 
 /* Overlay da imagem */
 .container-image-overlay {

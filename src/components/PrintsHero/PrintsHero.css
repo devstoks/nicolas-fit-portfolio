@@ -1,86 +1,233 @@
+/* =========================================================
+   PRINTS HERO — CSS DE TESTE
+   ========================================================= */
+
 .prints-hero {
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  margin-bottom: 10px;
+    position: relative !important;
+    z-index: 99999 !important;
+
+    width: 100% !important;
+    max-width: none !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    overflow: visible !important;
+
 }
+
 
 .prints-hero-container {
-  width: 100%;
-  max-width: 1400px;
+    position: relative !important;
+    z-index: 99999 !important;
+
+    width: 100% !important;
+    max-width: none !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    overflow: visible !important;
 }
+
 
 .prints-hero-image-wrapper {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 21 / 9;
-  overflow: hidden;
-  border-radius: 8px;
-  background: #1a1a1a;
+    position: relative !important;
+    z-index: 99999 !important;
+
+    width: 100% !important;
+    max-width: none !important;
+
+    min-height: 500px !important;
+    height: 500px !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    overflow: visible !important;
+
+    background: transparent !important;
+
 }
 
+
+/* =========================================================
+   IMAGENS
+   ========================================================= */
+
 .prints-hero-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+    position: relative !important;
+    z-index: 100000 !important;
+
+    display: block !important;
+
+    width: 100% !important;
+    height: 500px !important;
+
+    max-width: none !important;
+    max-height: none !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    object-fit: contain !important;
+    object-position: center !important;
+
+    background: transparent !important;
+
+    overflow: visible !important;
+}
+
+
+/* Desktop */
+
+.prints-hero-image--desktop {
+    display: block !important;
+}
+
+
+/* Mobile */
+
+.prints-hero-image--mobile {
+    display: none !important;
+}
+
+
+/* =========================================================
+   OVERLAY
+   ========================================================= */
+
+.prints-hero-overlay {
+    display: none !important;
+}
+
+
+/* =========================================================
+   TÍTULO / PARÁGRAFO ABAIXO DO HERO
+   ========================================================= */
+
+.prints-hero-title {
+    display: block !important;
+
+    font-family: "Courier New", monospace !important;
+    font-size: clamp(20px, 0.9vw, 15px) !important;
+
+    color: #666 !important;
+
+    font-weight: 400 !important;
+
+    text-align: center !important;
+
+    margin: 20px 50 0 !important;
+    padding: 0 10px !important;
+
+    line-height: 1.6 !important;
+
+    position: relative !important;
+    z-index: 100001 !important;
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+    .prints-hero {
+        z-index: 99999 !important;
+        overflow: visible !important;
+    }
+
+    .prints-hero-container {
+        z-index: 99999 !important;
+        overflow: visible !important;
+    }
+
+    .prints-hero-image-wrapper {
+        min-height: 500px !important;
+        height: 500px !important;
+        overflow: visible !important;
+    }
+
+    .prints-hero-image {
+        width: 100% !important;
+        height: 500px !important;
+        object-fit: contain !important;
+    }
+
+    .prints-hero-image--desktop {
+        display: none !important;
+    }
+
+    .prints-hero-image--mobile {
+        display: block !important;
+    }
+
+    .prints-hero-title {
+        font-size: clamp(12px, 1.5vw, 14px) !important;
+        padding: 0 5px !important;
+        margin-top: 10px !important;
+    }
+}
+
+
+/* =========================================================
+   GARANTIA EXTRA:
+   ELEMENTOS PAI NÃO PODEM CORTAR O HERO
+   ========================================================= */
+
+.prints-page {
+    overflow: visible !important;
+}
+
+.prints-main {
+    overflow: visible !important;
+}
+
+.prints-main > * {
+    overflow: visible !important;
+}
+
+
+/* =========================================================
+   MOBILE PEQUENO
+   ========================================================= */
+
+@media (max-width: 480px) {
+
+    .prints-hero-title {
+        font-size: 11px !important;
+        margin-top: 8px !important;
+    }
+
+}
+
+
+/* ============================================================
+   FORCE MOBILE (pra preview)
+   ============================================================ */
+.prints-hero--force-mobile .prints-hero-image-wrapper {
+  aspect-ratio: 4 / 3;
+}
+
+.prints-hero--force-mobile .prints-hero-image--desktop {
+  display: none;
+}
+
+.prints-hero--force-mobile .prints-hero-image--mobile {
   display: block;
 }
 
-.prints-hero-overlay {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  padding: 40px 60px;
-  background: linear-gradient(to top, rgba(0,0,0,0.5) 0%, transparent 100%);
+.prints-hero--force-mobile .prints-hero-overlay {
+  padding: 15px 20px;
 }
 
-.prints-hero-title {
-  font-family: "Courier New", monospace;
-  font-size: clamp(24px, 4vw, 56px);
-  color: #fff;
-  font-weight: 300;
-  letter-spacing: 4px;
-  text-transform: uppercase;
-  margin: 0;
-}
-
-@media (max-width: 768px) {
-  .prints-hero {
-    padding: 0 15px;
-  }
-
-  .prints-hero-image-wrapper {
-    aspect-ratio: 16 / 9;
-    border-radius: 6px;
-  }
-
-  .prints-hero-overlay {
-    padding: 20px 30px;
-  }
-
-  .prints-hero-title {
-    font-size: clamp(18px, 3vw, 32px);
-    letter-spacing: 2px;
-  }
-}
-
-@media (max-width: 480px) {
-  .prints-hero {
-    padding: 0 10px;
-  }
-
-  .prints-hero-image-wrapper {
-    aspect-ratio: 4 / 3;
-    border-radius: 4px;
-  }
-
-  .prints-hero-overlay {
-    padding: 15px 20px;
-  }
-
-  .prints-hero-title {
-    font-size: 16px;
-    letter-spacing: 1px;
-  }
+.prints-hero--force-mobile .prints-hero-title {
+  font-size: 16px;
+  letter-spacing: 1px;
 }

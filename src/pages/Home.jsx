@@ -4,6 +4,7 @@ import Header from "../components/Header/Header";
 import HeroCarousel from "../components/HeroCarousel/HeroCarousel";
 import GalleryCarousel from "../components/GalleryCarousel/GalleryCarousel";
 import ContactSection from "../components/ContactSection/ContactSection";
+import PageBackground from "../components/PageBackground/PageBackground";
 
 import { getPublishedProjects } from "../services/projectsApi";
 import { getPersonalization } from "../services/personalizationApi";
@@ -57,12 +58,16 @@ function Home() {
         fetchHomeBackground();
     }, []);
 
+
     /*
-     * Converte o caminho do background
+     * ============================================================
+     * CONVERTE O CAMINHO DO BACKGROUND
+     * ============================================================
      */
+
     const getBackgroundUrl = (url) => {
         if (!url) {
-            return "none";
+            return "";
         }
 
         if (typeof url === "string") {
@@ -71,39 +76,42 @@ function Home() {
                 url.startsWith("http://") ||
                 url.startsWith("https://")
             ) {
-                return `url(${url})`;
+                return url;
             }
 
             if (
                 url.includes("/assets/") ||
                 url.includes("/src/")
             ) {
-                return `url(${url})`;
+                return url;
             }
 
             if (url.startsWith("/uploads")) {
-                return `url(http://localhost:8080${url})`;
+                return `http://localhost:8080${url}`;
             }
 
             if (url.startsWith("/")) {
-                return `url(http://localhost:8080${url})`;
+                return `http://localhost:8080${url}`;
             }
         }
 
-        return `url(${url})`;
+        return url;
     };
+
 
     const backgroundUrl =
         getBackgroundUrl(homeBackground);
 
 
     /*
-     * SOMENTE projetos que possuem Hero participam
-     * do HeroCarousel.
+     * ============================================================
+     * SOMENTE PROJETOS COM HERO
+     * ============================================================
      *
-     * Projetos sem Hero continuam aparecendo normalmente
-     * na GalleryCarousel.
+     * Projetos sem Hero continuam aparecendo
+     * normalmente na GalleryCarousel.
      */
+
     const projetosComHero = projetos.filter(
         (projeto) =>
             projeto.heroImage &&
@@ -111,27 +119,67 @@ function Home() {
     );
 
 
+    /*
+     * ============================================================
+     * LOADING
+     * ============================================================
+     */
+
     if (loading) {
         return (
             <div className="home-page">
+
+                <PageBackground
+                    background={
+                        backgroundUrl
+                            ? `url(${backgroundUrl})`
+                            : "none"
+                    }
+                />
+
                 <Header />
 
                 <main className="home-main">
                     <p>Carregando...</p>
                 </main>
+
             </div>
         );
     }
 
 
+    /*
+     * ============================================================
+     * PÁGINA
+     * ============================================================
+     */
+
     return (
-        <div
-            className="home-page"
-            style={{
-                "--home-background": backgroundUrl
-            }}
-        >
+        <div className="home-page">
+
+            {/* ==================================================
+                BACKGROUND
+                ================================================== */}
+
+            <PageBackground
+                background={
+                    backgroundUrl
+                        ? `url(${backgroundUrl})`
+                        : "none"
+                }
+            />
+
+
+            {/* ==================================================
+                HEADER
+                ================================================== */}
+
             <Header />
+
+
+            {/* ==================================================
+                MAIN
+                ================================================== */}
 
             <main className="home-main">
 
@@ -168,6 +216,7 @@ function Home() {
                 <ContactSection />
 
             </main>
+
         </div>
     );
 }

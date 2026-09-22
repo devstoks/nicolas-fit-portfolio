@@ -17,6 +17,8 @@ import ContainerCard from "../ContainerCard/ContainerCard";
 import UploadModal from "../UploadModal/UploadModal";
 import "./GalleryGrid.css";
 
+
+
 function GalleryGrid({
     containers = [],
     onAddContainer,
@@ -28,7 +30,8 @@ function GalleryGrid({
     heroImageId = null,
     onReorderContainers,
     onReorderImages,
-    onCaptionChange, // NOVO: callback para mudar caption
+    onCaptionChange,
+    highlightedFields = {},
 }) {
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [editingContainer, setEditingContainer] = useState(null);
@@ -46,45 +49,92 @@ function GalleryGrid({
     );
 
     // ============================================================
-    // HANDLE DRAG START
+    // DRAG START
     // ============================================================
+
     const handleDragStart = (event) => {
         setActiveId(event.active.id);
     };
 
     // ============================================================
-    // HANDLE DRAG END
+    // DRAG END
     // ============================================================
+
     const handleDragEnd = (event) => {
         const { active, over } = event;
+
         setActiveId(null);
 
-        if (!over || active.id === over.id) return;
-
-        // ============================================================
-        // DRAG DE IMAGEM DENTRO DO CONTAINER
-        // ============================================================
-        if (active.data?.current?.type === 'image' && over.data?.current?.type === 'image') {
-            const containerId = active.data.current.containerId;
-            const oldIndex = active.data.current.index;
-            const newIndex = over.data.current.index;
-
-            if (oldIndex !== newIndex && typeof onReorderImages === 'function') {
-                onReorderImages(containerId, oldIndex, newIndex);
-            }
+        if (!over || active.id === over.id) {
             return;
         }
 
-        // ============================================================
-        // DRAG DE CONTAINER
-        // ============================================================
-        if (active.data?.current?.type === 'container' || containers.some(c => c.id === active.id)) {
-            const oldIndex = containers.findIndex((container) => container.id === active.id);
-            const newIndex = containers.findIndex((container) => container.id === over?.id);
+        // ========================================================
+        // DRAG DE IMAGEM
+        // ========================================================
 
-            if (oldIndex !== -1 && newIndex !== -1 && oldIndex !== newIndex) {
-                const newContainers = arrayMove(containers, oldIndex, newIndex);
-                if (typeof onReorderContainers === 'function') {
+        if (
+            active.data?.current?.type === "image" &&
+            over.data?.current?.type === "image"
+        ) {
+            const containerId =
+                active.data.current.containerId;
+
+            const oldIndex =
+                active.data.current.index;
+
+            const newIndex =
+                over.data.current.index;
+
+            if (
+                oldIndex !== newIndex &&
+                typeof onReorderImages === "function"
+            ) {
+                onReorderImages(
+                    containerId,
+                    oldIndex,
+                    newIndex
+                );
+            }
+
+            return;
+        }
+
+        // ========================================================
+        // DRAG DE CONTAINER
+        // ========================================================
+
+        if (
+            active.data?.current?.type === "container" ||
+            containers.some(
+                (container) => container.id === active.id
+            )
+        ) {
+            const oldIndex = containers.findIndex(
+                (container) =>
+                    container.id === active.id
+            );
+
+            const newIndex = containers.findIndex(
+                (container) =>
+                    container.id === over?.id
+            );
+
+            if (
+                oldIndex !== -1 &&
+                newIndex !== -1 &&
+                oldIndex !== newIndex
+            ) {
+                const newContainers = arrayMove(
+                    containers,
+                    oldIndex,
+                    newIndex
+                );
+
+                if (
+                    typeof onReorderContainers ===
+                    "function"
+                ) {
                     onReorderContainers(newContainers);
                 }
             }
@@ -94,63 +144,140 @@ function GalleryGrid({
     // ============================================================
     // MOVER CONTAINER COM SETAS
     // ============================================================
-    const handleMoveContainer = (direction, containerId) => {
-        const index = containers.findIndex(c => c.id === containerId);
-        if (index === -1) return;
 
-        const newIndex = direction === 'up' ? index - 1 : index + 1;
-        if (newIndex < 0 || newIndex >= containers.length) return;
+    const handleMoveContainer = (
+        direction,
+        containerId
+    ) => {
+        const index = containers.findIndex(
+            (container) => container.id === containerId
+        );
 
-        const newContainers = arrayMove(containers, index, newIndex);
-        if (typeof onReorderContainers === 'function') {
+        if (index === -1) {
+            return;
+        }
+
+        const newIndex =
+            direction === "up"
+                ? index - 1
+                : index + 1;
+
+        if (
+            newIndex < 0 ||
+            newIndex >= containers.length
+        ) {
+            return;
+        }
+
+        const newContainers = arrayMove(
+            containers,
+            index,
+            newIndex
+        );
+
+        if (
+            typeof onReorderContainers ===
+            "function"
+        ) {
             onReorderContainers(newContainers);
         }
     };
 
-    // IDs dos containers para o SortableContext
-    const containerIds = containers.map(container => container.id);
+    // ============================================================
+    // IDS DOS CONTAINERS
+    // ============================================================
+
+    const containerIds = containers.map(
+        (container) => container.id
+    );
 
     // ============================================================
-    // GERAR ITENS PARA DRAG DAS IMAGENS
+    // ITENS DAS IMAGENS
     // ============================================================
+
     const getImageItems = () => {
         const items = [];
-        containers.forEach(container => {
-            container.images.forEach((img, index) => {
-                items.push({
-                    id: img.id,
-                    containerId: container.id,
-                    index: index,
-                });
-            });
+
+        containers.forEach((container) => {
+            (container.images || []).forEach(
+                (img, index) => {
+                    items.push({
+                        id: img.id,
+                        containerId: container.id,
+                        index,
+                    });
+                }
+            );
         });
+
         return items;
     };
 
     const imageItems = getImageItems();
 
+    // ============================================================
+    // ADICIONAR CONTAINER
+    // ============================================================
+
     const handleAddContainer = (container) => {
-        if (typeof onAddContainer === 'function') {
+        if (
+            typeof onAddContainer ===
+            "function"
+        ) {
             onAddContainer(container);
         } else {
-            console.warn('onAddContainer não é uma função');
+            console.warn(
+                "onAddContainer não é uma função"
+            );
         }
     };
 
-    const handleRemoveContainer = (containerId) => {
-        if (typeof onRemoveContainer === 'function') {
+    // ============================================================
+    // REMOVER CONTAINER
+    // ============================================================
+
+    const handleRemoveContainer = (
+        containerId
+    ) => {
+        if (
+            typeof onRemoveContainer ===
+            "function"
+        ) {
             onRemoveContainer(containerId);
         }
     };
 
-    const handleEditContainer = (action, data) => {
-        if (action === 'moveUp' || action === 'moveDown') {
-            handleMoveContainer(action === 'moveUp' ? 'up' : 'down', data);
-        } else if (action === 'edit') {
+    // ============================================================
+    // EDITAR CONTAINER
+    // ============================================================
+
+    const handleEditContainer = (
+        action,
+        data
+    ) => {
+        if (
+            action === "moveUp" ||
+            action === "moveDown"
+        ) {
+            handleMoveContainer(
+                action === "moveUp"
+                    ? "up"
+                    : "down",
+                data
+            );
+
+            return;
+        }
+
+        if (action === "edit") {
             setEditingContainer(data);
             setIsModalOpen(true);
         }
     };
+
+    // ============================================================
+    // FECHAR MODAL
+    // ============================================================
 
     const handleCloseModal = () => {
         setIsModalOpen(false);
@@ -158,43 +285,93 @@ function GalleryGrid({
     };
 
     // ============================================================
-    // FUNÇÃO PARA ATUALIZAR CAPTION DE UMA IMAGEM
+    // CAPTION
     // ============================================================
-    const handleCaptionChange = (containerId, imageIndex, caption) => {
-        if (typeof onCaptionChange === 'function') {
-            onCaptionChange(containerId, imageIndex, caption);
+
+    const handleCaptionChange = (
+        containerId,
+        imageIndex,
+        caption
+    ) => {
+        if (
+            typeof onCaptionChange ===
+            "function"
+        ) {
+            onCaptionChange(
+                containerId,
+                imageIndex,
+                caption
+            );
         }
     };
 
-    if (!containers || containers.length === 0) {
+    // ============================================================
+    // ESTADO VAZIO
+    // ============================================================
+
+    if (
+        !containers ||
+        containers.length === 0
+    ) {
         return (
             <div className="gallery-section">
                 <div className="gallery-header">
                     <div className="gallery-header-left">
                         <h2>Galeria</h2>
-                        <span className="gallery-count">0 containers</span>
+
+                        <span className="gallery-count">
+                            0 containers
+                        </span>
                     </div>
+
                     <button
                         type="button"
                         className="add-image-btn-modern"
-                        onClick={() => setIsModalOpen(true)}
+                        onClick={() => {
+                            setEditingContainer(null);
+                            setIsModalOpen(true);
+                        }}
                     >
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <svg
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                        >
                             <path d="M12 5v14" />
                             <path d="M5 12h14" />
                         </svg>
+
                         Adicionar Container
                     </button>
                 </div>
 
                 <div className="gallery-empty-state">
-                    <div className="gallery-empty-icon">📦</div>
-                    <h3>Nenhum container ainda</h3>
-                    <p>Clique em "Adicionar Container" para criar seu primeiro bloco de imagens</p>
+                    <div className="gallery-empty-icon">
+                        📦
+                    </div>
+
+                    <h3>
+                        Nenhum container ainda
+                    </h3>
+
+                    <p>
+                        Clique em "Adicionar Container"
+                        para criar seu primeiro bloco
+                        de imagens
+                    </p>
+
                     <button
                         type="button"
                         className="add-image-btn-modern"
-                        onClick={() => setIsModalOpen(true)}
+                        onClick={() => {
+                            setEditingContainer(null);
+                            setIsModalOpen(true);
+                        }}
                     >
                         + Criar primeiro container
                     </button>
@@ -203,20 +380,32 @@ function GalleryGrid({
                 <UploadModal
                     isOpen={isModalOpen}
                     onClose={handleCloseModal}
-                    onAddContainer={handleAddContainer}
-                    editContainer={editingContainer}
+                    onAddContainer={
+                        handleAddContainer
+                    }
+                    editContainer={
+                        editingContainer
+                    }
                 />
             </div>
         );
     }
+
+    // ============================================================
+    // RENDER
+    // ============================================================
 
     return (
         <div className="gallery-section">
             <div className="gallery-header">
                 <div className="gallery-header-left">
                     <h2>Galeria</h2>
-                    <span className="gallery-count">{containers.length} containers</span>
+
+                    <span className="gallery-count">
+                        {containers.length} containers
+                    </span>
                 </div>
+
                 <button
                     type="button"
                     className="add-image-btn-modern"
@@ -225,10 +414,20 @@ function GalleryGrid({
                         setIsModalOpen(true);
                     }}
                 >
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <svg
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                    >
                         <path d="M12 5v14" />
                         <path d="M5 12h14" />
                     </svg>
+
                     Adicionar Container
                 </button>
             </div>
@@ -239,37 +438,70 @@ function GalleryGrid({
                 onDragStart={handleDragStart}
                 onDragEnd={handleDragEnd}
             >
-                {/* ============================================================
-                    SORTABLE CONTEXT PARA IMAGENS (dentro dos containers)
-                ============================================================ */}
                 <SortableContext
-                    items={imageItems.map(item => item.id)}
-                    strategy={verticalListSortingStrategy}
+                    items={imageItems.map(
+                        (item) => item.id
+                    )}
+                    strategy={
+                        verticalListSortingStrategy
+                    }
                 >
-                    {/* ============================================================
-                        SORTABLE CONTEXT PARA CONTAINERS
-                    ============================================================ */}
                     <SortableContext
                         items={containerIds}
-                        strategy={verticalListSortingStrategy}
+                        strategy={
+                            verticalListSortingStrategy
+                        }
                     >
                         <div className="gallery-grid">
-                            {containers.map((container) => (
-                                <ContainerCard
-                                    key={container.id}
-                                    container={container}
-                                    onRemove={() => handleRemoveContainer(container.id)}
-                                    onEdit={handleEditContainer}
-                                    onImageMoveUp={onImageMoveUp}
-                                    onImageMoveDown={onImageMoveDown}
-                                    onSelectHero={onSelectHero}
-                                    heroImageId={heroImageId}
-                                    onReorderImages={onReorderImages}
-                                    onCaptionChange={handleCaptionChange}
-                                    imageItems={imageItems.filter(item => item.containerId === container.id)}
-                                    activeId={activeId}
-                                />
-                            ))}
+                            {containers.map(
+                                (container) => (
+                                    <ContainerCard
+                                        key={
+                                            container.id
+                                        }
+                                        container={
+                                            container
+                                        }
+                                        onRemove={() =>
+                                            handleRemoveContainer(
+                                                container.id
+                                            )
+                                        }
+                                        onEdit={
+                                            handleEditContainer
+                                        }
+                                        onImageMoveUp={
+                                            onImageMoveUp
+                                        }
+                                        onImageMoveDown={
+                                            onImageMoveDown
+                                        }
+                                        onSelectHero={
+                                            onSelectHero
+                                        }
+                                        heroImageId={
+                                            heroImageId
+                                        }
+                                        onReorderImages={
+                                            onReorderImages
+                                        }
+                                        onCaptionChange={
+                                            handleCaptionChange
+                                        }
+                                        imageItems={imageItems.filter(
+                                            (item) =>
+                                                item.containerId ===
+                                                container.id
+                                        )}
+                                        activeId={
+                                            activeId
+                                        }
+                                        highlightedFields={
+                                            highlightedFields
+                                        }
+                                    />
+                                )
+                            )}
 
                             <div
                                 className="gallery-add-card"
@@ -279,12 +511,28 @@ function GalleryGrid({
                                 }}
                             >
                                 <div className="gallery-add-content">
-                                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                                    <svg
+                                        width="48"
+                                        height="48"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        strokeWidth="1.5"
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                    >
                                         <path d="M12 5v14" />
                                         <path d="M5 12h14" />
                                     </svg>
-                                    <span>Adicionar Container</span>
-                                    <small>Clique para criar um novo bloco</small>
+
+                                    <span>
+                                        Adicionar Container
+                                    </span>
+
+                                    <small>
+                                        Clique para criar
+                                        um novo bloco
+                                    </small>
                                 </div>
                             </div>
                         </div>
@@ -295,8 +543,12 @@ function GalleryGrid({
             <UploadModal
                 isOpen={isModalOpen}
                 onClose={handleCloseModal}
-                onAddContainer={handleAddContainer}
-                editContainer={editingContainer}
+                onAddContainer={
+                    handleAddContainer
+                }
+                editContainer={
+                    editingContainer
+                }
             />
         </div>
     );

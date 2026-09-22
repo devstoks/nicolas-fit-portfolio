@@ -1,5 +1,8 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+
+import EditedImage from "../EditedImage/EditedImage";
+
 import "./HeroCarousel.css";
 
 function HeroCarousel({ projetos, tempo }) {
@@ -35,14 +38,37 @@ function HeroCarousel({ projetos, tempo }) {
         }
     };
 
+    // ============================================================
+    // URL ABSOLUTA DA IMAGEM
+    // ============================================================
+
+    const getAbsoluteUrl = (url) => {
+        if (!url) return "";
+
+        if (
+            url.startsWith("http://") ||
+            url.startsWith("https://") ||
+            url.startsWith("data:")
+        ) {
+            return url;
+        }
+
+        if (url.startsWith("/")) {
+            return `http://localhost:8080${url}`;
+        }
+
+        return `http://localhost:8080/${url}`;
+    };
+
     return (
         <div id="heroCarousel" className="carousel slide">
             <div className="carousel-inner">
                 {projetos.map((projeto, index) => (
                     <div
                         key={projeto.id ?? index}
-                        className={`carousel-item hero-slide ${index === imagemAtual ? "active" : ""
-                            }`}
+                        className={`carousel-item hero-slide ${
+                            index === imagemAtual ? "active" : ""
+                        }`}
                         role="button"
                         tabIndex={index === imagemAtual ? 0 : -1}
                         onClick={handleHeroClick}
@@ -50,10 +76,11 @@ function HeroCarousel({ projetos, tempo }) {
                         aria-label={`Ver projeto ${projeto?.title || ""}`}
                         aria-hidden={index !== imagemAtual}
                     >
-                        <img
-                            src={projeto.heroImage}
-                            className="d-block w-100"
+                        <EditedImage
+                            src={getAbsoluteUrl(projeto.heroImage)}
                             alt={projeto.title}
+                            editParams={projeto.heroEditParams || null}
+                            className="hero-slide-image"
                         />
                     </div>
                 ))}
@@ -63,8 +90,9 @@ function HeroCarousel({ projetos, tempo }) {
                 {projetos.map((_, index) => (
                     <button
                         key={index}
-                        className={`hero-indicator ${index === imagemAtual ? "active" : ""
-                            }`}
+                        className={`hero-indicator ${
+                            index === imagemAtual ? "active" : ""
+                        }`}
                         onClick={(event) => {
                             event.stopPropagation();
                             setImagemAtual(index);

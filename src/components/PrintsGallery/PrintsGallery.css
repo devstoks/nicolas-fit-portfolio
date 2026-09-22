@@ -188,3 +188,22 @@
         font-size: 11px;
     }
 }
+
+
+/* ============================================================
+   FORCE MOBILE (pra preview)
+   ============================================================ */
+.project-gallery--force-mobile .gallery-row--half,
+.project-gallery--force-mobile .gallery-row--third {
+    grid-template-columns: 1fr;
+}
+
+.project-gallery--force-mobile .gallery-row--wide .gallery-item-image-wrapper,
+.project-gallery--force-mobile .gallery-row--full .gallery-item-image-wrapper {
+    aspect-ratio: 4 / 3;
+}
+
+.project-gallery--force-mobile .gallery-row--half .gallery-item-image-wrapper,
+.project-gallery--force-mobile .gallery-row--third .gallery-item-image-wrapper {
+    aspect-ratio: 4 / 3;
+}

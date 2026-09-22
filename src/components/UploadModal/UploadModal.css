@@ -391,10 +391,10 @@
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
 }
 
-.preview-card-image {
+.preview-card-edited-image {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    display: block;
 }
 
 /* ============================================================
@@ -989,4 +989,27 @@
     .upload-modal-footer {
         padding: 10px 14px 14px 14px;
     }
+}
+
+/* ============================================================
+   BOTÃO EDITAR NO PREVIEW CARD
+   ============================================================ */
+.preview-card-edit {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    border: none;
+    background: rgba(59, 130, 246, 0.9);
+    color: #ffffff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s ease;
+    box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+}
+
+.preview-card-edit:hover {
+    background: rgba(37, 99, 235, 1);
+    transform: scale(1.1);
 }

@@ -5,9 +5,7 @@
 .project-gallery {
     width: 100%;
     max-width: none;
-
     margin: 0 auto 50px;
-
     padding: 0;
 
     display: flex;
@@ -33,20 +31,14 @@
     box-sizing: border-box;
 }
 
-
-/* 2 imagens */
 .gallery-row--half {
     grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-
-/* 3 imagens */
 .gallery-row--third {
     grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-
-/* 1 imagem */
 .gallery-row--wide,
 .gallery-row--full {
     grid-template-columns: 1fr;
@@ -60,25 +52,60 @@
 .gallery-item {
     width: 100%;
     min-width: 0;
+
     overflow: hidden;
 }
 
+
+/* ============================================================
+   WRAPPER DA IMAGEM
+   ============================================================ */
+
 .gallery-item-image-wrapper {
     position: relative;
+
     width: 100%;
+
     overflow: hidden;
+
     background: #f5f5f5;
+
     border-radius: 0;
 }
+
+
+/* ============================================================
+   IMAGEM
+   ============================================================ */
 
 .gallery-item-image {
     width: 100%;
     height: auto;
+
     display: block;
+
     object-fit: contain;
+
     border-radius: 0;
-    transition: transform 0.4s ease;
+
+    /*
+     * A transformação principal agora é controlada pelo
+     * EditedImage.
+     *
+     * A transição continua aqui para que alterações de edição
+     * sejam suaves.
+     */
+    transition:
+        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.35s ease;
+
+    will-change: transform, filter;
 }
+
+
+/*
+ * Garante que nenhum estilo externo aplique bordas arredondadas.
+ */
 
 .project-gallery img,
 .project-gallery .gallery-item,
@@ -86,12 +113,25 @@
     border-radius: 0 !important;
 }
 
+
 /* ============================================================
    HOVER
    ============================================================ */
 
+/*
+ * IMPORTANTE:
+ *
+ * Não usamos transform: scale() aqui.
+ *
+ * O transform da imagem agora pertence ao EditedImage e contém
+ * zoom + rotação + flip.
+ *
+ * Se colocássemos outro transform no hover, perderíamos esses
+ * valores.
+ */
+
 .gallery-item:hover .gallery-item-image {
-    transform: scale(1.015);
+    filter: brightness(1.015);
 }
 
 
@@ -116,7 +156,9 @@
 
     opacity: 0;
 
-    transition: opacity 0.25s ease;
+    transition: opacity 0.4s ease;
+
+    pointer-events: none;
 }
 
 .gallery-item:hover .gallery-item-overlay {
@@ -138,7 +180,6 @@
    ============================================================ */
 
 @media screen and (max-width: 768px) {
-
     .project-gallery {
         gap: 15px;
     }
@@ -146,7 +187,6 @@
     .gallery-row {
         gap: 8px;
     }
-
 }
 
 
@@ -155,10 +195,8 @@
    ============================================================ */
 
 @media screen and (max-width: 480px) {
-
     .project-gallery {
         gap: 14px;
-
         margin-bottom: 40px;
     }
 
@@ -166,9 +204,6 @@
         gap: 8px;
     }
 
-    /*
-     * No celular, 2 e 3 imagens passam para uma coluna.
-     */
     .gallery-row--half,
     .gallery-row--third {
         grid-template-columns: 1fr;
@@ -181,5 +216,4 @@
     .gallery-item-caption {
         font-size: 11px;
     }
-
 }

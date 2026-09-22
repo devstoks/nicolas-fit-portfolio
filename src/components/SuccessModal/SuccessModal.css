@@ -1,0 +1,168 @@
+/* ============================================================
+   SUCCESS MODAL
+   ============================================================ */
+.success-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    animation: successOverlayIn 0.25s ease;
+}
+
+@keyframes successOverlayIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.success-modal-content {
+    background: #ffffff;
+    border-radius: 20px;
+    max-width: 400px;
+    width: 100%;
+    padding: 2rem 2rem 1.5rem;
+    text-align: center;
+    box-shadow:
+        0 24px 64px rgba(0, 0, 0, 0.15),
+        0 8px 24px rgba(0, 0, 0, 0.06);
+    animation: successModalSlideUp 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes successModalSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Ícone de check */
+.success-modal-icon {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+    color: #059669;
+    position: relative;
+    animation: successIconPulse 2s ease-in-out infinite;
+    box-shadow: 0 8px 32px rgba(5, 150, 105, 0.2);
+}
+
+.success-modal-icon::before {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #6ee7b7, #34d399);
+    opacity: 0.25;
+    animation: successRingPulse 2s ease-in-out infinite;
+}
+
+@keyframes successIconPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+@keyframes successRingPulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.25;
+    }
+    50% {
+        transform: scale(1.2);
+        opacity: 0.05;
+    }
+}
+
+/* Corpo */
+.success-modal-body {
+    margin-bottom: 1.5rem;
+}
+
+.success-modal-body h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 0.5rem 0;
+    letter-spacing: -0.01em;
+}
+
+.success-modal-body p {
+    font-size: 0.9375rem;
+    color: #64748b;
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* Botão */
+.success-modal-footer {
+    padding-top: 0.5rem;
+}
+
+.success-modal-btn {
+    width: 100%;
+    height: 46px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #059669, #10b981);
+    color: #ffffff;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+    box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
+}
+
+.success-modal-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(5, 150, 105, 0.35);
+}
+
+.success-modal-btn:active {
+    transform: scale(0.98) translateY(0);
+}
+
+/* Responsividade */
+@media (max-width: 480px) {
+    .success-modal-content {
+        padding: 1.5rem 1.5rem 1.25rem;
+        border-radius: 16px;
+    }
+
+    .success-modal-icon {
+        width: 64px;
+        height: 64px;
+        margin-bottom: 1rem;
+    }
+
+    .success-modal-icon svg {
+        width: 28px;
+        height: 28px;
+    }
+
+    .success-modal-body h3 {
+        font-size: 1.125rem;
+    }
+
+    .success-modal-body p {
+        font-size: 0.875rem;
+    }
+
+    .success-modal-btn {
+        height: 42px;
+        font-size: 0.875rem;
+    }
+}

@@ -1,0 +1,470 @@
+/* components/ImageEditor/ImageEditor.css */
+
+/* ============================================================
+   OVERLAY
+   ============================================================ */
+.image-editor-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    animation: imageEditorFadeIn 0.2s ease;
+}
+
+@keyframes imageEditorFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* ============================================================
+   MODAL
+   ============================================================ */
+.image-editor-modal {
+    background: #ffffff;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 900px;
+    max-height: 95vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.4);
+    animation: imageEditorSlideUp 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes imageEditorSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+.image-editor-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid #f0f0f0;
+    background: #fafafa;
+}
+
+.image-editor-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #1a1a1a;
+}
+
+.image-editor-title h2 {
+    font-size: 1.0625rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.image-editor-close {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    border: none;
+    background: transparent;
+    color: #6b7280;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s ease;
+}
+
+.image-editor-close:hover {
+    background: #f3f4f6;
+    color: #1a1a1a;
+}
+
+/* ============================================================
+   BODY
+   ============================================================ */
+.image-editor-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* ============================================================
+   ÁREA DO CROP
+   ============================================================ */
+.image-editor-crop-area {
+    position: relative;
+    width: 100%;
+    height: 380px;
+    background: #0a0a0a;
+    overflow: hidden;
+}
+
+/* Overlay que aplica os filtros visuais por cima do cropper */
+.image-editor-filter-preview {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+    /* fundo transparente; só o filtro afeta a aparência */
+    background: transparent;
+}
+
+/* ============================================================
+   CONTROLES
+   ============================================================ */
+.image-editor-controls {
+    padding: 1rem 1.5rem 1.25rem;
+    background: #ffffff;
+    border-top: 1px solid #f0f0f0;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    overflow-y: auto;
+}
+
+/* AÇÕES (ROTAÇÃO / FLIP) */
+.image-editor-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 0.5rem;
+}
+
+.editor-action-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    padding: 0.625rem;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    background: #fafafa;
+    color: #374151;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-family: inherit;
+}
+
+.editor-action-btn:hover {
+    background: #f3f4f6;
+    border-color: #d1d5db;
+    color: #1a1a1a;
+}
+
+.editor-action-btn.active {
+    background: #1a1a1a;
+    border-color: #1a1a1a;
+    color: #ffffff;
+}
+
+.editor-action-btn--reset {
+    color: #dc2626;
+    border-color: #fecaca;
+    background: #fef2f2;
+}
+
+.editor-action-btn--reset:hover {
+    background: #fee2e2;
+    border-color: #fca5a5;
+    color: #991b1b;
+}
+
+/* SLIDERS */
+.image-editor-sliders {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    background: #f9fafb;
+    border-radius: 10px;
+    border: 1px solid #f0f0f0;
+}
+
+.image-editor-slider-row {
+    display: grid;
+    grid-template-columns: 110px 1fr 44px;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.image-editor-slider-label {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #374151;
+}
+
+.image-editor-slider-row input[type="range"] {
+    width: 100%;
+    accent-color: #1a1a1a;
+    cursor: pointer;
+}
+
+.image-editor-slider-value {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #1a1a1a;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ZOOM */
+.image-editor-zoom {
+    display: grid;
+    grid-template-columns: 60px 1fr 50px;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 0;
+}
+
+.image-editor-zoom label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #374151;
+}
+
+.image-editor-zoom input[type="range"] {
+    width: 100%;
+    accent-color: #1a1a1a;
+    cursor: pointer;
+}
+
+.image-editor-zoom span {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #1a1a1a;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.image-editor-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    padding: 1rem 1.5rem;
+    border-top: 1px solid #f0f0f0;
+    background: #fafafa;
+}
+
+.image-editor-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 10px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-family: inherit;
+    border: none;
+}
+
+.image-editor-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.image-editor-btn--cancel {
+    background: #f3f4f6;
+    color: #374151;
+    border: 1px solid #e5e7eb;
+}
+
+.image-editor-btn--cancel:hover:not(:disabled) {
+    background: #e5e7eb;
+}
+
+.image-editor-btn--apply {
+    background: #1a1a1a;
+    color: #ffffff;
+}
+
+.image-editor-btn--apply:hover:not(:disabled) {
+    background: #2d2d2d;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* ============================================================
+   SPINNER
+   ============================================================ */
+.image-editor-spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: #ffffff;
+    animation: imageEditorSpin 0.6s linear infinite;
+}
+
+@keyframes imageEditorSpin {
+    to { transform: rotate(360deg); }
+}
+
+/* ============================================================
+   BLOQUEIO (GIF)
+   ============================================================ */
+.image-editor-blocked {
+    padding: 3rem 2rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.image-editor-blocked h3 {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin: 0;
+}
+
+.image-editor-blocked p {
+    max-width: 400px;
+    font-size: 0.875rem;
+    color: #6b7280;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.image-editor-blocked-hint {
+    font-size: 0.8125rem !important;
+    color: #9ca3af !important;
+    font-style: italic;
+    margin-top: 0.5rem !important;
+}
+
+/* ============================================================
+   RESPONSIVIDADE
+   ============================================================ */
+@media (max-width: 768px) {
+    .image-editor-modal {
+        max-width: 100%;
+        border-radius: 12px;
+        max-height: 98vh;
+    }
+
+    .image-editor-crop-area {
+        height: 300px;
+    }
+
+    .image-editor-slider-row {
+        grid-template-columns: 90px 1fr 40px;
+    }
+
+    .image-editor-actions {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .editor-action-btn span {
+        font-size: 0.6875rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .image-editor-crop-area {
+        height: 240px;
+    }
+
+    .image-editor-actions {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .image-editor-slider-row {
+        grid-template-columns: 80px 1fr 36px;
+    }
+
+    .image-editor-footer {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .image-editor-btn {
+        width: 100%;
+    }
+}
+
+/* ============================================================
+   APLICA O FILTRO NA IMAGEM INTERNA DO CROPPER
+   ============================================================ */
+.image-editor-crop-area .reactEasyCrop_Image {
+    filter: var(--editor-filter, none);
+    transition: filter 0.1s ease;
+}
+
+/* Também aplica no wrapper do cropper, pra garantir */
+.image-editor-crop-area .reactEasyCrop_Container {
+    filter: var(--editor-filter, none);
+}
+
+/* ============================================================
+   FILTROS + FLIP EM TEMPO REAL (aplicados no Cropper)
+   ============================================================ */
+
+/* Aplica no container do Cropper pra pegar filtros E flip */
+.image-editor-crop-area .reactEasyCrop_Container {
+    filter: var(--editor-filter, none);
+    transform: scale(var(--editor-flip-x, 1), var(--editor-flip-y, 1));
+    transition: filter 0.1s ease, transform 0.15s ease;
+    transform-origin: center center;
+}
+
+/* ============================================================
+   HEADER ACTIONS (UNDO / REDO / CLOSE)
+   ============================================================ */
+.image-editor-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+}
+
+.image-editor-history-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+    background: #ffffff;
+    color: #374151;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s ease;
+}
+
+.image-editor-history-btn:hover:not(:disabled) {
+    background: #f3f4f6;
+    border-color: #d1d5db;
+    color: #1a1a1a;
+}
+
+.image-editor-history-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}

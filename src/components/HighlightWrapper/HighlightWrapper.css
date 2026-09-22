@@ -1,0 +1,27 @@
+/* components/HighlightWrapper/HighlightWrapper.css */
+.highlight-wrapper {
+    position: relative;
+    border-radius: 10px;
+    transition: box-shadow 0.2s ease, outline 0.2s ease;
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+}
+
+.highlight-wrapper--active {
+    animation: highlight-pulse 0.9s ease-out;
+}
+
+@keyframes highlight-pulse {
+    0% {
+        outline-color: rgba(59, 130, 246, 0);
+        background: rgba(59, 130, 246, 0);
+    }
+    20% {
+        outline-color: rgba(59, 130, 246, 1);
+        background: rgba(59, 130, 246, 0.08);
+    }
+    100% {
+        outline-color: rgba(59, 130, 246, 0);
+        background: rgba(59, 130, 246, 0);
+    }
+}

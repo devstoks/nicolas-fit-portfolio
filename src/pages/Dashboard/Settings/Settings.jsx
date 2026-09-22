@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { apiFetch } from "../services/api";
-import "./Settings.css";
+import { apiFetch } from "../../../services/api";   // ← 3 níveis
+import "./Settings.css";                             // ← mesmo nível
 
 function Settings() {
     const navigate = useNavigate();
@@ -46,12 +46,26 @@ function Settings() {
     // ============================================================
     // CARREGAR DADOS DO USUÁRIO
     // ============================================================
-    useEffect(() => {
-        const fetchUserData = async () => {
-            try {
-                const response = await apiFetch("/api/users/me");
-                if (response && response.ok) {
-                    const data = await response.json();
+// ============================================================
+// CARREGAR DADOS DO USUÁRIO
+// ============================================================
+useEffect(() => {
+    let cancelled = false;
+
+    const fetchUserData = async () => {
+        try {
+            const response = await apiFetch("/api/users/me");
+
+            // Se o apiFetch retornou vazio, não faz nada
+            if (!response || cancelled) {
+                setLoading(false);
+                return;
+            }
+
+            // Só processa se for 200
+            if (response.ok) {
+                const data = await response.json();
+                if (!cancelled) {
                     setUser({
                         name: data.name || "",
                         email: data.email || "",
@@ -59,16 +73,27 @@ function Settings() {
                         isTwoFactorEnabled: data.isTwoFactorEnabled || false,
                     });
                 }
-            } catch (err) {
-                console.error("Erro ao carregar dados do usuário:", err);
-                setError("Falha ao carregar dados do usuário.");
-            } finally {
-                setLoading(false);
+            } else {
+                // Não desloga — só avisa no console
+                console.warn(
+                    "[Settings] Não foi possível carregar dados do usuário:",
+                    response.status
+                );
             }
-        };
+        } catch (err) {
+            // Não desloga — só avisa
+            console.warn("[Settings] Erro ao carregar dados do usuário:", err);
+        } finally {
+            if (!cancelled) setLoading(false);
+        }
+    };
 
-        fetchUserData();
-    }, []);
+    fetchUserData();
+
+    return () => {
+        cancelled = true;
+    };
+}, []);
 
     // ============================================================
     // HANDLERS - EMAIL

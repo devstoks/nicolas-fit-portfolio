@@ -1,18 +1,9 @@
-/* ============================================================
-   HERO CAROUSEL
-   ============================================================ */
-
 #heroCarousel {
     width: 90vw;
     max-width: 1480px;
     margin: 0 auto;
     position: relative;
 }
-
-
-/* ============================================================
-   SLIDES (empilhados para crossfade)
-   ============================================================ */
 
 .carousel-inner {
     position: relative;
@@ -24,92 +15,63 @@
     top: 0;
     left: 0;
     width: 100%;
-
     opacity: 0;
     transition: opacity 0.8s ease-in-out;
-
     cursor: pointer;
     pointer-events: none;
 }
 
 .hero-slide.active {
-    position: relative; /* o slide ativo define a altura do container */
+    position: relative;
     opacity: 1;
     pointer-events: auto;
 }
 
-.hero-slide:focus-visible {
-    outline: 2px solid #fff;
-    outline-offset: -4px;
-}
-
-
-/* ============================================================
-   IMAGEM
-   ============================================================ */
-
-.hero-slide img {
+/*
+ * O <EditedImage> renderiza um .edited-image-container com
+ * width/height 100%. O aspect-ratio é aplicado nele, não
+ * no <img>, para respeitar o tamanho do Hero.
+ */
+.hero-slide-image {
     width: 100%;
     aspect-ratio: 2.4 / 1;
     height: auto;
-
-    object-fit: cover;
     display: block;
 }
-
-
-/* ============================================================
-   INDICADORES
-   ============================================================ */
 
 .hero-indicators {
     display: flex;
     justify-content: center;
     align-items: center;
-
     gap: 10px;
-
     margin-top: 14px;
 }
-
 
 .hero-indicator {
     width: 8px;
     height: 8px;
-
     border: none;
     border-radius: 50%;
-
     background: #888;
-
     cursor: pointer;
-
     transition: 0.25s;
 }
-
 
 .hero-indicator:hover {
     background: #bbb;
 }
-
 
 .hero-indicator.active {
     background: #313030;
     transform: scale(1.25);
 }
 
-
-/* ============================================================
-   TABLET
-   ============================================================ */
-
 @media (max-width: 768px) {
-
     #heroCarousel {
         width: 94vw;
     }
 
-    .hero-slide img {
+    .hero-slide-image {
         aspect-ratio: 16 / 9;
     }
 
@@ -122,22 +84,14 @@
         width: 7px;
         height: 7px;
     }
-
 }
 
-
-/* ============================================================
-   CELULAR
-   ============================================================ */
-
 @media (max-width: 480px) {
-
     #heroCarousel {
         width: 96vw;
     }
 
-    .hero-slide img {
+    .hero-slide-image {
         aspect-ratio: 16 / 9;
     }
-
 }

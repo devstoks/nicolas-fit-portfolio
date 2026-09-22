@@ -13,13 +13,10 @@
 
 .project-header {
     width: 100%;
-
     display: flex;
     flex-direction: column;
     align-items: center;
-
     text-align: center;
-
     margin: 15px 0 28px;
     padding: 0;
 }
@@ -31,12 +28,9 @@
 
 .project-header h1 {
     margin: 0;
-
     font-size: 30px;
     font-weight: 500;
-
     line-height: 1.15;
-
     color: #222;
 }
 
@@ -47,12 +41,9 @@
 
 .project-header p {
     margin: 7px 0 0;
-
     max-width: 100%;
-
     font-size: 13px;
     line-height: 1.5;
-
     color: #777;
 }
 
@@ -68,11 +59,44 @@
 
 
 /* ============================================================
+   ITENS CLICÁVEIS
+   ============================================================ */
+
+.gallery-item--clickable {
+    cursor: zoom-in;
+}
+
+
+/*
+ * Bloqueia zoom no WRAPPER (o card).
+ * A transformação da imagem será controlada
+ * pelo renderer de edição.
+ */
+
+.gallery-item--clickable:hover,
+.gallery-item--clickable:active {
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+.gallery-item--clickable .gallery-item-image-wrapper,
+.gallery-item--clickable:hover .gallery-item-image-wrapper {
+    transform: none !important;
+    box-shadow: none !important;
+    transition: none !important;
+}
+
+.gallery-item--clickable:focus-visible {
+    outline: 2px solid #888;
+    outline-offset: 4px;
+}
+
+
+/* ============================================================
    RESPONSIVIDADE
    ============================================================ */
 
 @media screen and (max-width: 600px) {
-
     .project-header {
         margin: 12px 0 24px;
     }
@@ -84,12 +108,9 @@
     .project-header p {
         font-size: 13px;
     }
-
 }
 
-
 @media screen and (max-width: 480px) {
-
     .project-header {
         margin: 10px 0 20px;
     }
@@ -101,31 +122,4 @@
     .project-header p {
         font-size: 12px;
     }
-
-}
-
-/* ============================================================
-   ITENS CLICÁVEIS (abrir viewer)
-   ============================================================ */
-
-.gallery-item--clickable {
-    cursor: zoom-in;
-}
-
-.gallery-item--clickable .gallery-item-image-wrapper {
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.gallery-item--clickable:hover .gallery-item-image-wrapper {
-    transform: scale(1.02);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
-}
-
-.gallery-item--clickable:focus-visible {
-    outline: 2px solid #888;
-    outline-offset: 4px;
-}
-
-.gallery-item--clickable:active .gallery-item-image-wrapper {
-    transform: scale(0.99);
 }

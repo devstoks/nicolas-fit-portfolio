@@ -192,7 +192,9 @@ function Prints() {
 
     const [printsBackground, setPrintsBackground] = useState("");
 
-    const [heroImage, setHeroImage] = useState("");
+    // ✅ HERO - 2 versões
+    const [heroDesktop, setHeroDesktop] = useState("");
+    const [heroMobile, setHeroMobile] = useState("");
 
     const [galleryImages, setGalleryImages] = useState([]);
 
@@ -238,21 +240,19 @@ function Prints() {
 
 
                 /* =================================================
-                   HERO
+                   HERO - 2 VERSÕES (desktop / mobile)
                    ================================================= */
 
-                if (data.printsHero) {
+                const newHeroDesktop = data.printsHeroDesktop
+                    ? getImageUrl(data.printsHeroDesktop)
+                    : "";
 
-                    setHeroImage(
-                        getImageUrl(data.printsHero)
-                    );
+                const newHeroMobile = data.printsHeroMobile
+                    ? getImageUrl(data.printsHeroMobile)
+                    : "";
 
-                } else {
-
-                    setHeroImage(
-                        getHeroFromFallback()
-                    );
-                }
+                setHeroDesktop(newHeroDesktop);
+                setHeroMobile(newHeroMobile);
 
 
                 /* =================================================
@@ -347,9 +347,8 @@ function Prints() {
                     testBackground
                 );
 
-                setHeroImage(
-                    getHeroFromFallback()
-                );
+                setHeroDesktop("");
+                setHeroMobile("");
 
                 setUsingFallback(true);
 
@@ -382,12 +381,13 @@ function Prints() {
 
 
     /* ============================================================
-       HERO FINAL
+       HERO FINAL (fallback se algum dos dois estiver vazio)
        ============================================================ */
 
-    const finalHeroImage =
-        heroImage ||
-        getHeroFromFallback();
+    const fallbackHero = getHeroFromFallback();
+
+    const finalHeroDesktop = heroDesktop || fallbackHero;
+    const finalHeroMobile = heroMobile || fallbackHero;
 
 
     /* ============================================================
@@ -426,33 +426,39 @@ function Prints() {
 
     return (
 
-        <div
-            className="prints-page"
-            style={{
-                "--prints-background":
-                    backgroundUrl
-            }}
-        >
+    <div
+        className="prints-page"
+        style={{
+            "--prints-background":
+                backgroundUrl
+        }}
+    >
+
+        <div className="prints-top">
 
             <Header />
 
-            <main className="prints-main">
-
-                <PrintsHero
-                    image={finalHeroImage}
-                    title="Prints & Illustrations"
-                />
-
-                <PrintsGallery
-                    containers={finalContainers}
-                />
-
-                <ContactSection />
-
-            </main>
+            <PrintsHero
+                imageDesktop={finalHeroDesktop}
+                imageMobile={finalHeroMobile}
+                title="Prints & Illustrations"
+            />
 
         </div>
-    );
+
+
+        <main className="prints-main">
+
+            <PrintsGallery
+                containers={finalContainers}
+            />
+
+            <ContactSection />
+
+        </main>
+
+    </div>
+);
 }
 
 export default Prints;

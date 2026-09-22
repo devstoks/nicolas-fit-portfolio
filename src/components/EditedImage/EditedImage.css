@@ -1,0 +1,78 @@
+
+.edited-image-container > img.edited-image {
+    width: auto !important;
+    height: auto !important;
+    max-width: none !important;
+    max-height: none !important;
+    object-fit: fill !important;
+    object-position: 0 0 !important;
+}
+
+.edited-image-container {
+    position: relative;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    min-width: 0;
+    min-height: 0;
+
+    overflow: hidden;
+
+    isolation: isolate;
+}
+
+.edited-image {
+    display: block;
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    /*
+     * A imagem NÃO é esticada pelo CSS: o tamanho real é
+     * definido pelo transform (translate + scale) calculado
+     * em JS. Aqui apenas declaramos as dimensões intrínsecas
+     * da imagem, e deixamos o transform fazer o resto.
+     */
+
+    max-width: none;
+    max-height: none;
+
+    transform-origin: 0 0;
+
+    will-change: transform, filter;
+
+    user-select: none;
+
+    -webkit-user-drag: none;
+
+    pointer-events: none;
+
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+/*
+ * Fallback visual: usado quando o container ou a imagem
+ * ainda não foram medidos. Faz a <img> cobrir o container
+ * com object-fit: cover, evitando que ela apareça no
+ * tamanho natural (gigante) e dê a impressão de "branco".
+ *
+ * Assim que as medidas chegam, a classe é removida e o
+ * transform calculado assume.
+ */
+.edited-image--fallback {
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center center;
+
+    transform-origin: center center;
+}

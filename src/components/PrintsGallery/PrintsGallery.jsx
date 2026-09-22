@@ -1,7 +1,6 @@
 import "./PrintsGallery.css";
 
-function PrintsGallery({ containers = [] }) {
-
+function PrintsGallery({ containers = [], forceMobile = false }) {
     if (!containers || containers.length === 0) {
         return (
             <div className="gallery-empty">
@@ -11,57 +10,34 @@ function PrintsGallery({ containers = [] }) {
     }
 
     return (
-        <section className="project-gallery">
-
+        <section className={`project-gallery ${forceMobile ? "project-gallery--force-mobile" : ""}`}>
             {containers.map((container) => (
-
                 <div
                     key={container.id}
                     className={`gallery-row gallery-row--${container.type}`}
                 >
-
                     {container.images.map((imagem) => (
-
-                        <div
-                            key={imagem.id}
-                            className="gallery-item"
-                        >
-
+                        <div key={imagem.id} className="gallery-item">
                             <div className="gallery-item-image-wrapper">
-
                                 <img
                                     src={imagem.url}
-                                    alt={
-                                        imagem.caption ||
-                                        imagem.title ||
-                                        "Imagem"
-                                    }
+                                    alt={imagem.caption || imagem.title || "Imagem"}
                                     className="gallery-item-image"
                                     loading="lazy"
                                 />
 
                                 {(imagem.caption || imagem.title) && (
-
                                     <div className="gallery-item-overlay">
-
                                         <span className="gallery-item-caption">
                                             {imagem.caption || imagem.title}
                                         </span>
-
                                     </div>
-
                                 )}
-
                             </div>
-
                         </div>
-
                     ))}
-
                 </div>
-
             ))}
-
         </section>
     );
 }

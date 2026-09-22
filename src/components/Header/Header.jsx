@@ -2,12 +2,18 @@ import { NavLink, useLocation } from "react-router-dom";
 import { useState, useEffect } from "react";
 import "./Header.css";
 
-function Header() {
+function Header({ forceTransparent = false }) {
     const location = useLocation();
     const [isScrolled, setIsScrolled] = useState(false);
     const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-    const isHomeOrPrints = location.pathname === '/' || location.pathname === '/prints';
+    const isHomeOrPrintsOrProject =
+        location.pathname === '/' ||
+        location.pathname === '/prints' ||
+        location.pathname.startsWith('/project');
+
+    // ✅ Se forceTransparent, ignora o pathname
+    const shouldBeTransparent = forceTransparent || isHomeOrPrintsOrProject;
 
     useEffect(() => {
         const handleScroll = () => {
@@ -22,17 +28,11 @@ function Header() {
         };
     }, []);
 
-    // Fecha o menu ao mudar de página
     useEffect(() => {
         setIsMenuOpen(false);
     }, [location]);
 
-    // No Header.jsx
-    const isHomeOrPrintsOrProject = location.pathname === '/' ||
-        location.pathname === '/prints' ||
-        location.pathname.startsWith('/project');
-
-    const headerClass = `header ${isHomeOrPrintsOrProject ? 'header-transparent' : ''} ${isScrolled ? 'header-scrolled' : ''}`;
+    const headerClass = `header ${shouldBeTransparent ? 'header-transparent' : ''} ${isScrolled ? 'header-scrolled' : ''}`;
 
     return (
         <header className={headerClass}>
@@ -44,7 +44,6 @@ function Header() {
                     </NavLink>
                 </div>
 
-                {/* Botão Hamburguer - visível apenas no mobile */}
                 <button
                     className={`menu-toggle ${isMenuOpen ? 'active' : ''}`}
                     onClick={() => setIsMenuOpen(!isMenuOpen)}
@@ -55,7 +54,6 @@ function Header() {
                     <span className="menu-toggle-bar"></span>
                 </button>
 
-                {/* Menu de navegação */}
                 <nav className={`nav-menu ${isMenuOpen ? 'nav-menu-open' : ''}`}>
                     <NavLink
                         to="/"

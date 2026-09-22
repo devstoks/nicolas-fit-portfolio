@@ -3,69 +3,80 @@
    ============================================================ */
 
 .home-page {
+    position: relative;
+
+    width: 100%;
     min-height: 100vh;
+
+    margin: 0;
+    padding: 0;
+
     background-color: #ffffff;
-    position: relative;
+
+    /*
+     * Cria uma referência de empilhamento
+     * somente para a Home.
+     */
+    isolation: isolate;
 }
 
 
 /* ============================================================
-   BACKGROUND - SOMENTE NO TOPO
+   PAGE BACKGROUND
    ============================================================ */
 
-.home-page::before {
-    content: "";
-
+.home-page > .page-background {
     position: absolute;
+
     top: 0;
     left: 0;
-    right: 0;
 
-    height: 300px;
+    width: 100%;
 
-    background-image: var(--home-background);
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
+    z-index: 0;
 
     pointer-events: none;
-    z-index: 0;
+
+    /*
+     * MUITO IMPORTANTE:
+     * o background não recebe animação.
+     */
+    opacity: 1;
+    transform: none;
+    animation: none;
 }
 
 
 /* ============================================================
-   OVERLAY
+   HEADER
    ============================================================ */
 
-.home-page::after {
-    content: "";
-
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-
-    height: 300px;
-
-    background: linear-gradient(
-        to bottom,
-        rgba(255, 255, 255, 0.15) 0%,
-        rgba(255, 255, 255, 0.35) 50%,
-        rgba(255, 255, 255, 1) 100%
-    );
-
-    pointer-events: none;
-    z-index: 0;
-}
-
-
-/* ============================================================
-   CONTEÚDO
-   ============================================================ */
-
-.home-page > * {
+.home-page > header {
     position: relative;
-    z-index: 1;
+
+    z-index: 10;
+}
+
+
+/* ============================================================
+   MAIN
+   ============================================================ */
+
+.home-main {
+    position: relative;
+
+    width: 100%;
+
+    /*
+     * IMPORTANTE:
+     *
+     * O main NÃO pode ter fundo branco,
+     * porque ele precisa deixar o PageBackground
+     * aparecer atrás do Hero.
+     */
+    background: transparent !important;
+
+    z-index: 5;
 }
 
 
@@ -73,150 +84,59 @@
    HERO ESPAÇAMENTO
    ============================================================ */
 
-
-
-/* ============================================================
-   TABLET
-   ============================================================ */
-
-@media (max-width: 992px) {
-
-    .home-hero-spacer {
-        height: 80px;
-    }
-
+.home-hero-spacer {
+    height: 0;
 }
 
 
 /* ============================================================
-   CELULAR
+   ANIMAÇÃO DO CONTEÚDO
    ============================================================ */
 
-@media (max-width: 768px) {
+/*
+ * NÃO aplicamos a animação no .home-page > *
+ *
+ * O PageBackground fica completamente fora da animação.
+ *
+ * Header também não é animado.
+ *
+ * Somente o conteúdo do main entra.
+ */
 
-    .home-hero-spacer {
-        height: 60px;
-    }
-
-}
-
-
-/* ============================================================
-   CELULAR PEQUENO
-   ============================================================ */
-
-@media (max-width: 480px) {
-
-    .home-hero-spacer {
-        height: 40px;
-    }
-
-}
-
-
-/* ============================================================
-   HOME PAGE
-   ============================================================ */
-
-.home-page {
-    min-height: 100vh;
-    background-color: #ffffff;
-    position: relative;
-}
-
-
-/* ============================================================
-   BACKGROUND - SOMENTE NO TOPO
-   ============================================================ */
-
-.home-page::before {
-    content: "";
-
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-
-    height: 300px;
-
-    background-image: var(--home-background);
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-
-    pointer-events: none;
-    z-index: 0;
-}
-
-
-/* ============================================================
-   OVERLAY
-   ============================================================ */
-
-.home-page::after {
-    content: "";
-
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-
-    height: 300px;
-
-    background: linear-gradient(
-        to bottom,
-        rgba(255, 255, 255, 0.15) 0%,
-        rgba(255, 255, 255, 0.35) 50%,
-        rgba(255, 255, 255, 1) 100%
-    );
-
-    pointer-events: none;
-    z-index: 0;
-}
-
-
-/* ============================================================
-   CONTEÚDO
-   ============================================================ */
-
-.home-page > * {
-    position: relative;
-    z-index: 1;
-}
-
-
-/* ============================================================
-   ANIMAÇÃO DE ENTRADA EM CASCATA (só o conteúdo)
-   ============================================================ */
-
-.home-page > * {
+.home-main {
     opacity: 0;
+
     transform: translateY(30px);
-    animation: home-rise-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+
+    animation:
+        home-rise-up
+        0.7s
+        cubic-bezier(0.22, 1, 0.36, 1)
+        0.05s
+        forwards;
+
     will-change: opacity, transform;
 }
 
-.home-page > *:nth-child(1)  { animation-delay: 0.05s; }
-.home-page > *:nth-child(2)  { animation-delay: 0.13s; }
-.home-page > *:nth-child(3)  { animation-delay: 0.21s; }
-.home-page > *:nth-child(4)  { animation-delay: 0.29s; }
-.home-page > *:nth-child(5)  { animation-delay: 0.37s; }
-.home-page > *:nth-child(6)  { animation-delay: 0.45s; }
-.home-page > *:nth-child(7)  { animation-delay: 0.53s; }
-.home-page > *:nth-child(8)  { animation-delay: 0.61s; }
-.home-page > *:nth-child(9)  { animation-delay: 0.69s; }
-.home-page > *:nth-child(10) { animation-delay: 0.77s; }
-.home-page > *:nth-child(n+11) { animation-delay: 0.85s; }
+
+/* ============================================================
+   ANIMAÇÃO
+   ============================================================ */
 
 @keyframes home-rise-up {
+
     0% {
         opacity: 0;
+
         transform: translateY(30px);
     }
+
     100% {
         opacity: 1;
+
         transform: translateY(0);
     }
+
 }
 
 

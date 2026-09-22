@@ -3,116 +3,95 @@
    ============================================================ */
 
 .project-page {
+    position: relative;
+
+    width: 100%;
     min-height: 100vh;
-    background-color: #ffffff;
-    position: relative;
+
+    margin: 0;
+    padding: 0;
+
+    background: #ffffff;
+
+    isolation: isolate;
 }
 
 
 /* ============================================================
-   BACKGROUND — SOMENTE NO TOPO
+   PAGE BACKGROUND
    ============================================================ */
 
-.project-page::before {
-    content: "";
-
+.project-page > .page-background {
     position: absolute;
+
     top: 0;
     left: 0;
-    right: 0;
 
-    height: 300px;
+    width: 100%;
 
-    background-image: var(--project-background);
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
+    z-index: 0;
 
     pointer-events: none;
 
-    z-index: 0;
+    opacity: 1;
+
+    transform: none;
+
+    animation: none;
 }
 
 
 /* ============================================================
-   OVERLAY DO BACKGROUND
+   HEADER
    ============================================================ */
 
-.project-page::after {
-    content: "";
-
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-
-    height: 300px;
-
-    background: linear-gradient(
-        to bottom,
-        rgba(255, 255, 255, 0.15) 0%,
-        rgba(255, 255, 255, 0.35) 50%,
-        rgba(255, 255, 255, 1) 100%
-    );
-
-    pointer-events: none;
-
-    z-index: 0;
-}
-
-
-/* ============================================================
-   CONTEÚDO
-   ============================================================ */
-
-.project-page > * {
+.project-page > header {
     position: relative;
-    z-index: 1;
+
+    z-index: 100;
 }
 
 
 /* ============================================================
-   MAIN
+   CONTEÚDO PRINCIPAL
    ============================================================ */
 
 .project-main {
-    padding-top: 80px;
+    position: relative;
+
+    z-index: 5;
+
+    width: 100%;
 
     min-height: 100vh;
 
-    position: relative;
-    z-index: 1;
+    padding-top: 105px;
+    padding-bottom: 70px;
+
+    background: transparent !important;
 }
 
 
 /* ============================================================
-   CONTAINER DO PROJETO
+   CONTAINER PRINCIPAL
    ============================================================ */
 
 .project-container {
-    width: min(92%, 1400px);
+    position: relative;
+
+    z-index: 10;
+
+    width: min(94%, 1320px);
 
     margin: 0 auto;
 
-    position: relative;
-    z-index: 1;
+    display: flex;
 
-    /*
-     * Borda envolvendo todo o conteúdo
-     */
-    border: 3px solid rgba(92, 92, 92, 0.373);
+    flex-direction: column;
 
-    /*
-     * Espaçamento interno
-     */
-    padding: 30px 40px 60px;
+    gap: 28px;
 
     box-sizing: border-box;
-
-    /*
-     * Fundo branco/transparente
-     */
-    background: rgba(255, 255, 255, 0);
 }
 
 
@@ -121,126 +100,453 @@
    ============================================================ */
 
 .back-button {
-    display: flex;
+    align-self: flex-start;
+
+    display: inline-flex;
+
     align-items: center;
-    gap: 8px;
 
-    background: none;
-    border: none;
+    gap: 9px;
 
-    font-size: 20px;
+    padding: 9px 15px;
 
-    color: #000000;
+    border: 1px solid rgba(0, 0, 0, 0.09);
+
+    border-radius: 999px;
+
+    background: rgba(255, 255, 255, 0.72);
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    box-shadow:
+        0 4px 14px rgba(0, 0, 0, 0.04);
+
+    color: #252525;
+
+    font-family: inherit;
+
+    font-size: 13px;
+
+    font-weight: 500;
+
+    line-height: 1;
 
     cursor: pointer;
 
-    margin-bottom: 25px;
-
-    transition: all 0.25s ease;
-
-    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.113);
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        color 0.25s ease;
 }
 
 .back-button:hover {
-    color: #373636;
     transform: translateX(-4px);
+
+    background: rgba(255, 255, 255, 0.95);
+
+    border-color: rgba(0, 0, 0, 0.16);
+
+    box-shadow:
+        0 7px 20px rgba(0, 0, 0, 0.08);
+
+    color: #000000;
+}
+
+.back-button:active {
+    transform: translateX(-2px) scale(0.98);
+}
+
+.back-button-arrow {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 20px;
+    height: 20px;
+
+    font-size: 17px;
+
+    line-height: 1;
 }
 
 
 /* ============================================================
-   RESPONSIVIDADE
+   CARD PRINCIPAL DO PROJETO
+   ============================================================ */
+
+.project-featured-card {
+    position: relative;
+
+    width: 100%;
+
+    padding: 14px;
+
+    box-sizing: border-box;
+
+    border: 1px solid rgba(0, 0, 0, 0.07);
+
+    border-radius: 22px;
+
+    background: rgba(255, 255, 255, 0.72);
+
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+
+    box-shadow:
+        0 12px 35px rgba(0, 0, 0, 0.055),
+        0 2px 8px rgba(0, 0, 0, 0.025);
+
+    overflow: hidden;
+
+    transition:
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.project-featured-card:hover {
+    border-color: rgba(0, 0, 0, 0.11);
+
+    box-shadow:
+        0 18px 45px rgba(0, 0, 0, 0.07),
+        0 3px 10px rgba(0, 0, 0, 0.03);
+}
+
+
+/* ============================================================
+   CONTEÚDO DO PROJETO
+   ============================================================ */
+
+.project-featured-content {
+    position: relative;
+
+    width: 100%;
+
+    overflow: hidden;
+
+    border-radius: 14px;
+
+    background: rgba(255, 255, 255, 0.9);
+}
+
+
+/* ============================================================
+   CARD DE OUTROS PROJETOS
+   ============================================================ */
+
+.project-related-card {
+    position: relative;
+
+    width: 100%;
+
+    padding: 26px 28px 24px;
+
+    box-sizing: border-box;
+
+    border: 1px solid rgba(0, 0, 0, 0.07);
+
+    border-radius: 22px;
+
+    background: rgba(255, 255, 255, 0.74);
+
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.045);
+
+    overflow: hidden;
+}
+
+
+/* ============================================================
+   CABEÇALHO DA SEÇÃO
+   ============================================================ */
+
+.project-section-heading {
+    display: flex;
+
+    align-items: flex-end;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    margin-bottom: 4px;
+}
+
+.project-section-eyebrow {
+    display: block;
+
+    margin-bottom: 5px;
+
+    color: #8a8a8a;
+
+    font-family: "Courier New", monospace;
+
+    font-size: 10px;
+
+    font-weight: 500;
+
+    letter-spacing: 2px;
+}
+
+.project-section-heading h2 {
+    margin: 0;
+
+    color: #181818;
+
+    font-size: clamp(21px, 2vw, 28px);
+
+    font-weight: 500;
+
+    letter-spacing: -0.6px;
+}
+
+.project-section-count {
+    flex-shrink: 0;
+
+    padding: 7px 11px;
+
+    border: 1px solid rgba(0, 0, 0, 0.07);
+
+    border-radius: 999px;
+
+    background: rgba(255, 255, 255, 0.65);
+
+    color: #777;
+
+    font-size: 11px;
+
+    white-space: nowrap;
+}
+
+
+/* ============================================================
+   AJUSTE DO GALLERY CAROUSEL DENTRO DO CARD
+   ============================================================ */
+
+.project-related-card .gallery-carousel {
+    margin-top: 16px;
+    margin-bottom: 0;
+}
+
+
+/* ============================================================
+   CARD DE CONTATO
+   ============================================================ */
+
+.project-contact-card {
+    position: relative;
+
+    width: 100%;
+
+    padding: 8px 20px 4px;
+
+    box-sizing: border-box;
+
+    border-top: 1px solid rgba(0, 0, 0, 0.07);
+
+    background: rgba(255, 255, 255, 0.25);
+
+    border-radius: 18px;
+}
+
+
+/* ============================================================
+   LOADING / ESTADO VAZIO
+   ============================================================ */
+
+.project-container:has(.project-featured-card) {
+    animation: project-page-enter 0.65s
+        cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes project-page-enter {
+    from {
+        opacity: 0;
+
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform: translateY(0);
+    }
+}
+
+
+/* ============================================================
+   TABLET
    ============================================================ */
 
 @media screen and (max-width: 1024px) {
 
-    .project-container {
-        width: 95%;
-        padding: 25px 30px 50px;
-    }
-
-}
-
-
-@media screen and (max-width: 768px) {
-
     .project-main {
-        padding-top: 70px;
-    }
-
-    .project-page::before,
-    .project-page::after {
-        height: 280px;
+        padding-top: 95px;
+        padding-bottom: 55px;
     }
 
     .project-container {
-        width: 92%;
-        padding: 20px 25px 45px;
+        width: min(94%, 900px);
+
+        gap: 22px;
     }
 
-    .back-button {
-        font-size: 17px;
-        margin-bottom: 20px;
+    .project-featured-card {
+        padding: 11px;
+
+        border-radius: 19px;
     }
 
-}
+    .project-related-card {
+        padding: 23px 22px 21px;
 
-
-@media screen and (max-width: 480px) {
-
-    .project-main {
-        padding-top: 60px;
+        border-radius: 19px;
     }
-
-    .project-page::before,
-    .project-page::after {
-        height: 250px;
-    }
-
-    .project-container {
-        width: 94%;
-        padding: 15px 18px 35px;
-    }
-
-    .back-button {
-        font-size: 15px;
-        margin-bottom: 15px;
-    }
-
 }
 
 
 /* ============================================================
-   ANIMAÇÃO DE ENTRADA EM CASCATA
+   MOBILE
    ============================================================ */
 
-/* Estado inicial: tudo invisível e deslocado pra baixo */
-.project-container > * {
-    opacity: 0;
-    transform: translateY(30px);
-    animation: rise-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    will-change: opacity, transform;
+@media screen and (max-width: 768px) {
+
+    .project-main {
+        padding-top: 75px;
+        padding-bottom: 40px;
+    }
+
+    .project-container {
+        width: 94%;
+
+        gap: 18px;
+    }
+
+    .back-button {
+        padding: 8px 13px;
+
+        font-size: 12px;
+    }
+
+    .project-featured-card {
+        padding: 8px;
+
+        border-radius: 16px;
+    }
+
+    .project-featured-content {
+        border-radius: 11px;
+    }
+
+    .project-related-card {
+        padding: 20px 16px 18px;
+
+        border-radius: 16px;
+    }
+
+    .project-section-heading {
+        align-items: flex-start;
+
+        flex-direction: column;
+
+        gap: 10px;
+    }
+
+    .project-section-heading h2 {
+        font-size: 21px;
+    }
+
+    .project-section-count {
+        font-size: 10px;
+    }
+
+    .project-contact-card {
+        padding: 4px 10px;
+    }
 }
 
-/* Cascata: cada filho entra 80ms depois do anterior */
-.project-container > *:nth-child(1)  { animation-delay: 0.05s; }
-.project-container > *:nth-child(2)  { animation-delay: 0.13s; }
-.project-container > *:nth-child(3)  { animation-delay: 0.21s; }
-.project-container > *:nth-child(4)  { animation-delay: 0.29s; }
-.project-container > *:nth-child(5)  { animation-delay: 0.37s; }
-.project-container > *:nth-child(6)  { animation-delay: 0.45s; }
-.project-container > *:nth-child(7)  { animation-delay: 0.53s; }
-.project-container > *:nth-child(8)  { animation-delay: 0.61s; }
-.project-container > *:nth-child(9)  { animation-delay: 0.69s; }
-.project-container > *:nth-child(10) { animation-delay: 0.77s; }
-.project-container > *:nth-child(n+11) { animation-delay: 0.85s; }
 
-@keyframes rise-up {
-    0% {
-        opacity: 0;
-        transform: translateY(30px);
+/* ============================================================
+   CELULAR PEQUENO
+   ============================================================ */
+
+@media screen and (max-width: 480px) {
+
+    .project-main {
+        padding-top: 65px;
+        padding-bottom: 30px;
     }
-    100% {
-        opacity: 1;
-        transform: translateY(0);
+
+    .project-container {
+        width: 95%;
+
+        gap: 15px;
+    }
+
+    .back-button {
+        padding: 7px 11px;
+
+        font-size: 11px;
+    }
+
+    .back-button-arrow {
+        width: 17px;
+        height: 17px;
+
+        font-size: 15px;
+    }
+
+    .project-featured-card {
+        padding: 5px;
+
+        border-radius: 13px;
+    }
+
+    .project-featured-content {
+        border-radius: 9px;
+    }
+
+    .project-related-card {
+        padding: 17px 12px 15px;
+
+        border-radius: 14px;
+    }
+
+    .project-section-eyebrow {
+        font-size: 9px;
+
+        letter-spacing: 1.5px;
+    }
+
+    .project-section-heading h2 {
+        font-size: 19px;
+    }
+
+    .project-section-count {
+        padding: 6px 9px;
+
+        font-size: 9px;
+    }
+}
+
+
+/* ============================================================
+   ACESSIBILIDADE
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .project-container:has(.project-featured-card) {
+        animation: none;
+    }
+
+    .back-button {
+        transition: none;
     }
 }

@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { getAllProjectsForAdmin, deleteProject } from "../services/projectsApi";
-import ProjectCard from "../components/ProjectCard/ProjectCard";
+import { getAllProjectsForAdmin, deleteProject } from "../../../services/projectsApi";
+import ProjectCard from "../../../components/ProjectCard/ProjectCard";
 import "./ProjectList.css";
 
 function ProjectsList() {

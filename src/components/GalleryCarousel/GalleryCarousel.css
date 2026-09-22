@@ -1,209 +1,408 @@
 /* ============================================================
    GalleryCarousel
    ============================================================ */
-.gallery-carousel {
-  --gc-gap: 5px;
-  --gc-card-width: 220px;
 
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin: 20px 0 10px;
+.gallery-carousel {
+    --gc-gap: 5px;
+    --gc-card-width: 220px;
+
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    margin: 20px 0 10px;
 }
 
 .gallery-title {
-  text-align: center;
-  font-size: clamp(11px, 1.2vw, 24px);
-  font-family: "Courier New", monospace;
-  color: #666;
-  margin-bottom: clamp(8px, 1.5vh, 20px);
-  font-weight: normal;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  padding: 0 20px;
+    text-align: center;
+
+    font-size: clamp(
+        11px,
+        1.2vw,
+        24px
+    );
+
+    font-family:
+        "Courier New",
+        monospace;
+
+    color: #666;
+
+    margin-bottom: clamp(
+        8px,
+        1.5vh,
+        20px
+    );
+
+    font-weight: normal;
+
+    letter-spacing: 1.5px;
+
+    text-transform: uppercase;
+
+    padding: 0 20px;
 }
 
 .gallery-empty {
-  text-align: center;
-  color: #999;
-  font-size: clamp(11px, 1vw, 18px);
-  font-family: "Courier New", monospace;
-  padding: 20px;
+    text-align: center;
+
+    color: #999;
+
+    font-size: clamp(
+        11px,
+        1vw,
+        18px
+    );
+
+    font-family:
+        "Courier New",
+        monospace;
+
+    padding: 20px;
 }
 
 /* ============================================================
-   Container / viewport
+   CONTAINER / VIEWPORT
    ============================================================ */
+
 .gallery-container {
-  width: 100%;
-  position: relative;
-  padding: 0 clamp(30px, 5vw, 120px);
-  box-sizing: border-box;
+    width: 100%;
+
+    position: relative;
+
+    padding: 0 clamp(
+        30px,
+        5vw,
+        120px
+    );
+
+    box-sizing: border-box;
 }
 
 .gallery-viewport {
-  overflow: hidden;
-  padding: clamp(5px, 1vh, 16px) 0;
-  position: relative;
-  width: 100%;
+    overflow: hidden;
+
+    padding: clamp(
+        5px,
+        1vh,
+        16px
+    ) 0;
+
+    position: relative;
+
+    width: 100%;
 }
 
-/* MODO ESTÁTICO */
-.gallery-container--no-loop .gallery-slides {
-  justify-content: center;
+/* ============================================================
+   MODO ESTÁTICO
+   ============================================================ */
+
+.gallery-container--no-loop
+    .gallery-slides {
+    justify-content: center;
 }
 
-/* Fades nas laterais (só quando é carrossel) */
+/* ============================================================
+   FADES
+   ============================================================ */
+
 .gallery-container::before,
 .gallery-container::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: clamp(20px, 3vw, 80px);
-  z-index: 2;
-  pointer-events: none;
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    bottom: 0;
+
+    width: clamp(
+        20px,
+        3vw,
+        80px
+    );
+
+    z-index: 2;
+
+    pointer-events: none;
 }
 
 .gallery-container::before {
-  left: 0;
-  background: linear-gradient(to right, rgba(255, 255, 255, 0.8), transparent);
+    left: 0;
+
+    background:
+        linear-gradient(
+            to right,
+            rgba(
+                255,
+                255,
+                255,
+                0.8
+            ),
+            transparent
+        );
 }
 
 .gallery-container::after {
-  right: 0;
-  background: linear-gradient(to left, rgba(255, 255, 255, 0.8), transparent);
+    right: 0;
+
+    background:
+        linear-gradient(
+            to left,
+            rgba(
+                255,
+                255,
+                255,
+                0.8
+            ),
+            transparent
+        );
 }
 
 .gallery-container--no-loop::before,
 .gallery-container--no-loop::after {
-  display: none;
+    display: none;
 }
 
 /* ============================================================
-   Slides
+   SLIDES
    ============================================================ */
+
 .gallery-slides {
-  display: flex;
-  margin-left: calc(var(--gc-gap) * -1);
-  width: 100%;
+    display: flex;
+
+    margin-left:
+        calc(
+            var(--gc-gap) * -1
+        );
+
+    width: 100%;
 }
 
 .gallery-slide {
-  flex: 0 0 auto;
-  box-sizing: border-box;
-  width: calc(var(--gc-card-width) + var(--gc-gap));
-  padding-left: var(--gc-gap);
+    flex: 0 0 auto;
+
+    box-sizing: border-box;
+
+    width:
+        calc(
+            var(--gc-card-width) +
+                var(--gc-gap)
+        );
+
+    padding-left:
+        var(--gc-gap);
 }
 
 /* ============================================================
-   Card
+   CARD
    ============================================================ */
+
 .gallery-card {
-  width: 100%;
-  text-align: center;
-  cursor: pointer;
-  background: transparent;
+    width: 100%;
+
+    text-align: center;
+
+    cursor: pointer;
+
+    background: transparent;
 }
 
+/* ============================================================
+   IMAGE
+   ============================================================ */
+
 .gallery-card-image-wrapper {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  background: #f5f5f5;
+    width: 100%;
+
+    aspect-ratio: 16 / 9;
+
+    overflow: hidden;
+
+    position: relative;
+
+    background: #f5f5f5;
 }
 
 .gallery-card-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.3s ease;
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    display: block;
+
+    transform-origin: center center;
+
+    transition:
+        transform 0.3s ease,
+        filter 0.3s ease;
 }
 
-.gallery-card-title {
-  margin-top: clamp(3px, 0.5vh, 10px);
-  font-size: clamp(8px, 0.8vw, 18px);
-  font-family: "Courier New", monospace;
-  color: #555;
-  font-weight: normal;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  transition: color 0.3s ease;
-}
-
-.gallery-card:hover .gallery-card-img {
-  transform: scale(1.05);
-}
-
-.gallery-card:hover .gallery-card-title {
-  color: #222;
-}
-
-.gallery-card:focus-visible {
-  outline: 2px solid #888;
-  outline-offset: 4px;
+/*
+ * Só aplica o zoom de hover se a imagem não estiver
+ * sendo alterada pelo editor.
+ *
+ * O transform do editParams continua sendo a base
+ * da imagem.
+ */
+.gallery-card:hover
+    .gallery-card-img {
+    filter: brightness(1);
 }
 
 /* ============================================================
-   Setas
+   TITULO
    ============================================================ */
+
+.gallery-card-title {
+    margin-top: clamp(
+        3px,
+        0.5vh,
+        10px
+    );
+
+    font-size: clamp(
+        8px,
+        0.8vw,
+        18px
+    );
+
+    font-family:
+        "Courier New",
+        monospace;
+
+    color: #555;
+
+    font-weight: normal;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+    transition:
+        color 0.3s ease;
+}
+
+.gallery-card:hover
+    .gallery-card-title {
+    color: #222;
+}
+
+/* ============================================================
+   FOCO
+   ============================================================ */
+
+.gallery-card:focus-visible {
+    outline: 2px solid #888;
+
+    outline-offset: 4px;
+}
+
+/* ============================================================
+   SETAS
+   ============================================================ */
+
 .gallery-arrow {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 10;
-  border: none;
-  background: transparent;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: clamp(28px, 3vw, 60px);
-  height: clamp(28px, 3vw, 60px);
-  padding: 0;
-  transition: transform 0.3s ease, opacity 0.3s ease;
+    position: absolute;
+
+    top: 50%;
+
+    transform:
+        translateY(-50%);
+
+    z-index: 10;
+
+    border: none;
+
+    background: transparent;
+
+    cursor: pointer;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: clamp(
+        28px,
+        3vw,
+        60px
+    );
+
+    height: clamp(
+        28px,
+        3vw,
+        60px
+    );
+
+    padding: 0;
+
+    transition:
+        transform 0.3s ease,
+        opacity 0.3s ease;
 }
 
 .gallery-arrow img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  display: block;
-  transition: opacity 0.3s ease, filter 0.3s ease;
-  /* Se a seta for preta e você quiser cinza, descomente: */
-  /* filter: invert(50%); */
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    display: block;
+
+    transition:
+        opacity 0.3s ease,
+        filter 0.3s ease;
 }
 
 .gallery-arrow:hover:not(:disabled) {
-  transform: translateY(-50%) scale(1.15);
+    transform:
+        translateY(-50%)
+        scale(1.15);
 }
 
 .gallery-arrow:active:not(:disabled) {
-  transform: translateY(-50%) scale(0.95);
+    transform:
+        translateY(-50%)
+        scale(0.95);
 }
 
 .gallery-arrow-prev {
-  left: clamp(2px, 0.5vw, 20px);
+    left: clamp(
+        2px,
+        0.5vw,
+        20px
+    );
 }
 
 .gallery-arrow-next {
-  right: clamp(2px, 0.5vw, 20px);
+    right: clamp(
+        2px,
+        0.5vw,
+        20px
+    );
 }
 
 .gallery-arrow:disabled,
 .gallery-arrow-disabled {
-  opacity: 0.15;
-  cursor: not-allowed;
-  pointer-events: none;
+    opacity: 0.15;
+
+    cursor: not-allowed;
+
+    pointer-events: none;
 }
 
-/* Mobile: setas menores */
+/* ============================================================
+   MOBILE
+   ============================================================ */
+
 @media (max-width: 560px) {
-  .gallery-arrow {
-    width: 36px;
-    height: 36px;
-  }
+    .gallery-arrow {
+        width: 36px;
+        height: 36px;
+    }
 }
